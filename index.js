@@ -103,11 +103,11 @@ app.get('/tafsir/:nomor', async (req, res) => {
 
 
 app.get('/assets/img/mekah.png', async (req, res) => {
-	res.sendFile('views/assets/img/mekah.png', { root: __dirname });
+	res.redirect('https://raw.githubusercontent.com/DrelezTM/Al-Quran/main/views/assets/img/mekah.png');
 });
 
 app.get('/assets/img/madinah.png', async (req, res) => {
-	res.sendFile('views/assets/img/madinah.png', { root: __dirname });
+	res.redirect('https://raw.githubusercontent.com/DrelezTM/Al-Quran/main/views/assets/img/madinah.png');
 });
 
 app.get('/assets/svg/github.svg', async (req, res) => {
@@ -119,7 +119,7 @@ app.get('/assets/svg/error.svg', async (req, res) => {
 });
 
 app.get('/assets/font/LPMQ_IsepMisbah.ttf', async (req, res) => {
-	res.sendFile('views/assets/font/LPMQ_IsepMisbah.ttf', { root: __dirname });
+	res.redirect('https://raw.githubusercontent.com/DrelezTM/Al-Quran/main/views/assets/font/LPMQ_IsepMisbah.ttf');
 });
 
 app.get('*', async (req, res) => {
