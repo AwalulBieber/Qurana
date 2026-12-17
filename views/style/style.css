@@ -331,7 +331,7 @@ body:has(.qibla-modern) { background:var(--surface) !important; color:var(--ink)
   transform:rotate(calc(-1 * var(--qibla-bearing, 0deg)));
 }
 .qibla-modern .qibla-needle {
-  transition:transform .12s linear;
+  transition:transform .18s ease-out;
   will-change:transform;
 }
 
