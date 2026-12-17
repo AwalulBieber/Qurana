@@ -60,7 +60,7 @@
     let cataloguePromise=null;
     let currentAudio=null, currentButton=null;
     const audioCache=new Map();
-    const normalizeArabic=value=>(value||'').normalize('NFD').replace(/[\\u064B-\\u065F\\u0670\\u0640]/g,'').replace(/[\\s\\p{P}]/gu,'');
+    const normalizeArabic=value=>(value||'').normalize('NFD').replace(/[\u064B-\u065F\u0670\u0640]/g,'').replace(/[\s\p{P}]/gu,'');
     function getCatalogue(){
       if(!cataloguePromise){
         cataloguePromise=fetch('https://opendua.org/v0.0.5/catalogue.json')
