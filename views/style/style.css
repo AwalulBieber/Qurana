@@ -218,39 +218,48 @@ a:hover { color: var(--green-dark); text-decoration: none; }
 
 
 
-/* QURANA — Qibla compass */
-.qibla-page { max-width:760px; margin:34px auto 0; padding:0 20px; }
-.qibla-heading { text-align:center; margin-bottom:24px; }
-.qibla-eyebrow { color:var(--green); font-size:10px; font-weight:800; letter-spacing:1.5px; }
-.qibla-heading h1 { margin:7px 0; color:var(--ink); font-size:clamp(28px,5vw,38px); font-weight:800; letter-spacing:-1.2px; }
-.qibla-heading p { color:var(--muted); font-size:14px; }
-.qibla-card { display:flex; flex-direction:column; align-items:center; padding:30px 22px; border-radius:30px; background:var(--surface); box-shadow:9px 9px 20px var(--shadow-dark),-9px -9px 20px var(--shadow-light); text-align:center; }
-.qibla-compass { position:relative; width:min(72vw,290px); aspect-ratio:1; border-radius:50%; background:var(--surface); box-shadow:inset 8px 8px 17px var(--shadow-dark),inset -8px -8px 17px var(--shadow-light); }
-.qibla-compass:before { content:""; position:absolute; inset:13px; border:1px solid rgba(82,123,102,.22); border-radius:50%; }
-.qibla-cardinal { position:absolute; z-index:2; color:var(--muted); font-size:12px; font-weight:800; }
-.q-north { top:23px; left:50%; transform:translateX(-50%); color:var(--green-dark); }
-.q-east { right:25px; top:50%; transform:translateY(-50%); }
-.q-south { bottom:23px; left:50%; transform:translateX(-50%); }
-.q-west { left:25px; top:50%; transform:translateY(-50%); }
-.qibla-ticks { position:absolute; inset:30px; border:1px dashed rgba(82,123,102,.32); border-radius:50%; }
-.qibla-needle { position:absolute; z-index:3; inset:0; transform:rotate(0deg); transition:transform .18s ease-out; }
-.qibla-needle-tip { position:absolute; left:calc(50% - 7px); top:48px; width:0; height:0; border-left:7px solid transparent; border-right:7px solid transparent; border-bottom:88px solid var(--green-dark); }
-.qibla-needle-tail { position:absolute; left:calc(50% - 6px); top:136px; width:12px; height:49px; border-radius:0 0 8px 8px; background:var(--muted); clip-path:polygon(0 0,100% 0,50% 100%); }
-.qibla-center { position:absolute; z-index:4; top:50%; left:50%; display:grid; place-items:center; width:36px; height:36px; transform:translate(-50%,-50%); border-radius:50%; color:var(--green-dark); background:var(--surface); box-shadow:4px 4px 8px var(--shadow-dark),-4px -4px 8px var(--shadow-light); }
-.qibla-degree { margin-top:25px; color:var(--ink); font-size:34px; font-weight:800; letter-spacing:-1px; font-variant-numeric:tabular-nums; }
-.qibla-status { max-width:440px; min-height:42px; margin:7px 0 15px; color:var(--muted); font-size:13px; line-height:1.6; }
-.qibla-button { border:0; border-radius:15px; padding:13px 24px; color:var(--green-dark); background:var(--surface); box-shadow:6px 6px 12px var(--shadow-dark),-6px -6px 12px var(--shadow-light); font-size:13px; font-weight:800; transition:transform .2s,box-shadow .2s; }
-.qibla-button:active { transform:scale(.97); box-shadow:inset 4px 4px 8px var(--shadow-dark),inset -4px -4px 8px var(--shadow-light); }
-.qibla-button:disabled { opacity:.65; }
-.qibla-note { max-width:470px; margin:19px 0 0; color:var(--muted); font-size:11px; line-height:1.7; }
-.qibla-info { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:18px 0 0; }
-.qibla-info div { min-width:0; padding:17px 12px; border-radius:18px; background:var(--surface); box-shadow:6px 6px 12px var(--shadow-dark),-6px -6px 12px var(--shadow-light); text-align:center; }
-.qibla-info span { display:block; margin-bottom:7px; color:var(--muted); font-size:10px; font-weight:700; }
-.qibla-info strong { display:block; overflow-wrap:anywhere; color:var(--ink); font-size:12px; font-weight:800; }
+/* QURANA — immersive Qibla compass */
+body:has(.qibla-modern) { background:#061d3e !important; }
+.qibla-modern { position:relative; z-index:0; box-sizing:border-box; width:100%; max-width:760px; min-height:calc(100vh - 90px); margin:0 auto; padding:28px 20px 54px; color:#f8f6ef; }
+.qibla-modern .qibla-heading { margin:0 0 25px; text-align:center; }
+.qibla-modern .qibla-eyebrow { color:#f2b98e; font-size:10px; letter-spacing:2px; font-weight:800; }
+.qibla-modern .qibla-heading h1 { margin:9px 0 5px; color:#f8f6ef; font-size:clamp(25px,5vw,34px); font-weight:800; letter-spacing:-1px; }
+.qibla-modern .qibla-heading p { margin:0; color:#aab8cb; font-size:13px; }
+.qibla-location-row { display:flex; align-items:center; gap:12px; margin:0 auto 28px; max-width:540px; }
+.qibla-location-pill { display:flex; align-items:center; gap:10px; flex:1; min-width:0; min-height:70px; padding:0 20px; border-radius:40px; background:#03152f; box-shadow:inset 4px 4px 10px rgba(0,0,0,.18),0 8px 22px rgba(0,0,0,.12); }
+.qibla-location-pin { color:#f2b98e; font-size:24px; }
+.qibla-location-pill strong { overflow:hidden; color:#fff; font-size:clamp(15px,4vw,22px); font-weight:800; text-overflow:ellipsis; white-space:nowrap; }
+.qibla-location-pill > span:last-child { flex:none; font-size:20px; }
+.qibla-share { flex:none; display:grid; place-items:center; width:70px; height:70px; border:0; border-radius:50%; color:#fff; background:#03152f; box-shadow:0 8px 22px rgba(0,0,0,.12); font-size:34px; cursor:pointer; }
+.qibla-modern .qibla-card { display:flex; flex-direction:column; align-items:center; padding:0; border:0; border-radius:0; background:transparent; box-shadow:none; text-align:center; }
+.qibla-modern .qibla-compass { position:relative; width:min(78vw,500px); aspect-ratio:1; overflow:hidden; border:17px solid #e9e4d8; border-radius:50%; background:#fbf8f0; box-shadow:0 16px 35px rgba(0,0,0,.18),inset 0 0 0 2px rgba(255,255,255,.9); }
+.qibla-modern .qibla-compass:before { content:""; position:absolute; inset:12px; border:1px solid #e2ddd2; border-radius:50%; }
+.qibla-modern .qibla-ticks { position:absolute; inset:19px; border:0; border-radius:50%; background:repeating-conic-gradient(from 0deg,#d2cec4 0deg 0.6deg,transparent 0.6deg 6deg); -webkit-mask:radial-gradient(circle,transparent 0 88%,#000 88.5% 100%); mask:radial-gradient(circle,transparent 0 88%,#000 88.5% 100%); }
+.qibla-modern .qibla-cardinal { z-index:2; color:#aaa69c; font-size:clamp(16px,3vw,23px); font-weight:700; }
+.qibla-modern .q-north { top:8%; left:50%; transform:translateX(-50%); }
+.qibla-modern .q-east { top:50%; right:8%; transform:translateY(-50%); color:#061d3e; }
+.qibla-modern .q-south { bottom:8%; left:50%; transform:translateX(-50%); }
+.qibla-modern .q-west { top:50%; left:8%; transform:translateY(-50%); }
+.qibla-kaaba-marker { position:absolute; z-index:4; top:12%; left:64%; display:grid; place-items:center; width:30px; height:30px; transform:rotate(28deg); }
+.qibla-kaaba-marker span { width:25px; height:23px; border-radius:3px; background:linear-gradient(to bottom,#151b25 0 27%,#d89b70 28% 42%,#202532 43% 100%); box-shadow:0 3px 5px rgba(0,0,0,.18); }
+.qibla-modern .qibla-needle { position:absolute; z-index:3; inset:0; transform:rotate(0deg); transition:transform .22s ease-out; }
+.qibla-modern .qibla-needle-tip { position:absolute; top:27%; left:calc(50% - 22px); width:44px; height:24%; border:0; border-radius:55% 55% 45% 45%; background:#ffb58e; clip-path:polygon(50% 0,100% 100%,50% 88%,0 100%); }
+.qibla-modern .qibla-needle-tail { display:none; }
+.qibla-modern .qibla-center { position:absolute; z-index:5; top:50%; left:50%; display:grid; place-items:center; width:18px; height:18px; transform:translate(-50%,-50%); border:3px solid #f8f4e9; border-radius:50%; color:#fff; background:#ffb58e; box-shadow:0 2px 6px rgba(0,0,0,.18); }
+.qibla-modern .qibla-center span { font-size:0; }
+.qibla-modern .qibla-degree { margin-top:24px; color:#fff; font-size:28px; font-weight:800; font-variant-numeric:tabular-nums; }
+.qibla-modern .qibla-status { min-height:35px; margin:4px 0 17px; color:#d4dce8; font-size:clamp(19px,4.5vw,28px); font-weight:600; line-height:1.35; }
+.qibla-modern .qibla-button { border:1px solid rgba(255,255,255,.14); border-radius:30px; padding:13px 26px; color:#fff; background:#102d52; box-shadow:0 7px 18px rgba(0,0,0,.18); font-size:13px; font-weight:800; }
+.qibla-modern .qibla-button:active { transform:scale(.97); }
+.qibla-modern .qibla-extra { display:flex; align-items:center; justify-content:center; flex-wrap:wrap; gap:8px; margin-top:24px; color:#9eafc4; font-size:11px; }
+.qibla-modern .qibla-extra strong { color:#fff; font-size:12px; }
+.qibla-modern .qibla-extra i { width:1px; height:15px; margin:0 8px; background:#526783; }
+.qibla-modern .qibla-note { max-width:430px; margin:15px auto 0; color:#8397b1; font-size:10px; line-height:1.6; }
 @media(max-width:520px) {
- .qibla-page { margin-top:24px; padding:0 14px; }
- .qibla-card { padding:24px 16px; border-radius:24px; }
- .qibla-info { gap:8px; }
- .qibla-info div { padding:14px 8px; }
- .qibla-info strong { font-size:11px; }
+ .qibla-modern { padding:28px 20px 42px; }
+ .qibla-location-row { margin-bottom:28px; }
+ .qibla-location-pill,.qibla-share { min-height:64px; height:64px; }
+ .qibla-share { width:64px; }
+ .qibla-modern .qibla-compass { width:min(78vw,500px); border-width:14px; }
+ .qibla-modern .qibla-degree { margin-top:23px; }
 }
