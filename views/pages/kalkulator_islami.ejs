@@ -184,6 +184,9 @@
         shares.push({name:'Anak perempuan',count:heirs.daughter,fraction:heirs.daughter===1?'1/2':'2/3 bersama',amount:daughterShare});
         fixed+=daughterShare;
         remaining=distributable-fixed;
+        if(remaining<-.01){
+          result.hidden=false;result.innerHTML='<span class="result-kicker">KASUS ‘AUL</span><h3>Perlu penyesuaian asal masalah</h3><p>Jumlah bagian pasti melebihi harta. Mesin awal belum mengaktifkan penyesuaian ‘aul untuk kombinasi ini, sehingga hasil tidak diterbitkan. Mohon verifikasi ahli Faraid.</p>';return;
+        }
         if(heirs.father&&remaining>0){
           shares.push({name:'Ayah (ashabah)',count:1,fraction:'Sisa setelah bagian pasti',amount:remaining});
           remaining=0;
