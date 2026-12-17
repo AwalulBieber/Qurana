@@ -13,7 +13,7 @@
       <div class="asma-search-wrap"><input id="asma-search" type="search" placeholder="Cari nama, latin, atau arti..." aria-label="Cari Asmaul Husna"></div>
       <p class="asma-count" id="asma-count" aria-live="polite">Memuat 99 nama…</p>
       <div class="asma-list" id="asma-list"><div class="asma-loading">Menyiapkan Asmaul Husna…</div></div>
-      <p class="asma-source">Data nama dan makna: <a href="https://www.housemuslim.org/docs/api/content" target="_blank" rel="noopener">House Muslim API</a>.</p>
+      <p class="asma-source">Data Asmaul Husna tersimpan langsung di QURANA.</p>
     </section>
     <section class="asma-detail-view" id="asma-detail" hidden aria-live="polite"></section>
   </main>
@@ -21,7 +21,7 @@
   <%- include('../partials/body/scripts'); %>
   <script>
   (function(){
-    const API='https://api.housemuslim.org/api/v1/asmaul-husna';
+    const API='/data/asmaul-husna';
     const list=document.getElementById('asma-list'),search=document.getElementById('asma-search');
     const count=document.getElementById('asma-count'),index=document.getElementById('asma-index');
     const detail=document.getElementById('asma-detail');
@@ -44,9 +44,9 @@
     search.addEventListener('input',render);
     fetch(API).then(r=>{if(!r.ok)throw new Error('Sumber data tidak dapat diakses.');return r.json();})
       .then(payload=>{
-        const raw=Array.isArray(payload)?payload:(Array.isArray(payload.data)?payload.data:(Array.isArray(payload.data?.names)?payload.data.names:(Array.isArray(payload.names)?payload.names:[])));
+        const raw=Array.isArray(payload)?payload:[];
         if(!raw.length)throw new Error('Format data Asmaul Husna belum sesuai.');
-        names=raw.map((x,i)=>({id:Number(x.id??x.number??i+1),arabic:x.name_arabic??x.arabic??x.name?.arabic??'',latin:x.transliteration??x.latin??x.name?.transliteration??'',meaning:x.meaning_id??x.meaning??x.translated??x.name?.translated??'',explanation:x.explanation_id??x.explanation??''})).filter(x=>x.arabic||x.latin||x.meaning);
+        names=raw.map((x,i)=>({id:Number(x.id??i+1),arabic:x.arabic??'',latin:x.latin??'',meaning:x.meaning??'',explanation:x.explanation??''})).filter(x=>x.arabic||x.latin||x.meaning);
         names.sort((a,b)=>a.id-b.id);render();
       }).catch(err=>{count.textContent='Asmaul Husna belum dapat dimuat';list.innerHTML='<div class="asma-empty">Data belum berhasil dimuat. Periksa koneksi internet lalu muat ulang halaman.<br><small>'+esc(err.message)+'</small></div>';});
   })();
