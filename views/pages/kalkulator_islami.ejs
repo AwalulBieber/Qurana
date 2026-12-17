@@ -175,7 +175,7 @@
         return;
       }
       result.hidden=false;
-      result.innerHTML='<span class="result-kicker">HASIL SIMULASI FARAID · MAZHAB SYAFI’I</span><h3>'+rupiah(distributable)+'</h3><p>Harta bersih yang dibagikan setelah biaya jenazah dan utang.</p><div class="result-table">'+calculation.shares.map(s=>'<div class="result-line"><div><strong>'+s.name+'</strong><small>'+s.fraction+(s.count>1?' · '+s.count+' orang':'')+' · per orang '+rupiah(s.amount/s.count)+'</small></div><b>'+rupiah(s.amount)+'</b></div>').join('')+'</div><p class="calc-hint">Mesin saat ini mendukung pasangan, orang tua, anak, ayah sebagai ashabah, serta saudara seibu pada susunan yang teruji. Bagian ibu dapat turun menjadi 1/6 jika ada keturunan atau dua saudara/lebih. Kasus lanjutan, ‘aul, radd, dan wasiat belum dihitung otomatis.</p>';
+      result.innerHTML='<span class="result-kicker">HASIL SIMULASI FARAID · MAZHAB SYAFI’I</span><h3>'+rupiah(distributable)+'</h3><p>Harta bersih yang dibagikan setelah biaya jenazah dan utang.</p><div class="result-table">'+calculation.shares.map(s=>'<div class="result-line"><div><strong>'+s.name+'</strong><small>'+s.fraction+(s.count>1?' · '+s.count+' orang':'')+' · per orang '+rupiah(s.amount/s.count)+'</small></div><b>'+rupiah(s.amount)+'</b></div>').join('')+'</div><p class="calc-hint">Mesin saat ini mendukung pasangan, orang tua, anak, ayah sebagai ashabah, saudara laki-laki kandung sebagai ashabah pada susunan terbatas, serta saudara seibu pada susunan yang teruji. Bagian ibu dapat turun menjadi 1/6 jika ada keturunan atau dua saudara/lebih. Kasus lanjutan, ‘aul, radd, dan wasiat belum dihitung otomatis.</p>';
     });
   })();
   </script>
