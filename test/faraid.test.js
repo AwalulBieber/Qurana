@@ -93,3 +93,13 @@ test('saudara seibu terhalang keturunan', () => {
   close(r.shares.find(x => x.key === 'son').amount, 100);
   assert.equal(r.shares.some(x => x.key.startsWith('uterine')), false);
 });
+
+test('dua saudara seibu berbagi 1/3 sama rata pada susunan tanpa sisa', () => {
+  const r = calculate({ husband: 1, mother: 1, uterineBrother: 1, uterineSister: 1 }, 120);
+  assert.equal(r.ok, true);
+  close(r.shares.find(x => x.key === 'husband').amount, 60);
+  close(r.shares.find(x => x.key === 'mother').amount, 20);
+  close(r.shares.find(x => x.key === 'uterineBrother').amount, 20);
+  close(r.shares.find(x => x.key === 'uterineSister').amount, 20);
+  close(r.total, 120);
+});
