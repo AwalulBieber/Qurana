@@ -296,7 +296,7 @@ body:has(.qibla-modern) { background:var(--surface) !important; color:var(--ink)
 .qibla-modern .qibla-needle-tip { background:var(--green); }
 .qibla-modern .qibla-center { background:#789b83; border-color:#f0f4ef; }
 .qibla-modern .qibla-degree { color:var(--ink); }
-.qibla-modern .qibla-status { color:var(--green-dark); }
+.qibla-modern .qibla-status { color:#d62828; font-weight:800; }
 .qibla-modern .qibla-button {
   color:var(--green-dark); background:var(--surface);
   border:0; box-shadow:6px 6px 13px var(--shadow-dark),-6px -6px 13px var(--shadow-light);
