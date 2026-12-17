@@ -71,6 +71,10 @@ app.get('/404', async (req, res) => {
 	res.render('pages/notfound', { path: '' });
 });
 
+app.get('/tentang', async (req, res) => {
+	res.render('pages/about', { path: '/tentang' });
+});
+
 app.get('/github', async (req, res) => {
 	res.redirect('https://github.com/AwalulBieber/Qurana');
 });
