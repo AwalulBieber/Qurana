@@ -285,6 +285,7 @@ test('saudara perempuan sebapak terhalang dua saudara perempuan kandung', () => 
   const r = calculate({ fullSister: 2, paternalSister: 1 }, 120);
   assert.equal(r.ok, false);
   assert.equal(r.code, 'RESIDUE');
+  assert.ok(r.blocked.some(x => x.key === 'paternalSister' && x.reason.includes('dua saudara perempuan kandung')));
 });
 
 test('saudara perempuan sebapak terhalang saudara laki-laki kandung', () => {
