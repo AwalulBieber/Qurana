@@ -110,14 +110,21 @@
       button.textContent = 'Mendeteksi lokasi…';
       status.textContent = 'Meminta izin lokasi perangkat…';
 
+      // iOS requires the motion permission request to begin directly from
+      // the user's tap, before the asynchronous GPS callback.
+      let orientationPermission = Promise.resolve('granted');
+      if (window.DeviceOrientationEvent &&
+          typeof DeviceOrientationEvent.requestPermission === 'function') {
+        try { orientationPermission = DeviceOrientationEvent.requestPermission(); }
+        catch (error) { orientationPermission = Promise.reject(error); }
+      }
+
       navigator.geolocation.getCurrentPosition(async position => {
         calculate(position.coords.latitude, position.coords.longitude);
         if (!listening && window.DeviceOrientationEvent) {
           try {
-            if (typeof DeviceOrientationEvent.requestPermission === 'function') {
-              const permission = await DeviceOrientationEvent.requestPermission();
-              if (permission !== 'granted') throw new Error('Izin sensor ditolak');
-            }
+            const permission = await orientationPermission;
+            if (permission !== 'granted') throw new Error('Izin sensor ditolak');
             window.addEventListener('deviceorientation', onOrientation, true);
             listening = true;
           } catch (error) {
