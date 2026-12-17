@@ -76,7 +76,7 @@ app.get('/doa', async (req, res) => {
   res.render('pages/doa', { path: '/doa' });
 });
 
-app.get('/kiblat', async (req, res) => {
+app.get('/asmaul-husna', async (req, res) => {\n  res.render('pages/asmaul_husna', { path: '/asmaul-husna' });\n});\n\napp.get('/kiblat', async (req, res) => {
 	res.render('pages/qibla', { path: '/kiblat' });
 });
 
