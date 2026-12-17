@@ -308,3 +308,14 @@ test('hasil menampilkan ahli waris yang terhalang oleh ayah', () => {
   assert.ok(r.blocked.some(x => x.key === 'paternalSister' && x.reason === 'Terhalang oleh ayah'));
   assert.ok(r.blocked.some(x => x.key === 'uterineBrother' && x.reason === 'Terhalang oleh ayah'));
 });
+
+
+test('aul menyesuaikan bagian saudara perempuan sebapak pelengkap', () => {
+  const r = calculate({ husband: 1, fullSister: 1, paternalSister: 1 }, 120);
+  assert.equal(r.ok, true);
+  assert.equal(r.method, 'awl');
+  close(r.shares.find(x => x.key === 'husband').amount, 120 * 3/7);
+  close(r.shares.find(x => x.key === 'fullSister').amount, 120 * 3/7);
+  close(r.shares.find(x => x.key === 'paternalSister').amount, 120 / 7);
+  close(r.total, 120);
+});
