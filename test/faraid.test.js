@@ -299,3 +299,12 @@ test('kasus musytarakah ditahan untuk pemeriksaan khusus', () => {
   assert.equal(r.ok, false);
   assert.equal(r.code, 'MUSYTARAKAH');
 });
+
+
+test('hasil menampilkan ahli waris yang terhalang oleh ayah', () => {
+  const r = calculate({ father: 1, fullBrother: 1, paternalSister: 1, uterineBrother: 1 }, 120);
+  assert.equal(r.ok, true);
+  assert.ok(r.blocked.some(x => x.key === 'fullBrother' && x.reason === 'Terhalang oleh ayah'));
+  assert.ok(r.blocked.some(x => x.key === 'paternalSister' && x.reason === 'Terhalang oleh ayah'));
+  assert.ok(r.blocked.some(x => x.key === 'uterineBrother' && x.reason === 'Terhalang oleh ayah'));
+});
