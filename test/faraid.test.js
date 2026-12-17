@@ -103,3 +103,35 @@ test('dua saudara seibu berbagi 1/3 sama rata pada susunan tanpa sisa', () => {
   close(r.shares.find(x => x.key === 'uterineSister').amount, 20);
   close(r.total, 120);
 });
+
+
+test('satu saudara laki-laki kandung menjadi ashabah jika tidak terhalang', () => {
+  const r = calculate({ fullBrother: 1 }, 120);
+  assert.equal(r.ok, true);
+  close(r.shares.find(x => x.key === 'fullBrother').amount, 120);
+  close(r.total, 120);
+});
+
+test('saudara laki-laki kandung mengambil sisa setelah anak perempuan', () => {
+  const r = calculate({ daughter: 1, fullBrother: 1 }, 120);
+  assert.equal(r.ok, true);
+  close(r.shares.find(x => x.key === 'daughter').amount, 60);
+  close(r.shares.find(x => x.key === 'fullBrother').amount, 60);
+  close(r.total, 120);
+});
+
+test('saudara laki-laki kandung terhalang ayah', () => {
+  const r = calculate({ father: 1, fullBrother: 1 }, 120);
+  assert.equal(r.ok, true);
+  close(r.shares.find(x => x.key === 'father-residue').amount, 120);
+  assert.equal(r.shares.some(x => x.key === 'fullBrother'), false);
+});
+
+test('dua saudara laki-laki kandung berbagi sisa sama rata', () => {
+  const r = calculate({ wife: 1, fullBrother: 2 }, 120);
+  assert.equal(r.ok, true);
+  close(r.shares.find(x => x.key === 'wife').amount, 30);
+  close(r.shares.find(x => x.key === 'fullBrother').amount, 90);
+  close(r.shares.find(x => x.key === 'fullBrother').amount / 2, 45);
+  close(r.total, 120);
+});
