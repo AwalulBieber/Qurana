@@ -61,11 +61,6 @@
       </div>
     </section>
 
-    <section class="tasbih-total-card">
-      <span>Total dzikir tersimpan</span>
-      <strong id="tasbih-total">0</strong>
-      <small>Hitungan tersimpan otomatis di perangkat ini.</small>
-    </section>
     <p class="tasbih-note">Semoga setiap dzikir menjadi pengingat dan kebaikan.</p>
   </main>
   <%- include('../partials/body/footer'); %>
@@ -91,15 +86,13 @@
     const remainingEl=document.getElementById('tasbih-remaining');
     const bar=document.getElementById('tasbih-progress-bar');
     const ring=document.getElementById('tasbih-ring');
-    const totalEl=document.getElementById('tasbih-total');
     const tap=document.getElementById('tasbih-tap');
     const tapLabel=document.getElementById('tasbih-tap-label');
     const targets=[...document.querySelectorAll('.tasbih-target')];
-    let state={count:0,target:33,total:0,type:0};
+    let state={count:0,target:33,type:0};
     try { const saved=JSON.parse(localStorage.getItem(KEY)||'null'); if(saved&&typeof saved==='object') state={...state,...saved}; } catch(e) {}
     state.count=Math.max(0,Number(state.count)||0);
     state.target=[33,99,100].includes(Number(state.target))?Number(state.target):33;
-    state.total=Math.max(0,Number(state.total)||0);
     state.type=Math.min(Math.max(0,Number(state.type)||0),typeData.length-1);
     function save(){ try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){} }
     function update(){
@@ -111,7 +104,6 @@
       bar.style.width=pct+'%';
       ring.style.setProperty('--progress',pct+'%');
       ring.setAttribute('aria-label','Progres target '+pct+' persen');
-      totalEl.textContent=state.total.toLocaleString('id-ID');
       targets.forEach(b=>b.classList.toggle('active',Number(b.dataset.target)===state.target));
       choices.forEach(b=>b.classList.toggle('active',Number(b.dataset.type)===state.type));
       const done=state.count>=state.target;
@@ -131,9 +123,9 @@
     targets.forEach(b=>b.addEventListener('click',()=>{state.target=Number(b.dataset.target);update();}));
     tap.addEventListener('click',()=>{
       if(state.count>=state.target) state.count=0;
-      state.count++;state.total++;update();
+      state.count++;update();
     });
-    document.getElementById('tasbih-minus').addEventListener('click',()=>{if(state.count>0){state.count--;state.total=Math.max(0,state.total-1);update();}});
+    document.getElementById('tasbih-minus').addEventListener('click',()=>{if(state.count>0){state.count--;update();}});
     document.getElementById('tasbih-reset').addEventListener('click',()=>{state.count=0;update();});
     showType();update();
   })();
