@@ -215,3 +215,42 @@ a:hover { color: var(--green-dark); text-decoration: none; }
   .continue-copy p { font-size:12px; }
   .continue-button { padding:11px 13px; font-size:11px; }
 }
+
+
+
+/* QURANA — Qibla compass */
+.qibla-page { max-width:760px; margin:34px auto 0; padding:0 20px; }
+.qibla-heading { text-align:center; margin-bottom:24px; }
+.qibla-eyebrow { color:var(--green); font-size:10px; font-weight:800; letter-spacing:1.5px; }
+.qibla-heading h1 { margin:7px 0; color:var(--ink); font-size:clamp(28px,5vw,38px); font-weight:800; letter-spacing:-1.2px; }
+.qibla-heading p { color:var(--muted); font-size:14px; }
+.qibla-card { display:flex; flex-direction:column; align-items:center; padding:30px 22px; border-radius:30px; background:var(--surface); box-shadow:9px 9px 20px var(--shadow-dark),-9px -9px 20px var(--shadow-light); text-align:center; }
+.qibla-compass { position:relative; width:min(72vw,290px); aspect-ratio:1; border-radius:50%; background:var(--surface); box-shadow:inset 8px 8px 17px var(--shadow-dark),inset -8px -8px 17px var(--shadow-light); }
+.qibla-compass:before { content:""; position:absolute; inset:13px; border:1px solid rgba(82,123,102,.22); border-radius:50%; }
+.qibla-cardinal { position:absolute; z-index:2; color:var(--muted); font-size:12px; font-weight:800; }
+.q-north { top:23px; left:50%; transform:translateX(-50%); color:var(--green-dark); }
+.q-east { right:25px; top:50%; transform:translateY(-50%); }
+.q-south { bottom:23px; left:50%; transform:translateX(-50%); }
+.q-west { left:25px; top:50%; transform:translateY(-50%); }
+.qibla-ticks { position:absolute; inset:30px; border:1px dashed rgba(82,123,102,.32); border-radius:50%; }
+.qibla-needle { position:absolute; z-index:3; inset:0; transform:rotate(0deg); transition:transform .18s ease-out; }
+.qibla-needle-tip { position:absolute; left:calc(50% - 7px); top:48px; width:0; height:0; border-left:7px solid transparent; border-right:7px solid transparent; border-bottom:88px solid var(--green-dark); }
+.qibla-needle-tail { position:absolute; left:calc(50% - 6px); top:136px; width:12px; height:49px; border-radius:0 0 8px 8px; background:var(--muted); clip-path:polygon(0 0,100% 0,50% 100%); }
+.qibla-center { position:absolute; z-index:4; top:50%; left:50%; display:grid; place-items:center; width:36px; height:36px; transform:translate(-50%,-50%); border-radius:50%; color:var(--green-dark); background:var(--surface); box-shadow:4px 4px 8px var(--shadow-dark),-4px -4px 8px var(--shadow-light); }
+.qibla-degree { margin-top:25px; color:var(--ink); font-size:34px; font-weight:800; letter-spacing:-1px; font-variant-numeric:tabular-nums; }
+.qibla-status { max-width:440px; min-height:42px; margin:7px 0 15px; color:var(--muted); font-size:13px; line-height:1.6; }
+.qibla-button { border:0; border-radius:15px; padding:13px 24px; color:var(--green-dark); background:var(--surface); box-shadow:6px 6px 12px var(--shadow-dark),-6px -6px 12px var(--shadow-light); font-size:13px; font-weight:800; transition:transform .2s,box-shadow .2s; }
+.qibla-button:active { transform:scale(.97); box-shadow:inset 4px 4px 8px var(--shadow-dark),inset -4px -4px 8px var(--shadow-light); }
+.qibla-button:disabled { opacity:.65; }
+.qibla-note { max-width:470px; margin:19px 0 0; color:var(--muted); font-size:11px; line-height:1.7; }
+.qibla-info { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin:18px 0 0; }
+.qibla-info div { min-width:0; padding:17px 12px; border-radius:18px; background:var(--surface); box-shadow:6px 6px 12px var(--shadow-dark),-6px -6px 12px var(--shadow-light); text-align:center; }
+.qibla-info span { display:block; margin-bottom:7px; color:var(--muted); font-size:10px; font-weight:700; }
+.qibla-info strong { display:block; overflow-wrap:anywhere; color:var(--ink); font-size:12px; font-weight:800; }
+@media(max-width:520px) {
+ .qibla-page { margin-top:24px; padding:0 14px; }
+ .qibla-card { padding:24px 16px; border-radius:24px; }
+ .qibla-info { gap:8px; }
+ .qibla-info div { padding:14px 8px; }
+ .qibla-info strong { font-size:11px; }
+}
