@@ -80,6 +80,11 @@ app.get('/asmaul-husna', async (req, res) => {
   res.render('pages/asmaul_husna', { path: '/asmaul-husna' });
 });
 
+app.get('/data/asmaul-husna', (req, res) => {
+  res.set('Cache-Control', 'public, max-age=86400');
+  res.json(require('./views/database/asmaul_husna.json'));
+});
+
 app.get('/kiblat', async (req, res) => {
 	res.render('pages/qibla', { path: '/kiblat' });
 });
