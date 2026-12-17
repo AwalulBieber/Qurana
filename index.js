@@ -72,7 +72,7 @@ app.get('/404', async (req, res) => {
 });
 
 app.get('/github', async (req, res) => {
-	res.redirect('https://github.com/DrelezTM/Al-Quran');
+	res.redirect('https://github.com/AwalulBieber/Qurana');
 });
 
 app.get('/surah/:nomor', async (req, res) => {
@@ -127,7 +127,7 @@ app.get('*', async (req, res) => {
 });
 
 if (require.main === module) app.listen(process.env.PORT || 3000, () => {
-	console.log('[WEB] Al-QuranID is Already!');
+	console.log('[WEB] QURANA is ready!');
 });
 
 
