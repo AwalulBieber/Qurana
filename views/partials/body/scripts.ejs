@@ -4,3 +4,53 @@
 <script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
 <!-- SCRIPT END -->
+<!-- QURANA: remember last read ayah -->
+<script>
+(function () {
+  const STORAGE_KEY = 'qurana:last-reading';
+  const readData = () => {
+    try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); }
+    catch (_) { return null; }
+  };
+
+  const continueSection = document.getElementById('continue-reading');
+  if (continueSection) {
+    const saved = readData();
+    if (saved && saved.surah && saved.ayah) {
+      const detail = document.getElementById('continue-detail');
+      const link = document.getElementById('continue-link');
+      detail.textContent = (saved.surahName || ('Surah ' + saved.surah)) + ' · Ayat ' + saved.ayah;
+      link.href = '/surah/' + encodeURIComponent(saved.surah) + '#ayat-' + encodeURIComponent(saved.ayah);
+      continueSection.hidden = false;
+    }
+  }
+
+  const ayahs = Array.from(document.querySelectorAll('.quran-ayah[data-ayah]'));
+  if (!ayahs.length) return;
+
+  const saveAyah = (element) => {
+    const reading = {
+      surah: element.dataset.surah,
+      surahName: element.dataset.surahName,
+      ayah: element.dataset.ayah
+    };
+    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(reading)); } catch (_) {}
+  };
+
+  if ('IntersectionObserver' in window) {
+    const observer = new IntersectionObserver((entries) => {
+      const visible = entries.filter(entry => entry.isIntersecting)
+        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
+      if (visible) saveAyah(visible.target);
+    }, { rootMargin: '-32% 0px -52% 0px', threshold: [0, 0.15, 0.4, 0.7] });
+    ayahs.forEach(ayah => observer.observe(ayah));
+  } else {
+    ayahs.forEach(ayah => ayah.addEventListener('click', () => saveAyah(ayah)));
+  }
+
+  if (window.location.hash) {
+    const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
+    if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250);
+  }
+})();
+</script>
