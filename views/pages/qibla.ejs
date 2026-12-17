@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <%- include('../partials/head/header'); %>
+</head>
+<body>
+  <%- include('../partials/body/navbar'); %>
+  <main class="qibla-page">
+    <header class="qibla-heading">
+      <span class="qibla-eyebrow">IBADAH HARIAN</span>
+      <h1>Arah Kiblat</h1>
+      <p>Temukan arah Ka'bah dari lokasi kamu saat ini.</p>
+    </header>
+
+    <section class="qibla-card">
+      <div class="qibla-compass" id="qibla-compass" aria-label="Kompas arah kiblat">
+        <div class="qibla-cardinal q-north">U</div>
+        <div class="qibla-cardinal q-east">T</div>
+        <div class="qibla-cardinal q-south">S</div>
+        <div class="qibla-cardinal q-west">B</div>
+        <div class="qibla-ticks"></div>
+        <div class="qibla-needle" id="qibla-needle">
+          <span class="qibla-needle-tip"></span>
+          <span class="qibla-needle-tail"></span>
+        </div>
+        <div class="qibla-center"><span>☪</span></div>
+      </div>
+      <div class="qibla-degree" id="qibla-degree">---°</div>
+      <p class="qibla-status" id="qibla-status" role="status">Aktifkan lokasi untuk menghitung arah kiblat.</p>
+      <button class="qibla-button" id="qibla-start" type="button">Mulai kompas</button>
+      <p class="qibla-note">Untuk hasil terbaik, aktifkan GPS dan jauhkan ponsel dari benda bermagnet. Kalibrasi kompas jika arah terasa tidak akurat.</p>
+    </section>
+
+    <section class="qibla-info">
+      <div><span>Lokasi</span><strong id="qibla-location">Belum terdeteksi</strong></div>
+      <div><span>Arah dari utara</span><strong id="qibla-bearing">---°</strong></div>
+      <div><span>Jarak ke Ka'bah</span><strong id="qibla-distance">---</strong></div>
+    </section>
+  </main>
+  <%- include('../partials/body/footer'); %>
+  <%- include('../partials/body/scripts'); %>
+  <script>
+  (function () {
+    const kaaba = { lat: 21.422487, lon: 39.826206 };
+    const button = document.getElementById('qibla-start');
+    const status = document.getElementById('qibla-status');
+    const needle = document.getElementById('qibla-needle');
+    const degree = document.getElementById('qibla-degree');
+    const bearingText = document.getElementById('qibla-bearing');
+    const locationText = document.getElementById('qibla-location');
+    const distanceText = document.getElementById('qibla-distance');
+    let qiblaBearing = null;
+    let deviceHeading = null;
+    let listening = false;
+
+    const radians = value => value * Math.PI / 180;
+    const degrees = value => value * 180 / Math.PI;
+    const normalize = value => (value % 360 + 360) % 360;
+
+    function calculate(lat, lon) {
+      const phi1 = radians(lat), phi2 = radians(kaaba.lat);
+      const delta = radians(kaaba.lon - lon);
+      const y = Math.sin(delta) * Math.cos(phi2);
+      const x = Math.cos(phi1) * Math.sin(phi2) -
+        Math.sin(phi1) * Math.cos(phi2) * Math.cos(delta);
+      qiblaBearing = normalize(degrees(Math.atan2(y, x)));
+
+      const dLat = phi2 - phi1, dLon = delta;
+      const a = Math.sin(dLat / 2) ** 2 +
+        Math.cos(phi1) * Math.cos(phi2) * Math.sin(dLon / 2) ** 2;
+      const km = 6371 * 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+
+      bearingText.textContent = qiblaBearing.toFixed(1) + '°';
+      distanceText.textContent = Math.round(km).toLocaleString('id-ID') + ' km';
+      locationText.textContent = lat.toFixed(4) + ', ' + lon.toFixed(4);
+      degree.textContent = qiblaBearing.toFixed(1) + '°';
+      renderNeedle();
+    }
+
+    function renderNeedle() {
+      if (qiblaBearing === null) return;
+      const relative = deviceHeading === null ? qiblaBearing : normalize(qiblaBearing - deviceHeading);
+      needle.style.transform = 'rotate(' + relative + 'deg)';
+      if (deviceHeading === null) {
+        status.textContent = 'Arah kiblat sudah dihitung. Sensor kompas belum tersedia atau belum diizinkan.';
+      } else {
+        status.textContent = 'Kompas aktif · Arahkan ujung panah ke kiblat.';
+      }
+    }
+
+    function onOrientation(event) {
+      let heading = null;
+      if (typeof event.webkitCompassHeading === 'number') {
+        heading = event.webkitCompassHeading;
+      } else if (typeof event.alpha === 'number' && event.absolute) {
+        heading = 360 - event.alpha;
+      }
+      if (heading !== null && Number.isFinite(heading)) {
+        deviceHeading = normalize(heading);
+        renderNeedle();
+      }
+    }
+
+    async function startCompass() {
+      if (!navigator.geolocation) {
+        status.textContent = 'Browser ini tidak mendukung akses lokasi.';
+        return;
+      }
+      button.disabled = true;
+      button.textContent = 'Mendeteksi lokasi…';
+      status.textContent = 'Meminta izin lokasi perangkat…';
+
+      navigator.geolocation.getCurrentPosition(async position => {
+        calculate(position.coords.latitude, position.coords.longitude);
+        if (!listening && window.DeviceOrientationEvent) {
+          try {
+            if (typeof DeviceOrientationEvent.requestPermission === 'function') {
+              const permission = await DeviceOrientationEvent.requestPermission();
+              if (permission !== 'granted') throw new Error('Izin sensor ditolak');
+            }
+            window.addEventListener('deviceorientation', onOrientation, true);
+            listening = true;
+          } catch (error) {
+            status.textContent = 'Arah kiblat dihitung. Izinkan akses gerakan/orientasi agar kompas berputar mengikuti ponsel.';
+          }
+        }
+        if (deviceHeading === null) renderNeedle();
+        button.textContent = 'Perbarui lokasi';
+        button.disabled = false;
+      }, error => {
+        const messages = {
+          1: 'Izin lokasi ditolak. Izinkan lokasi untuk situs QURANA di pengaturan browser.',
+          2: 'Lokasi tidak tersedia. Periksa GPS perangkat.',
+          3: 'Permintaan lokasi terlalu lama. Coba lagi.'
+        };
+        status.textContent = messages[error.code] || 'Gagal mendapatkan lokasi.';
+        button.textContent = 'Coba lagi';
+        button.disabled = false;
+      }, { enableHighAccuracy: true, timeout: 15000, maximumAge: 0 });
+    }
+
+    button.addEventListener('click', startCompass);
+  })();
+  </script>
+</body>
+</html>
