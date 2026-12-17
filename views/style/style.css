@@ -154,3 +154,36 @@ a:hover { color: var(--green-dark); text-decoration: none; }
 @media (prefers-reduced-motion: reduce) {
   .q-nav-link { transition: none; }
 }
+
+
+/* QURANA About page */
+.about-page { max-width: 980px; margin: 30px auto 0; padding: 0 24px; }
+.about-card { overflow: hidden; border-radius: 28px; background: var(--surface); box-shadow: 9px 9px 20px var(--shadow-dark), -9px -9px 20px var(--shadow-light); }
+.about-cover { height: clamp(190px, 36vw, 340px); background: linear-gradient(135deg,#202923,#65736a 48%,#111713); filter: grayscale(1); }
+.about-profile { display:flex; align-items:flex-end; justify-content:space-between; gap:18px; min-height:150px; padding:0 38px 30px; }
+.about-identity { padding-top:28px; }
+.about-identity h1 { margin:0 0 5px; color:var(--ink); font-size:clamp(26px,4vw,38px); font-weight:800; letter-spacing:-1.2px; }
+.about-identity p { margin:0; color:var(--muted); font-size:16px; font-weight:700; }
+.about-avatar { display:grid; place-items:center; width:clamp(104px,18vw,150px); height:clamp(104px,18vw,150px); flex:0 0 auto; margin-top:-74px; border:6px solid var(--surface); border-radius:50%; color:#edf2ee; background:linear-gradient(145deg,#263a31,#718078); font-size:48px; font-weight:800; box-shadow:7px 7px 15px var(--shadow-dark),-7px -7px 15px var(--shadow-light); }
+.about-social { margin:34px 0 0; }
+.about-social h2 { margin:0 0 15px 8px; color:var(--ink); font-size:18px; font-weight:800; }
+.about-social-card { padding:0 28px; border-radius:25px; background:var(--surface); box-shadow:8px 8px 17px var(--shadow-dark),-8px -8px 17px var(--shadow-light); }
+.about-social-link { display:flex; align-items:center; gap:18px; min-height:88px; color:var(--ink)!important; text-decoration:none!important; }
+.about-social-link + .about-social-link { border-top:1px solid rgba(105,125,112,.2); }
+.about-social-icon { display:grid; place-items:center; width:34px; font-size:25px; color:var(--green-dark); }
+.about-social-link strong { font-size:16px; font-weight:800; }
+.about-handle { margin-left:auto; color:var(--muted); font-size:14px; font-weight:800; }
+.about-social-link:hover .about-handle { color:var(--green-dark); }
+@media(max-width:600px) {
+ .about-page { margin-top:20px; padding:0 14px; }
+ .about-card { border-radius:23px; }
+ .about-profile { min-height:135px; padding:0 19px 24px; }
+ .about-avatar { width:108px; height:108px; margin-top:-54px; border-width:5px; }
+ .about-identity h1 { font-size:27px; }
+ .about-identity p { font-size:14px; }
+ .about-social { margin-top:28px; }
+ .about-social-card { padding:0 18px; border-radius:21px; }
+ .about-social-link { min-height:78px; gap:13px; }
+ .about-social-link strong { font-size:15px; }
+ .about-handle { font-size:12px; }
+}
