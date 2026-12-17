@@ -87,15 +87,23 @@
 
     function renderNeedle() {
       if (qiblaBearing === null) return;
-      const relative = deviceHeading === null ? qiblaBearing : normalize(qiblaBearing - deviceHeading);
+      const targetAngle = deviceHeading === null ? qiblaBearing : normalize(qiblaBearing - deviceHeading);
+      if (needleAngle === null) {
+        needleAngle = targetAngle;
+      } else {
+        // Keep an unwrapped angle so the needle always takes the shortest
+        // path across north instead of snapping through a full revolution.
+        const delta = ((targetAngle - normalize(needleAngle) + 540) % 360) - 180;
+        needleAngle += delta;
+      }
       if (deviceHeading !== null) {
         dial.style.transform = 'rotate(' + (-deviceHeading) + 'deg)';
       }
-      needle.style.transform = 'rotate(' + relative + 'deg)';
+      needle.style.transform = 'rotate(' + needleAngle + 'deg)';
       if (deviceHeading === null) {
         status.textContent = 'Arah kiblat sudah dihitung. Putar ponsel perlahan untuk menemukan arahnya.';
       } else {
-        const turn = normalize(relative);
+        const turn = targetAngle;
         if (turn < 4 || turn > 356) {
           status.textContent = 'Kamu sudah menghadap kiblat.';
         } else if (turn <= 180) {
