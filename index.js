@@ -72,7 +72,7 @@ app.get('/404', async (req, res) => {
 });
 
 
-app.get('/doa', async (req, res) => {
+app.get('/tasbih', (req, res) => {\n  res.render('pages/tasbih', { path: '/tasbih' });\n});\n\napp.get('/doa', async (req, res) => {
   res.render('pages/doa', { path: '/doa' });
 });
 
