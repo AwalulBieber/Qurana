@@ -71,6 +71,10 @@ app.get('/404', async (req, res) => {
 	res.render('pages/notfound', { path: '' });
 });
 
+app.get('/kiblat', async (req, res) => {
+	res.render('pages/qibla', { path: '/kiblat' });
+});
+
 app.get('/tentang', async (req, res) => {
 	res.render('pages/about', { path: '/tentang' });
 });
