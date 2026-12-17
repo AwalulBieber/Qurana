@@ -106,6 +106,7 @@
   </main>
   <%- include('../partials/body/footer'); %>
   <%- include('../partials/body/scripts'); %>
+  <script src="/assets/js/faraid.js"></script>
   <script>
   (function(){
     const tabs=[...document.querySelectorAll('.calc-tab')];
@@ -149,13 +150,10 @@
         if(raw!==''&&(!Number.isFinite(value)||!Number.isInteger(value)||value<0||value>Number(el.max||1000))) invalidCounts.push(el.previousElementSibling.textContent);
         heirs[el.dataset.heir]=raw===''?0:(Number.isFinite(value)?value:0);
       });
-      const unsupported=['paternalGrandfather','paternalGrandmother','maternalGrandmother','grandson','granddaughter','fullBrother','fullSister','paternalBrother','paternalSister','uterineBrother','uterineSister','fullNephew','paternalNephew','fullUncle','paternalUncle','fullCousin','paternalCousin'];
-      const advanced=unsupported.filter(k=>heirs[k]>0);
       const problems=[];
       if(moneyErrors.length) problems.push('Isi semua nominal harta dengan angka nol atau lebih: '+moneyErrors.join(', ')+'.');
       if(invalidCounts.length) problems.push('Jumlah ahli waris harus berupa bilangan bulat non-negatif yang valid: '+invalidCounts.join(', ')+'.');
       if(heirs.husband&&heirs.wife) problems.push('Pewaris tidak dapat meninggalkan suami dan istri sekaligus.');
-      if(heirs.father&&heirs.paternalGrandfather) problems.push('Periksa hubungan ayah dan kakek: kakek dari ayah terhalang oleh ayah.');
       if(heirs.mother>1||heirs.father>1||heirs.husband>1||heirs.wife>4) problems.push('Jumlah ahli waris tidak valid.');
       if(gross<=0||owned>gross) problems.push('Nilai harta atau bagian milik pewaris tidak valid.');
       const estate=owned-burial-debt;
@@ -163,64 +161,21 @@
       if(estate<0) problems.push('Biaya dan utang melebihi harta milik pewaris.');
       const willCap=Math.max(0,estate/3);
       if(will>willCap) problems.push('Wasiat melebihi batas sepertiga harta bersih setelah biaya jenazah dan utang. Perlu persetujuan ahli waris atau pemeriksaan khusus.');
-      if(will>0) problems.push('Simulasi mengasumsikan wasiat diberikan kepada bukan ahli waris dan sah. Wasiat kepada ahli waris, sengketa, atau wasiat yang melebihi sepertiga memerlukan persetujuan ahli waris dan verifikasi pihak berwenang.');
-      const distributable=estate-will;
-      if(!heirs.husband&&!heirs.wife&&!heirs.father&&!heirs.mother&&!heirs.son&&!heirs.daughter&&!advanced.length) problems.push('Masukkan minimal satu ahli waris.');
+      if(will>0) problems.push('Untuk menjaga ketepatan, simulasi wasiat belum dihitung otomatis. Verifikasi keabsahan, penerima, dan persetujuan ahli waris kepada ahli Faraid.');
       if(problems.length){
         result.hidden=false;result.innerHTML='<span class="result-kicker">PERLU PERBAIKAN DATA</span><h3>Periksa kembali input</h3><ul>'+problems.map(x=>'<li>'+x+'</li>').join('')+'</ul>';return;
       }
-      if(advanced.length){
-        result.hidden=false;result.innerHTML='<span class="result-kicker">PERLU VERIFIKASI AHLI</span><h3>Kasus Faraid lanjutan terdeteksi</h3><p>Ahli waris yang dipilih memerlukan aturan hijab atau pembahasan khusus Mazhab Syafi’i yang belum diaktifkan pada mesin hitung awal.</p><ul>'+advanced.map(x=>'<li>'+x+'</li>').join('')+'</ul><p>Data harta bersih sebelum wasiat: <strong>'+rupiah(estate)+'</strong>. Sistem tidak akan menerbitkan pembagian yang berisiko keliru.</p>';return;
-      }
-      const descendants=heirs.son+heirs.daughter>0;
-      let shares=[];
-      let fixed=0;
-      const add=(name,count,fraction,amount)=>{if(count>0){shares.push({name,count,fraction,amount});fixed+=amount;}};
-      if(heirs.husband) add('Suami',1,descendants?'1/4':'1/2',distributable*(descendants?0.25:0.5));
-      if(heirs.wife) add('Istri (dibagi bersama)',heirs.wife,descendants?'1/8':'1/4',distributable*(descendants?0.125:0.25));
-      if(heirs.mother){
-        let mf=descendants?'1/6':'1/3';
-        let mv=distributable*(descendants?1/6:1/3);
-        if(heirs.father&&!descendants&&(heirs.husband||heirs.wife)){
-          const spouseShare=distributable*(heirs.husband?0.5:0.25);
-          mv=(distributable-spouseShare)/3;
-          mf='1/3 sisa setelah bagian pasangan';
-        }
-        add('Ibu',1,mf,mv);
-      }
-      if(heirs.father&&descendants) add('Ayah',1,'1/6',distributable/6);
-      let remaining=distributable-fixed;
-      if(remaining<-.01){
-        result.hidden=false;result.innerHTML='<span class="result-kicker">KASUS KHUSUS</span><h3>Perlu penyesuaian bagian</h3><p>Jumlah bagian pasti melebihi harta. Kasus ‘aul atau aturan khusus lain perlu diperiksa sebelum hasil final.</p>';return;
-      }
-      if(heirs.son>0){
-        const units=heirs.son*2+heirs.daughter;
-        if(remaining>0){
-          if(heirs.son) shares.push({name:'Anak laki-laki',count:heirs.son,fraction:'2 bagian per orang',amount:remaining*(heirs.son*2/units)});
-          if(heirs.daughter) shares.push({name:'Anak perempuan',count:heirs.daughter,fraction:'1 bagian per orang',amount:remaining*(heirs.daughter/units)});
-          remaining=0;
-        }
-      } else if(heirs.daughter>0) {
-        const daughterShare=distributable*(heirs.daughter===1?0.5:2/3);
-        shares.push({name:'Anak perempuan',count:heirs.daughter,fraction:heirs.daughter===1?'1/2':'2/3 bersama',amount:daughterShare});
-        fixed+=daughterShare;
-        remaining=distributable-fixed;
-        if(remaining<-.01){
-          result.hidden=false;result.innerHTML='<span class="result-kicker">KASUS ‘AUL</span><h3>Perlu penyesuaian asal masalah</h3><p>Jumlah bagian pasti melebihi harta. Mesin awal belum mengaktifkan penyesuaian ‘aul untuk kombinasi ini, sehingga hasil tidak diterbitkan. Mohon verifikasi ahli Faraid.</p>';return;
-        }
-        if(heirs.father&&remaining>0){
-          shares.push({name:'Ayah (ashabah)',count:1,fraction:'Sisa setelah bagian pasti',amount:remaining});
-          remaining=0;
-        }
-      } else if(heirs.father&&remaining>0) {
-        shares.push({name:'Ayah (ashabah)',count:1,fraction:'Sisa',amount:remaining});
-        remaining=0;
-      }
-      if(remaining>0.01){
-        result.hidden=false;result.innerHTML='<span class="result-kicker">KASUS SISA HARTA</span><h3>Perlu analisis radd atau ashabah</h3><p>Terdapat sisa '+rupiah(remaining)+'. Sistem awal belum menetapkan penerima sisa untuk susunan ahli waris ini. Mohon verifikasi ahli Faraid.</p>';return;
+      const distributable=estate-will;
+      const calculation=window.QuranaFaraid.calculate(heirs,distributable);
+      if(!calculation.ok){
+        const titles={ADVANCED_HEIRS:'Kasus Faraid lanjutan terdeteksi',AWL:'Kasus ‘aul memerlukan verifikasi',RESIDUE:'Sisa harta memerlukan analisis',NO_HEIRS:'Ahli waris belum diisi'};
+        const detail=calculation.heirs?'<ul>'+calculation.heirs.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'';
+        result.hidden=false;
+        result.innerHTML='<span class="result-kicker">PERLU VERIFIKASI AHLI</span><h3>'+(titles[calculation.code]||'Perhitungan belum dapat diterbitkan')+'</h3><p>'+calculation.message+'</p>'+detail+'<p>Harta bersih sebelum pembagian: <strong>'+rupiah(estate)+'</strong>. Sistem tidak menerbitkan hasil yang belum didukung aturan teruji.</p>';
+        return;
       }
       result.hidden=false;
-      result.innerHTML='<span class="result-kicker">HASIL SIMULASI FARAID · MAZHAB SYAFI’I</span><h3>'+rupiah(distributable)+'</h3><p>Harta bersih yang dibagikan setelah kewajiban dan wasiat yang dimasukkan.</p><div class="result-table">'+shares.map(s=>'<div class="result-line"><div><strong>'+s.name+'</strong><small>'+s.fraction+(s.count>1?' · '+s.count+' orang':'')+'</small></div><b>'+rupiah(s.amount)+'</b></div>').join('')+'</div><p class="calc-hint">Hasil ini hanya mencakup kombinasi dasar pasangan, orang tua, dan anak. Periksa kembali status harta bersama, utang, wasiat, serta data ahli waris.</p>';
+      result.innerHTML='<span class="result-kicker">HASIL SIMULASI FARAID · MAZHAB SYAFI’I</span><h3>'+rupiah(distributable)+'</h3><p>Harta bersih yang dibagikan setelah biaya jenazah dan utang.</p><div class="result-table">'+calculation.shares.map(s=>'<div class="result-line"><div><strong>'+s.name+'</strong><small>'+s.fraction+(s.count>1?' · '+s.count+' orang':'')+' · per orang '+rupiah(s.amount/s.count)+'</small></div><b>'+rupiah(s.amount)+'</b></div>').join('')+'</div><p class="calc-hint">Mesin saat ini hanya menerbitkan kombinasi dasar pasangan, orang tua, anak, dan ayah sebagai ashabah. Kasus lanjutan, ‘aul, radd, dan wasiat belum dihitung otomatis.</p>';
     });
   })();
   </script>
