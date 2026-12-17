@@ -495,3 +495,40 @@ body:has(.qibla-modern) { background:var(--surface) !important; color:var(--ink)
  .asma-detail-card{padding:21px 16px;border-radius:20px}
  .asma-detail-arabic{margin:22px 0 17px;font-size:clamp(39px,11vw,55px)}
 }
+\n
+/* QURANA — Tasbih Digital */
+.tasbih-page{max-width:760px;margin:32px auto 0;padding:0 22px 36px}
+.tasbih-heading{text-align:center;margin:0 0 25px}
+.tasbih-heading .eyebrow{display:inline-block;padding:7px 12px;border-radius:30px;color:var(--green);background:var(--surface);box-shadow:inset 2px 2px 5px var(--shadow-dark),inset -2px -2px 5px var(--shadow-light);font-size:10px;font-weight:800;letter-spacing:1.5px}
+.tasbih-heading h1{margin:10px 0 7px;color:var(--ink);font-size:clamp(27px,4vw,36px);font-weight:800;letter-spacing:-1px}
+.tasbih-heading p{color:var(--muted);font-size:13px;line-height:1.7}
+.tasbih-card,.tasbih-total-card{padding:clamp(19px,4vw,28px);border-radius:24px;background:var(--surface);box-shadow:8px 8px 18px var(--shadow-dark),-8px -8px 18px var(--shadow-light)}
+.tasbih-label{display:block;margin-bottom:9px;color:var(--muted);font-size:11px;font-weight:800}
+.tasbih-select{width:100%;min-height:48px;padding:0 14px;border:0;border-radius:14px;outline:none;color:var(--ink);background:var(--surface);box-shadow:inset 4px 4px 8px var(--shadow-dark),inset -4px -4px 8px var(--shadow-light);font-size:13px}
+.tasbih-arabic{margin:26px 0 8px;text-align:center;color:var(--ink);font-family:"LPMQ_IsepMisbah",serif;font-size:clamp(32px,7vw,44px);line-height:1.9}
+.tasbih-latin{text-align:center;color:var(--green-dark);font-size:17px;font-weight:800}
+.tasbih-meaning{text-align:center;margin-top:5px;color:var(--muted);font-size:11px}
+.tasbih-progress-wrap{display:flex;align-items:center;justify-content:center;gap:23px;margin:30px 0 25px}
+.tasbih-progress-ring{--progress:0%;display:grid;place-items:center;flex:0 0 142px;width:142px;height:142px;border-radius:50%;background:conic-gradient(var(--green) var(--progress),rgba(110,140,120,.13) 0);box-shadow:6px 6px 13px var(--shadow-dark),-6px -6px 13px var(--shadow-light)}
+.tasbih-progress-inner{display:flex;align-items:center;justify-content:center;flex-direction:column;width:116px;height:116px;border-radius:50%;background:var(--surface);box-shadow:inset 4px 4px 9px var(--shadow-dark),inset -4px -4px 9px var(--shadow-light)}
+.tasbih-progress-inner strong{color:var(--ink);font-size:35px;font-weight:800;font-variant-numeric:tabular-nums}
+.tasbih-progress-inner span{color:var(--muted);font-size:10px}
+.tasbih-progress-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:6px}
+.tasbih-progress-meta>strong{color:var(--green-dark);font-size:25px;font-weight:800}
+.tasbih-progress-meta>span,.tasbih-progress-meta small{color:var(--muted);font-size:11px}
+.tasbih-progress-track{height:9px;margin:5px 0;border-radius:20px;overflow:hidden;background:var(--surface);box-shadow:inset 3px 3px 6px var(--shadow-dark),inset -3px -3px 6px var(--shadow-light)}
+.tasbih-progress-track span{display:block;width:0;height:100%;border-radius:20px;background:var(--green);transition:width .25s ease}
+.tasbih-targets{display:flex;justify-content:center;gap:10px;margin:0 0 20px}
+.tasbih-target,.tasbih-actions button{min-width:66px;min-height:39px;padding:0 15px;border:0;border-radius:13px;color:var(--muted);background:var(--surface);box-shadow:4px 4px 8px var(--shadow-dark),-4px -4px 8px var(--shadow-light);font-size:12px;font-weight:800;cursor:pointer}
+.tasbih-target.active{color:var(--green-dark);box-shadow:inset 3px 3px 7px var(--shadow-dark),inset -3px -3px 7px var(--shadow-light)}
+.tasbih-tap{display:flex;align-items:center;justify-content:center;flex-direction:column;gap:5px;width:100%;min-height:108px;border:0;border-radius:20px;color:var(--green-dark);background:var(--surface);box-shadow:7px 7px 15px var(--shadow-dark),-7px -7px 15px var(--shadow-light);font-size:13px;font-weight:800;cursor:pointer;transition:transform .15s ease,box-shadow .15s ease}
+.tasbih-tap:active{transform:scale(.99);box-shadow:inset 4px 4px 9px var(--shadow-dark),inset -4px -4px 9px var(--shadow-light)}
+.tasbih-tap.completed{color:var(--green)}
+.tasbih-tap-icon{font-size:27px;font-weight:400;line-height:1}
+.tasbih-actions{display:flex;justify-content:center;gap:12px;margin-top:17px}
+.tasbih-actions button{min-width:105px;font-size:11px}
+.tasbih-total-card{display:flex;align-items:center;flex-direction:column;gap:6px;margin-top:17px;padding:19px}
+.tasbih-total-card span,.tasbih-total-card small{color:var(--muted);font-size:11px}
+.tasbih-total-card strong{color:var(--green-dark);font-size:27px;font-weight:800;font-variant-numeric:tabular-nums}
+.tasbih-note{margin:18px 0 0;text-align:center;color:var(--muted);font-size:10px}
+@media(max-width:480px){.tasbih-page{margin-top:22px;padding:0 13px 28px}.tasbih-heading{margin-bottom:20px}.tasbih-progress-wrap{gap:15px;margin:25px 0 22px}.tasbih-progress-ring{flex-basis:120px;width:120px;height:120px}.tasbih-progress-inner{width:98px;height:98px}.tasbih-progress-inner strong{font-size:30px}.tasbih-progress-meta>strong{font-size:22px}.tasbih-card{padding:17px 14px;border-radius:20px}}
