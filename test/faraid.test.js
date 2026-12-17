@@ -51,10 +51,11 @@ test('kasus radd tanpa ashabah ditolak, tidak dipaksakan', () => {
   assert.equal(r.code, 'RESIDUE');
 });
 
-test('ahli waris lanjutan ditolak untuk verifikasi', () => {
+test('saudara laki-laki kandung terhalang ayah', () => {
   const r = calculate({ father: 1, fullBrother: 1 }, 120);
-  assert.equal(r.ok, false);
-  assert.equal(r.code, 'ADVANCED_HEIRS');
+  assert.equal(r.ok, true);
+  close(r.shares.find(x => x.key === 'father-residue').amount, 120);
+  assert.equal(r.shares.some(x => x.key === 'fullBrother'), false);
 });
 
 test('jumlah ahli waris tidak bulat ditolak', () => {
@@ -134,4 +135,43 @@ test('dua saudara laki-laki kandung berbagi sisa sama rata', () => {
   close(r.shares.find(x => x.key === 'fullBrother').amount, 90);
   close(r.shares.find(x => x.key === 'fullBrother').amount / 2, 45);
   close(r.total, 120);
+});
+
+
+test('satu saudara perempuan kandung mendapat 1/2 tanpa keturunan atau ayah', () => {
+  const r = calculate({ husband: 1, fullSister: 1 }, 120);
+  assert.equal(r.ok, true);
+  close(r.shares.find(x => x.key === 'husband').amount, 60);
+  close(r.shares.find(x => x.key === 'fullSister').amount, 60);
+  close(r.total, 120);
+});
+
+test('dua saudara perempuan kandung mendapat 2/3 bersama', () => {
+  const r = calculate({ husband: 1, fullSister: 2 }, 120);
+  assert.equal(r.ok, false);
+  assert.equal(r.code, 'RESIDUE');
+});
+
+test('saudara perempuan kandung menjadi ashabah ma al ghayr bersama anak perempuan', () => {
+  const r = calculate({ daughter: 1, fullSister: 1 }, 120);
+  assert.equal(r.ok, true);
+  close(r.shares.find(x => x.key === 'daughter').amount, 60);
+  close(r.shares.find(x => x.key === 'fullSister').amount, 60);
+  close(r.total, 120);
+});
+
+test('saudara kandung laki-laki dan perempuan berbagi sisa 2 banding 1', () => {
+  const r = calculate({ wife: 1, fullBrother: 1, fullSister: 1 }, 120);
+  assert.equal(r.ok, true);
+  close(r.shares.find(x => x.key === 'wife').amount, 30);
+  close(r.shares.find(x => x.key === 'fullBrother').amount, 60);
+  close(r.shares.find(x => x.key === 'fullSister').amount, 30);
+  close(r.total, 120);
+});
+
+test('saudara perempuan kandung terhalang ayah', () => {
+  const r = calculate({ father: 1, fullSister: 1 }, 120);
+  assert.equal(r.ok, true);
+  close(r.shares.find(x => x.key === 'father-residue').amount, 120);
+  assert.equal(r.shares.some(x => x.key === 'fullSister'), false);
 });
