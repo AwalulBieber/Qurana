@@ -305,3 +305,33 @@ body:has(.qibla-modern) { background:var(--surface) !important; color:var(--ink)
 .qibla-modern .qibla-extra strong { color:var(--green-dark); }
 .qibla-modern .qibla-extra i { background:var(--shadow-dark); }
 .qibla-modern .qibla-note { color:var(--muted); }
+
+/* Qibla compass: rotating bearing dial with a smoothly-following pointer */
+.qibla-modern .qibla-dial {
+  position:absolute;
+  inset:0;
+  border-radius:50%;
+  transform:rotate(0deg);
+  transform-origin:50% 50%;
+  transition:none;
+  will-change:transform;
+}
+.qibla-modern .qibla-dial .qibla-cardinal,
+.qibla-modern .qibla-dial .qibla-ticks,
+.qibla-modern .qibla-dial .qibla-kaaba-marker { pointer-events:none; }
+.qibla-modern .qibla-kaaba-marker {
+  top:50%;
+  left:50%;
+  right:auto;
+  bottom:auto;
+  transform:translate(-50%,-50%) rotate(var(--qibla-bearing, 0deg)) translateY(calc(-1 * min(34vw, 205px)));
+}
+.qibla-modern .qibla-kaaba-marker span {
+  display:block;
+  transform:rotate(calc(-1 * var(--qibla-bearing, 0deg)));
+}
+.qibla-modern .qibla-needle {
+  transition:transform .12s linear;
+  will-change:transform;
+}
+
