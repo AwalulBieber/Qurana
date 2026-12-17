@@ -91,8 +91,12 @@
     function onOrientation(event) {
       let heading = null;
       if (typeof event.webkitCompassHeading === 'number') {
+        // Safari/iOS exposes a compass heading directly.
         heading = event.webkitCompassHeading;
-      } else if (typeof event.alpha === 'number' && event.absolute) {
+      } else if (typeof event.alpha === 'number' &&
+                 (event.absolute === true || event.type === 'deviceorientationabsolute')) {
+        // Android Chrome commonly reports an absolute heading through
+        // deviceorientationabsolute; do not require a separate permission.
         heading = 360 - event.alpha;
       }
       if (heading !== null && Number.isFinite(heading)) {
@@ -125,6 +129,9 @@
           try {
             const permission = await orientationPermission;
             if (permission !== 'granted') throw new Error('Izin sensor ditolak');
+            // Android Chrome may emit the absolute compass on this event
+            // while regular deviceorientation has absolute=false.
+            window.addEventListener('deviceorientationabsolute', onOrientation, true);
             window.addEventListener('deviceorientation', onOrientation, true);
             listening = true;
           } catch (error) {
