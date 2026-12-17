@@ -385,3 +385,49 @@ body:has(.qibla-modern) { background:var(--surface) !important; color:var(--ink)
  .dua-list-preview { margin-top:12px; }
  .dua-list-translation { font-size:11px; }
 }
+
+
+/* QURANA — refreshed Doa Harian list */
+.daily-dua-page{max-width:980px;margin:32px auto 0;padding:0 22px 34px}
+.daily-dua-heading{margin-bottom:28px}
+.daily-dua-heading .eyebrow{display:inline-block;padding:7px 12px;border-radius:30px;background:var(--surface);box-shadow:inset 2px 2px 5px var(--shadow-dark),inset -2px -2px 5px var(--shadow-light)}
+.daily-dua-heading h1{letter-spacing:-1px}
+.dua-tools{max-width:790px;margin:0 auto 20px}
+#dua-search{min-height:52px;border-radius:16px;padding:0 18px;font-size:13px}
+.dua-filters{gap:10px;padding:16px 4px 12px}
+.dua-filter{padding:10px 16px;border-radius:14px}
+.dua-count{max-width:900px;margin:0 auto 13px;padding:0 4px;font-size:12px}
+.daily-dua-list{display:flex;flex-direction:column;gap:13px}
+.dua-list-item{gap:16px;padding:21px;border-radius:22px;box-shadow:7px 7px 16px var(--shadow-dark),-7px -7px 16px var(--shadow-light);transition:transform .2s ease}
+.dua-list-item:active{transform:scale(.995)}
+.dua-list-number{flex-basis:42px;height:42px;border-radius:14px}
+.dua-list-heading{align-items:flex-start}
+.dua-list-heading h2{font-size:15px;line-height:1.55}
+.dua-list-preview{display:block;width:100%;margin:18px 0 16px;overflow-wrap:anywhere;white-space:normal;word-break:normal;font-size:clamp(25px,4.2vw,34px);line-height:2.05;text-align:right;direction:rtl;unicode-bidi:plaintext}
+.dua-section{padding:13px 15px;border-radius:15px;background:rgba(255,255,255,.19)}
+.dua-section-label{display:block;margin-bottom:6px;color:var(--green);font-size:9px;font-weight:800;letter-spacing:1px;text-transform:uppercase}
+.dua-list-translation{margin:0;color:var(--ink);font-size:13px;line-height:1.9}
+.dua-list-detail{margin-top:13px;padding:0}
+.dua-list-detail summary{display:inline-flex;align-items:center;gap:8px;min-height:35px;padding:0 12px;border-radius:11px;background:var(--surface);box-shadow:4px 4px 8px var(--shadow-dark),-4px -4px 8px var(--shadow-light);font-size:10px}
+.dua-detail-body{padding:13px 2px 2px}
+.dua-detail-body .daily-dua-latin,.dua-reference{margin:0 0 13px;color:var(--muted);font-size:12px;line-height:1.9;overflow-wrap:anywhere}
+.dua-reference{white-space:normal}
+.dua-data-note{margin:22px 0 0;text-align:center;color:var(--muted);font-size:10px}
+.dua-data-note a{color:var(--green-dark);font-weight:800;text-decoration:none}
+.dua-loading,.dua-empty{padding:28px 20px;border-radius:18px;background:var(--surface);box-shadow:inset 4px 4px 8px var(--shadow-dark),inset -4px -4px 8px var(--shadow-light);color:var(--muted);font-size:13px;line-height:1.8;text-align:center}
+.dua-empty small{font-size:11px}
+@media(max-width:600px){
+ .daily-dua-page{margin-top:22px;padding:0 13px 28px}
+ .daily-dua-heading{margin-bottom:22px}
+ .daily-dua-heading p{max-width:280px;margin:0 auto;line-height:1.7}
+ .dua-tools{margin-bottom:15px}
+ .dua-filters{margin:0 -2px;gap:8px}
+ .dua-filter{padding:9px 13px}
+ .dua-list-item{gap:11px;padding:15px 13px;border-radius:18px}
+ .dua-list-number{flex-basis:34px;height:34px;border-radius:11px;font-size:10px}
+ .dua-list-heading h2{font-size:13px;flex:1 1 150px}
+ .dua-list-preview{margin:14px 0 13px;font-size:clamp(24px,7vw,31px);line-height:2}
+ .dua-section{padding:11px 12px}
+ .dua-list-translation{font-size:12px;line-height:1.85}
+ .dua-detail-body .daily-dua-latin,.dua-reference{font-size:11px}
+}
