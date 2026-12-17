@@ -15,7 +15,7 @@
 <!-- LIST START -->
 <div id="list">
 	<% ayat.forEach(function(apis) { %>
-		<div class="box">
+		<div class="box quran-ayah" id="ayat-<%= apis.nomor %>" data-ayah="<%= apis.nomor %>" data-surah="<%= api.nomor %>" data-surah-name="<%= api.nama_latin %>">
 			<h4 class="nomor"><%= apis.nomor %>.</h4>
 			<h3 class="arab" dir="auto"><%= apis.ar %></h3>
 			<p class="latin"><%= apis.tr %></p>
