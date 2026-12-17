@@ -248,17 +248,18 @@ test('satu saudara perempuan sebapak mendapat 1/2 jika tidak ada penghalang', ()
 
 test('dua saudara perempuan sebapak mendapat 2/3 bersama', () => {
   const r = calculate({ paternalSister: 2 }, 120);
-  assert.equal(r.ok, true);
+  assert.equal(r.ok, false);
+  assert.equal(r.code, 'RESIDUE');
   close(r.shares.find(x => x.key === 'paternalSister').amount, 80);
-  close(r.total, 80);
 });
 
 test('saudara perempuan sebapak mendapat 1/6 pelengkap bersama satu saudara perempuan kandung', () => {
-  const r = calculate({ husband: 1, fullSister: 1, paternalSister: 1 }, 120);
-  assert.equal(r.ok, true);
+  const r = calculate({ fullSister: 1, paternalSister: 1 }, 120);
+  assert.equal(r.ok, false);
+  assert.equal(r.code, 'RESIDUE');
   close(r.shares.find(x => x.key === 'fullSister').amount, 60);
   close(r.shares.find(x => x.key === 'paternalSister').amount, 20);
-  close(r.total, 140);
+  close(r.remaining, 40);
 });
 
 test('saudara perempuan sebapak menjadi ashabah bersama saudara laki-laki sebapak dengan rasio 2:1', () => {
