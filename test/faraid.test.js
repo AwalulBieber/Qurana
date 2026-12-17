@@ -146,10 +146,13 @@ test('satu saudara perempuan kandung mendapat 1/2 tanpa keturunan atau ayah', ()
   close(r.total, 120);
 });
 
-test('dua saudara perempuan kandung mendapat 2/3 bersama', () => {
+test('dua saudara perempuan kandung bersama suami diselesaikan dengan aul', () => {
   const r = calculate({ husband: 1, fullSister: 2 }, 120);
-  assert.equal(r.ok, false);
-  assert.equal(r.code, 'AWL');
+  assert.equal(r.ok, true);
+  assert.equal(r.method, 'awl');
+  close(r.shares.find(x => x.key === 'husband').amount, 120 * 3/7);
+  close(r.shares.find(x => x.key === 'fullSister').amount, 120 * 4/7);
+  close(r.total, 120);
 });
 
 test('saudara perempuan kandung menjadi ashabah ma al ghayr bersama anak perempuan', () => {
@@ -288,4 +291,11 @@ test('saudara perempuan sebapak terhalang saudara laki-laki kandung', () => {
   const r = calculate({ fullBrother: 1, paternalSister: 1 }, 120);
   assert.equal(r.ok, true);
   assert.equal(r.shares.some(x => x.key === 'paternalSister'), false);
+});
+
+
+test('kasus musytarakah ditahan untuk pemeriksaan khusus', () => {
+  const r = calculate({ husband: 1, mother: 1, uterineBrother: 1, uterineSister: 1, fullBrother: 1, fullSister: 1 }, 120);
+  assert.equal(r.ok, false);
+  assert.equal(r.code, 'MUSYTARAKAH');
 });
