@@ -62,3 +62,33 @@ test('jumlah ahli waris tidak bulat ditolak', () => {
   assert.equal(r.ok, false);
   assert.equal(r.code, 'INVALID_COUNT');
 });
+
+test('satu saudara seibu mendapat 1/6 jika tidak terhalang', () => {
+  const r = calculate({ husband: 1, uterineBrother: 1 }, 120);
+  assert.equal(r.ok, true);
+  close(r.shares.find(x => x.key === 'husband').amount, 60);
+  close(r.shares.find(x => x.key === 'uterineBrother').amount, 20);
+  close(r.total, 80);
+});
+
+test('dua saudara seibu berbagi 1/3 sama rata', () => {
+  const r = calculate({ wife: 1, uterineBrother: 1, uterineSister: 1 }, 120);
+  assert.equal(r.ok, false);
+  assert.equal(r.code, 'RESIDUE');
+  close(r.remaining, 50);
+});
+
+test('saudara seibu terhalang ayah tetapi mengurangi bagian ibu', () => {
+  const r = calculate({ father: 1, mother: 1, uterineBrother: 1, uterineSister: 1 }, 120);
+  assert.equal(r.ok, true);
+  close(r.shares.find(x => x.key === 'mother').amount, 20);
+  close(r.shares.find(x => x.key === 'father-residue').amount, 100);
+  assert.equal(r.shares.some(x => x.key.startsWith('uterine')), false);
+});
+
+test('saudara seibu terhalang keturunan', () => {
+  const r = calculate({ son: 1, uterineBrother: 1 }, 120);
+  assert.equal(r.ok, true);
+  close(r.shares.find(x => x.key === 'son').amount, 100);
+  assert.equal(r.shares.some(x => x.key.startsWith('uterine')), false);
+});
