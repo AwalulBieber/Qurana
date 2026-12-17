@@ -5,12 +5,17 @@
 </head>
 <body>
   <%- include('../partials/body/navbar'); %>
-  <main class="qibla-page">
+  <main class="qibla-page qibla-modern">
     <header class="qibla-heading">
-      <span class="qibla-eyebrow">IBADAH HARIAN</span>
-      <h1>Arah Kiblat</h1>
-      <p>Temukan arah Ka'bah dari lokasi kamu saat ini.</p>
+      <span class="qibla-eyebrow">QURANA · IBADAH HARIAN</span>
+      <h1>Pencari Arah Kiblat</h1>
+      <p>Ikuti kompas untuk menemukan arah Ka'bah.</p>
     </header>
+
+    <div class="qibla-location-row">
+      <div class="qibla-location-pill"><span class="qibla-location-pin">⌖</span><strong id="qibla-location">Lokasi belum terdeteksi</strong><span>🇮🇩</span></div>
+      <button class="qibla-share" id="qibla-share" type="button" aria-label="Bagikan arah kiblat">↥</button>
+    </div>
 
     <section class="qibla-card">
       <div class="qibla-compass" id="qibla-compass" aria-label="Kompas arah kiblat">
@@ -19,22 +24,18 @@
         <div class="qibla-cardinal q-south">S</div>
         <div class="qibla-cardinal q-west">B</div>
         <div class="qibla-ticks"></div>
+        <div class="qibla-kaaba-marker" aria-hidden="true"><span></span></div>
         <div class="qibla-needle" id="qibla-needle">
           <span class="qibla-needle-tip"></span>
           <span class="qibla-needle-tail"></span>
         </div>
-        <div class="qibla-center"><span>☪</span></div>
+        <div class="qibla-center"><span>✦</span></div>
       </div>
       <div class="qibla-degree" id="qibla-degree">---°</div>
-      <p class="qibla-status" id="qibla-status" role="status">Aktifkan lokasi untuk menghitung arah kiblat.</p>
+      <p class="qibla-status" id="qibla-status" role="status">Tekan tombol untuk mendeteksi lokasi dan arah kiblat.</p>
       <button class="qibla-button" id="qibla-start" type="button">Mulai kompas</button>
-      <p class="qibla-note">Untuk hasil terbaik, aktifkan GPS dan jauhkan ponsel dari benda bermagnet. Kalibrasi kompas jika arah terasa tidak akurat.</p>
-    </section>
-
-    <section class="qibla-info">
-      <div><span>Lokasi</span><strong id="qibla-location">Belum terdeteksi</strong></div>
-      <div><span>Arah dari utara</span><strong id="qibla-bearing">---°</strong></div>
-      <div><span>Jarak ke Ka'bah</span><strong id="qibla-distance">---</strong></div>
+      <div class="qibla-extra"><span>Arah dari utara</span><strong id="qibla-bearing">---°</strong><i></i><span>Jarak ke Ka'bah</span><strong id="qibla-distance">---</strong></div>
+      <p class="qibla-note">Aktifkan lokasi perangkat. Jauhkan ponsel dari benda bermagnet agar pembacaan kompas lebih akurat.</p>
     </section>
   </main>
   <%- include('../partials/body/footer'); %>
@@ -72,7 +73,7 @@
 
       bearingText.textContent = qiblaBearing.toFixed(1) + '°';
       distanceText.textContent = Math.round(km).toLocaleString('id-ID') + ' km';
-      locationText.textContent = lat.toFixed(4) + ', ' + lon.toFixed(4);
+      locationText.textContent = lat.toFixed(3) + ', ' + lon.toFixed(3);
       degree.textContent = qiblaBearing.toFixed(1) + '°';
       renderNeedle();
     }
@@ -82,9 +83,16 @@
       const relative = deviceHeading === null ? qiblaBearing : normalize(qiblaBearing - deviceHeading);
       needle.style.transform = 'rotate(' + relative + 'deg)';
       if (deviceHeading === null) {
-        status.textContent = 'Arah kiblat sudah dihitung. Sensor kompas belum tersedia atau belum diizinkan.';
+        status.textContent = 'Arah kiblat sudah dihitung. Putar ponsel perlahan untuk menemukan arahnya.';
       } else {
-        status.textContent = 'Kompas aktif · Arahkan ujung panah ke kiblat.';
+        const turn = normalize(relative);
+        if (turn < 4 || turn > 356) {
+          status.textContent = 'Kamu sudah menghadap kiblat.';
+        } else if (turn <= 180) {
+          status.textContent = 'Putar ke kanan untuk menghadap kiblat.';
+        } else {
+          status.textContent = 'Putar ke kiri untuk menghadap kiblat.';
+        }
       }
     }
 
@@ -154,6 +162,18 @@
     }
 
     button.addEventListener('click', startCompass);
+
+    const shareButton = document.getElementById('qibla-share');
+    shareButton.addEventListener('click', async () => {
+      const shareData = { title: 'Arah Kiblat · QURANA', text: 'Temukan arah kiblat bersama QURANA.', url: window.location.href };
+      try {
+        if (navigator.share) await navigator.share(shareData);
+        else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(window.location.href);
+          status.textContent = 'Tautan QURANA berhasil disalin.';
+        }
+      } catch (error) { /* User cancelled the share sheet. */ }
+    });
   })();
   </script>
 </body>
