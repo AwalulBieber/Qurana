@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><%- include('../partials/head/header'); %></head>
+<body>
+  <%- include('../partials/body/navbar'); %>
+  <main class="asma-page">
+    <header class="asma-heading">
+      <span class="eyebrow">99 NAMA ALLAH</span>
+      <h1>Asmaul Husna</h1>
+      <p>Mengenal nama-nama Allah yang indah beserta maknanya.</p>
+    </header>
+    <section id="asma-index">
+      <div class="asma-search-wrap"><input id="asma-search" type="search" placeholder="Cari nama, latin, atau arti..." aria-label="Cari Asmaul Husna"></div>
+      <p class="asma-count" id="asma-count" aria-live="polite">Memuat 99 nama…</p>
+      <div class="asma-list" id="asma-list"><div class="asma-loading">Menyiapkan Asmaul Husna…</div></div>
+      <p class="asma-source">Data nama dan makna: <a href="https://www.housemuslim.org/docs/api/content" target="_blank" rel="noopener">House Muslim API</a>.</p>
+    </section>
+    <section class="asma-detail-view" id="asma-detail" hidden aria-live="polite"></section>
+  </main>
+  <%- include('../partials/body/footer'); %>
+  <%- include('../partials/body/scripts'); %>
+  <script>
+  (function(){
+    const API='https://api.housemuslim.org/api/v1/asmaul-husna';
+    const list=document.getElementById('asma-list'),search=document.getElementById('asma-search');
+    const count=document.getElementById('asma-count'),index=document.getElementById('asma-index');
+    const detail=document.getElementById('asma-detail');
+    let names=[];
+    const esc=v=>String(v??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+    function render(){
+      const q=search.value.trim().toLocaleLowerCase('id');
+      const rows=names.filter(n=>(n.latin+' '+n.meaning+' '+n.arabic).toLocaleLowerCase('id').includes(q));
+      count.textContent=rows.length+' dari '+names.length+' nama';
+      if(!rows.length){list.innerHTML='<div class="asma-empty">Nama tidak ditemukan. Coba kata kunci lain.</div>';return;}
+      list.innerHTML=rows.map(n=>'<button class="asma-item" type="button" data-id="'+n.id+'"><span class="asma-number">'+String(n.id).padStart(2,'0')+'</span><span class="asma-item-copy"><span class="asma-item-arabic" lang="ar" dir="rtl">'+esc(n.arabic)+'</span><strong>'+esc(n.latin)+'</strong><small>'+esc(n.meaning)+'</small></span><span class="asma-arrow" aria-hidden="true">›</span></button>').join('');
+      list.querySelectorAll('.asma-item').forEach(b=>b.addEventListener('click',()=>openName(Number(b.dataset.id))));
+    }
+    function openName(id){
+      const n=names.find(x=>x.id===id);if(!n)return;
+      detail.innerHTML='<button class="asma-back" type="button">‹ Kembali ke daftar</button><article class="asma-detail-card"><span class="asma-detail-number">ASMAUL HUSNA KE-'+String(n.id).padStart(2,'0')+'</span><div class="asma-detail-arabic" lang="ar" dir="rtl">'+esc(n.arabic)+'</div><h2>'+esc(n.latin)+'</h2><p class="asma-meaning">'+esc(n.meaning)+'</p>'+(n.explanation?'<div class="asma-explanation"><span>Penjelasan</span><p>'+esc(n.explanation)+'</p></div>':'')+'</article>';
+      index.hidden=true;detail.hidden=false;detail.querySelector('.asma-back').addEventListener('click',closeName);window.scrollTo({top:0,behavior:'smooth'});
+    }
+    function closeName(){detail.hidden=true;index.hidden=false;window.scrollTo({top:0,behavior:'smooth'});}
+    search.addEventListener('input',render);
+    fetch(API).then(r=>{if(!r.ok)throw new Error('Sumber data tidak dapat diakses.');return r.json();})
+      .then(payload=>{
+        const raw=Array.isArray(payload)?payload:(Array.isArray(payload.data)?payload.data:(Array.isArray(payload.data?.names)?payload.data.names:(Array.isArray(payload.names)?payload.names:[])));
+        if(!raw.length)throw new Error('Format data Asmaul Husna belum sesuai.');
+        names=raw.map((x,i)=>({id:Number(x.id??x.number??i+1),arabic:x.name_arabic??x.arabic??x.name?.arabic??'',latin:x.transliteration??x.latin??x.name?.transliteration??'',meaning:x.meaning_id??x.meaning??x.translated??x.name?.translated??'',explanation:x.explanation_id??x.explanation??''})).filter(x=>x.arabic||x.latin||x.meaning);
+        names.sort((a,b)=>a.id-b.id);render();
+      }).catch(err=>{count.textContent='Asmaul Husna belum dapat dimuat';list.innerHTML='<div class="asma-empty">Data belum berhasil dimuat. Periksa koneksi internet lalu muat ulang halaman.<br><small>'+esc(err.message)+'</small></div>';});
+  })();
+  </script>
+</body>
+</html>
