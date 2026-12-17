@@ -21,7 +21,7 @@
     </div>
     <p class="dua-count" id="dua-count" aria-live="polite"></p>
     <section class="daily-dua-list" id="daily-dua-list" aria-label="Daftar doa harian"></section>
-    <p class="dua-voice-note">Audio menggunakan suara yang tersedia di perangkat. Pilihan suara dan karakter suaranya dapat berbeda pada setiap HP.</p>
+    <p class="dua-voice-note">Rekaman bacaan oleh Muhammad Jumah · Sumber audio: OpenDua (CC BY 4.0).</p>
   </main>
   <%- include('../partials/body/footer'); %>
   <%- include('../partials/body/scripts'); %>
@@ -57,32 +57,75 @@
     ];
     const list=document.getElementById('daily-dua-list'), search=document.getElementById('dua-search'), count=document.getElementById('dua-count');
     let filter='Semua';
+    let cataloguePromise=null;
+    let currentAudio=null, currentButton=null;
+    const audioCache=new Map();
+    const normalizeArabic=value=>(value||'').normalize('NFD').replace(/[\\u064B-\\u065F\\u0670\\u0640]/g,'').replace(/[\\s\\p{P}]/gu,'');
+    function getCatalogue(){
+      if(!cataloguePromise){
+        cataloguePromise=fetch('https://opendua.org/v0.0.5/catalogue.json')
+          .then(r=>{if(!r.ok)throw new Error('Katalog audio tidak dapat dimuat');return r.json();})
+          .then(data=>Array.isArray(data)?data:(data.entries||data.data||[]));
+      }
+      return cataloguePromise;
+    }
+    function recordingFrom(entry){
+      for(const variation of (entry.variations||[])){
+        for(const step of (variation.steps||[])){
+          if(step.type!=='recitation')continue;
+          const rec=(step.recordings||[]).find(x=>x.url);
+          if(rec)return rec;
+        }
+      }
+      return null;
+    }
+    async function findRecording(dua){
+      if(audioCache.has(dua.title))return audioCache.get(dua.title);
+      const promise=(async()=>{
+        const entries=await getCatalogue();
+        const target=normalizeArabic(dua.arab);
+        let best=null,bestScore=0;
+        for(const entry of entries){
+          const rec=recordingFrom(entry); if(!rec)continue;
+          const arabic=(entry.variations||[]).flatMap(v=>(v.steps||[]).flatMap(s=>(s.items||[]).map(i=>i.dua&&i.dua.arabic||''))).join(' ');
+          const candidate=normalizeArabic(arabic);
+          if(!candidate||!target)continue;
+          let common=0;
+          for(let i=0;i<target.length;i++)if(candidate.includes(target.slice(i,Math.min(i+12,target.length))))common=Math.max(common,Math.min(12,target.length-i));
+          const score=common/Math.min(12,target.length);
+          if(score>bestScore){bestScore=score;best=rec;}
+        }
+        return bestScore>=0.75?best:null;
+      })();
+      audioCache.set(dua.title,promise);
+      return promise;
+    }
     function render(){
       const q=search.value.trim().toLocaleLowerCase('id');
       const found=duas.filter(d=>(filter==='Semua'||d.cat===filter)&&[d.title,d.arab,d.latin,d.meaning].join(' ').toLocaleLowerCase('id').includes(q));
       count.textContent=found.length+' doa ditemukan';
-      list.innerHTML=found.map((d,i)=>'<article class="daily-dua-card"><div class="dua-card-top"><span class="dua-category">'+d.cat+'</span><span class="dua-number">'+String(duas.indexOf(d)+1).padStart(2,'0')+'</span></div><h2>'+d.title+'</h2><p class="daily-dua-arabic" dir="rtl" lang="ar">'+d.arab+'</p><span class="daily-dua-label">Bacaan Latin</span><p class="daily-dua-latin">'+d.latin+'</p><div class="dua-audio-row"><button class="dua-play" data-say="arab" data-index="'+duas.indexOf(d)+'" aria-label="Putar bacaan Arab">▶ <span>Putar doa</span></button><button class="dua-play dua-play-meaning" data-say="meaning" data-index="'+duas.indexOf(d)+'" aria-label="Putar arti doa">▶ <span>Putar artinya</span></button></div><span class="daily-dua-label">Artinya</span><p class="daily-dua-meaning">'+d.meaning+'</p><span class="daily-dua-source">'+d.source+'</span></article>').join('');
+      list.innerHTML=found.map((d)=>'<article class="dua-list-item"><div class="dua-list-number">'+String(duas.indexOf(d)+1).padStart(2,'0')+'</div><div class="dua-list-content"><div class="dua-list-heading"><h2>'+d.title+'</h2><span class="dua-category">'+d.cat+'</span></div><p class="dua-list-preview" dir="rtl" lang="ar">'+d.arab+'</p><p class="dua-list-translation">'+d.meaning+'</p><div class="dua-list-actions"><button class="dua-play" data-index="'+duas.indexOf(d)+'" aria-label="Putar bacaan doa"><span class="dua-play-icon">▶</span><span>Putar bacaan</span></button><span class="daily-dua-source">'+d.source+'</span></div><details class="dua-list-detail"><summary>Lihat latin & selengkapnya</summary><span class="daily-dua-label">Bacaan Latin</span><p class="daily-dua-latin">'+d.latin+'</p></details></div></article>').join('');
     }
     search.addEventListener('input',render);
     document.querySelectorAll('.dua-filter').forEach(btn=>btn.addEventListener('click',()=>{document.querySelectorAll('.dua-filter').forEach(b=>b.classList.remove('active'));btn.classList.add('active');filter=btn.dataset.filter;render();}));
-    list.addEventListener('click',e=>{
-      const btn=e.target.closest('button[data-say]'); if(!btn)return;
-      if(!('speechSynthesis' in window)){alert('Fitur suara belum didukung browser ini.');return;}
-      window.speechSynthesis.cancel();
-      const d=duas[Number(btn.dataset.index)], isArabic=btn.dataset.say==='arab';
-      const utterance=new SpeechSynthesisUtterance(isArabic?d.arab:d.meaning);
-      utterance.lang=isArabic?'ar-SA':'id-ID';
-      utterance.rate=isArabic?0.78:0.86;
-      utterance.pitch=1.38;
-      const voices=window.speechSynthesis.getVoices();
-      const voice=voices.find(v=>v.lang.toLowerCase().startsWith(isArabic?'ar':'id'));
-      if(voice)utterance.voice=voice;
-      btn.classList.add('speaking');
-      utterance.onend=utterance.onerror=()=>btn.classList.remove('speaking');
-      window.speechSynthesis.speak(utterance);
+    list.addEventListener('click',async e=>{
+      const btn=e.target.closest('button[data-index]'); if(!btn)return;
+      const dua=duas[Number(btn.dataset.index)];
+      if(currentAudio&&!currentAudio.paused&&currentButton===btn){currentAudio.pause();btn.classList.remove('speaking');btn.querySelector('.dua-play-icon').textContent='▶';return;}
+      if(currentAudio){currentAudio.pause();currentAudio.currentTime=0;}
+      if(currentButton){currentButton.classList.remove('speaking');const icon=currentButton.querySelector('.dua-play-icon');if(icon)icon.textContent='▶';}
+      btn.disabled=true;btn.querySelector('span:last-child').textContent='Memuat audio…';
+      try{
+        const recording=await findRecording(dua);
+        if(!recording)throw new Error('Rekaman untuk doa ini belum tersedia di katalog.');
+        currentAudio=new Audio(recording.url);currentButton=btn;
+        currentAudio.addEventListener('ended',()=>{btn.classList.remove('speaking');btn.querySelector('.dua-play-icon').textContent='▶';btn.querySelector('span:last-child').textContent='Putar bacaan';});
+        await currentAudio.play();
+        btn.classList.add('speaking');btn.querySelector('.dua-play-icon').textContent='Ⅱ';btn.querySelector('span:last-child').textContent='Sedang diputar';
+      }catch(err){alert(err.message||'Audio belum dapat diputar. Coba lagi.');}
+      finally{btn.disabled=false;if(!btn.classList.contains('speaking'))btn.querySelector('span:last-child').textContent='Putar bacaan';}
     });
-    render();
-  })();
+
   </script>
 </body>
 </html>
