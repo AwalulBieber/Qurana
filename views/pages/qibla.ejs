@@ -100,6 +100,7 @@
         dial.style.transform = 'rotate(' + (-deviceHeading) + 'deg)';
       }
       needle.style.transform = 'rotate(0deg)';
+      status.classList.remove('qibla-turn-hint');
       if (deviceHeading === null) {
         status.textContent = 'Arah kiblat sudah dihitung. Putar ponsel perlahan untuk menemukan arahnya.';
       } else {
@@ -108,8 +109,10 @@
           status.textContent = 'Kamu sudah menghadap kiblat.';
         } else if (turn <= 180) {
           status.textContent = 'Putar ke kanan untuk menghadap kiblat.';
+          status.classList.add('qibla-turn-hint');
         } else {
           status.textContent = 'Putar ke kiri untuk menghadap kiblat.';
+          status.classList.add('qibla-turn-hint');
         }
       }
     }
