@@ -72,6 +72,10 @@ app.get('/404', async (req, res) => {
 });
 
 
+app.get('/assets/js/faraid.js', (req, res) => {
+  res.sendFile('lib/faraid.js', { root: __dirname });
+});
+
 app.get('/kalkulator-islami', (req, res) => {
   res.render('pages/kalkulator_islami', { path: '/kalkulator-islami' });
 });
