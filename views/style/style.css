@@ -263,3 +263,45 @@ body:has(.qibla-modern) { background:#061d3e !important; }
  .qibla-modern .qibla-compass { width:min(78vw,500px); border-width:14px; }
  .qibla-modern .qibla-degree { margin-top:23px; }
 }
+
+
+/* QURANA — Qibla palette aligned with the sage neumorphic theme */
+body:has(.qibla-modern) { background:var(--surface) !important; color:var(--ink); }
+.qibla-modern { color:var(--ink); }
+.qibla-modern .qibla-eyebrow { color:var(--green); }
+.qibla-modern .qibla-heading h1 { color:var(--ink); }
+.qibla-modern .qibla-heading p { color:var(--muted); }
+.qibla-location-pill,.qibla-share {
+  color:var(--ink); background:var(--surface);
+  box-shadow:6px 6px 13px var(--shadow-dark),-6px -6px 13px var(--shadow-light);
+}
+.qibla-location-pin { color:var(--green); }
+.qibla-location-pill strong { color:var(--ink); }
+.qibla-modern .qibla-compass {
+  background:#f0f4ef; border-color:#dce5dd;
+  box-shadow:9px 9px 18px var(--shadow-dark),-9px -9px 18px var(--shadow-light),inset 0 0 0 2px #fff;
+}
+.qibla-modern .qibla-compass:before { border-color:#d4dfd6; }
+.qibla-modern .qibla-ticks {
+  background:repeating-conic-gradient(from 0deg,#9eafa2 0deg 0.6deg,transparent 0.6deg 6deg);
+}
+.qibla-modern .qibla-cardinal {
+  position:absolute; z-index:2; color:#718078; font-size:clamp(16px,3vw,23px); font-weight:800;
+}
+.qibla-modern .q-north { top:7%; left:50%; right:auto; bottom:auto; transform:translateX(-50%); color:var(--green-dark); }
+.qibla-modern .q-east { top:50%; right:7%; left:auto; bottom:auto; transform:translateY(-50%); color:var(--green-dark); }
+.qibla-modern .q-south { bottom:7%; left:50%; top:auto; right:auto; transform:translateX(-50%); }
+.qibla-modern .q-west { top:50%; left:7%; right:auto; bottom:auto; transform:translateY(-50%); }
+.qibla-modern .qibla-kaaba-marker span { background:linear-gradient(to bottom,#263a31 0 27%,#bd956f 28% 42%,#3f6652 43% 100%); }
+.qibla-modern .qibla-needle-tip { background:var(--green); }
+.qibla-modern .qibla-center { background:#789b83; border-color:#f0f4ef; }
+.qibla-modern .qibla-degree { color:var(--ink); }
+.qibla-modern .qibla-status { color:var(--green-dark); }
+.qibla-modern .qibla-button {
+  color:var(--green-dark); background:var(--surface);
+  border:0; box-shadow:6px 6px 13px var(--shadow-dark),-6px -6px 13px var(--shadow-light);
+}
+.qibla-modern .qibla-extra { color:var(--muted); }
+.qibla-modern .qibla-extra strong { color:var(--green-dark); }
+.qibla-modern .qibla-extra i { background:var(--shadow-dark); }
+.qibla-modern .qibla-note { color:var(--muted); }
