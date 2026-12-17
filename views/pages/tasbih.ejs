@@ -11,15 +11,15 @@
     </header>
 
     <section class="tasbih-card" aria-label="Penghitung tasbih">
-      <label class="tasbih-label" for="tasbih-type">Pilih dzikir</label>
-      <select id="tasbih-type" class="tasbih-select">
-        <option value="سُبْحَانَ اللَّهِ|Subhanallah|Maha Suci Allah">Subhanallah</option>
-        <option value="الْحَمْدُ لِلَّهِ|Alhamdulillah|Segala puji bagi Allah">Alhamdulillah</option>
-        <option value="اللَّهُ أَكْبَرُ|Allahu Akbar|Allah Maha Besar">Allahu Akbar</option>
-        <option value="أَسْتَغْفِرُ اللَّهَ|Astaghfirullah|Aku memohon ampun kepada Allah">Astaghfirullah</option>
-        <option value="لَا إِلَٰهَ إِلَّا اللَّهُ|La ilaha illallah|Tiada Tuhan selain Allah">La ilaha illallah</option>
-        <option value="اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ|Shalawat|Semoga rahmat tercurah kepada Nabi Muhammad">Shalawat</option>
-      </select>
+      <div class="tasbih-label">Pilih dzikir</div>
+      <div class="tasbih-choices" id="tasbih-choices" role="group" aria-label="Pilihan dzikir">
+        <button type="button" class="tasbih-choice active" data-type="0">Subhanallah</button>
+        <button type="button" class="tasbih-choice" data-type="1">Alhamdulillah</button>
+        <button type="button" class="tasbih-choice" data-type="2">Allahu Akbar</button>
+        <button type="button" class="tasbih-choice" data-type="3">Astaghfirullah</button>
+        <button type="button" class="tasbih-choice" data-type="4">La ilaha illallah</button>
+        <button type="button" class="tasbih-choice" data-type="5">Shalawat</button>
+      </div>
 
       <div class="tasbih-arabic" id="tasbih-arabic" lang="ar" dir="rtl">سُبْحَانَ اللَّهِ</div>
       <div class="tasbih-latin" id="tasbih-latin">Subhanallah</div>
@@ -45,13 +45,19 @@
         <button type="button" class="tasbih-target" data-target="99">99</button>
         <button type="button" class="tasbih-target" data-target="100">100</button>
       </div>
-      <button type="button" class="tasbih-tap" id="tasbih-tap">
-        <span class="tasbih-tap-icon">＋</span>
-        <span id="tasbih-tap-label">Ketuk untuk berdzikir</span>
-      </button>
+      <div class="tasbih-counter-device" aria-label="Tasbih digital interaktif">
+        <button type="button" class="tasbih-device-reset" id="tasbih-reset" aria-label="Reset hitungan dan progres" title="Reset">↻</button>
+        <div class="tasbih-device-screen">
+          <span class="tasbih-screen-label">COUNT</span>
+          <strong id="tasbih-count-device">000</strong>
+        </div>
+        <button type="button" class="tasbih-device-button" id="tasbih-tap" aria-label="Tambah hitungan dzikir">
+          <span class="tasbih-device-button-inner"></span>
+        </button>
+        <span class="tasbih-device-caption" id="tasbih-tap-label">TEKAN UNTUK MENGHITUNG</span>
+      </div>
       <div class="tasbih-actions">
         <button type="button" id="tasbih-minus" aria-label="Kurangi hitungan">− Kurangi</button>
-        <button type="button" id="tasbih-reset">↻ Reset</button>
       </div>
     </section>
 
@@ -67,7 +73,16 @@
   <script>
   (function(){
     const KEY='qurana:tasbih:v1';
-    const type=document.getElementById('tasbih-type');
+    const choices=[...document.querySelectorAll('.tasbih-choice')];
+    const countDevice=document.getElementById('tasbih-count-device');
+    const typeData=[
+      ['سُبْحَانَ اللَّهِ','Subhanallah','Maha Suci Allah'],
+      ['الْحَمْدُ لِلَّهِ','Alhamdulillah','Segala puji bagi Allah'],
+      ['اللَّهُ أَكْبَرُ','Allahu Akbar','Allah Maha Besar'],
+      ['أَسْتَغْفِرُ اللَّهَ','Astaghfirullah','Aku memohon ampun kepada Allah'],
+      ['لَا إِلَٰهَ إِلَّا اللَّهُ','La ilaha illallah','Tiada Tuhan selain Allah'],
+      ['اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ','Shalawat','Semoga rahmat tercurah kepada Nabi Muhammad']
+    ];
     const arabic=document.getElementById('tasbih-arabic');
     const latin=document.getElementById('tasbih-latin');
     const meaning=document.getElementById('tasbih-meaning');
@@ -85,12 +100,12 @@
     state.count=Math.max(0,Number(state.count)||0);
     state.target=[33,99,100].includes(Number(state.target))?Number(state.target):33;
     state.total=Math.max(0,Number(state.total)||0);
-    state.type=Math.min(Math.max(0,Number(state.type)||0),type.options.length-1);
-    type.selectedIndex=state.type;
+    state.type=Math.min(Math.max(0,Number(state.type)||0),typeData.length-1);
     function save(){ try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){} }
     function update(){
       const pct=Math.min(100,Math.round(state.count/state.target*100));
       countEl.textContent=state.count;
+      countDevice.textContent=String(state.count).padStart(3,'0');
       percentEl.textContent=pct+'%';
       remainingEl.textContent=Math.max(0,state.target-state.count);
       bar.style.width=pct+'%';
@@ -98,18 +113,21 @@
       ring.setAttribute('aria-label','Progres target '+pct+' persen');
       totalEl.textContent=state.total.toLocaleString('id-ID');
       targets.forEach(b=>b.classList.toggle('active',Number(b.dataset.target)===state.target));
+      choices.forEach(b=>b.classList.toggle('active',Number(b.dataset.type)===state.type));
       const done=state.count>=state.target;
       tap.classList.toggle('completed',done);
       tapLabel.textContent=done?'Target tercapai · putaran baru':'Ketuk untuk berdzikir';
       save();
     }
     function showType(){
-      const parts=type.value.split('|');
-      arabic.textContent=parts[0]||'';
-      latin.textContent=parts[1]||'';
-      meaning.textContent=parts[2]||'';
+      const parts=typeData[state.type];
+      arabic.textContent=parts[0];
+      latin.textContent=parts[1];
+      meaning.textContent=parts[2];
     }
-    type.addEventListener('change',()=>{state.type=type.selectedIndex;state.count=0;showType();update();});
+    choices.forEach(b=>b.addEventListener('click',()=>{
+      state.type=Number(b.dataset.type);state.count=0;showType();update();
+    }));
     targets.forEach(b=>b.addEventListener('click',()=>{state.target=Number(b.dataset.target);update();}));
     tap.addEventListener('click',()=>{
       if(state.count>=state.target) state.count=0;
