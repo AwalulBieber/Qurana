@@ -320,3 +320,47 @@ test('aul menyesuaikan bagian saudara perempuan sebapak pelengkap', () => {
   close(r.shares.find(x => x.key === 'paternalSister').amount, 120 / 7);
   close(r.total, 120);
 });
+
+
+test('nenek dari ibu mendapat 1/6 bersama anak laki-laki', () => {
+  const r = calculate({ maternalGrandmother: 1, son: 1 }, 120);
+  assert.equal(r.ok, true);
+  close(r.shares.find(x => x.key === 'maternalGrandmother').amount, 20);
+  close(r.shares.find(x => x.key === 'son').amount, 100);
+  close(r.total, 120);
+});
+
+test('dua nenek yang memenuhi syarat berbagi 1/6 secara kolektif', () => {
+  const r = calculate({ paternalGrandmother: 1, maternalGrandmother: 1, son: 1 }, 120);
+  assert.equal(r.ok, true);
+  close(r.shares.find(x => x.key === 'paternalGrandmother').amount, 10);
+  close(r.shares.find(x => x.key === 'maternalGrandmother').amount, 10);
+  close(r.shares.find(x => x.key === 'son').amount, 100);
+  close(r.total, 120);
+});
+
+test('ibu menghalangi kedua nenek', () => {
+  const r = calculate({ mother: 1, paternalGrandmother: 1, maternalGrandmother: 1, son: 1 }, 120);
+  assert.equal(r.ok, true);
+  assert.equal(r.shares.some(x => x.key.includes('Grandmother')), false);
+  assert.ok(r.blocked.some(x => x.key === 'paternalGrandmother'));
+  assert.ok(r.blocked.some(x => x.key === 'maternalGrandmother'));
+  close(r.shares.find(x => x.key === 'mother').amount, 20);
+  close(r.shares.find(x => x.key === 'son').amount, 100);
+});
+
+test('ayah menghalangi nenek dari ayah tetapi tidak nenek dari ibu', () => {
+  const r = calculate({ father: 1, paternalGrandmother: 1, maternalGrandmother: 1 }, 120);
+  assert.equal(r.ok, true);
+  assert.equal(r.shares.some(x => x.key === 'paternalGrandmother'), false);
+  close(r.shares.find(x => x.key === 'maternalGrandmother').amount, 20);
+  close(r.shares.find(x => x.key === 'father-residue').amount, 100);
+  assert.ok(r.blocked.some(x => x.key === 'paternalGrandmother' && x.reason === 'Terhalang oleh ayah'));
+});
+
+test('nenek tunggal tanpa ashabah tidak memaksakan sisa melalui radd', () => {
+  const r = calculate({ maternalGrandmother: 1 }, 120);
+  assert.equal(r.ok, false);
+  assert.equal(r.code, 'RESIDUE');
+  close(r.shares.find(x => x.key === 'maternalGrandmother').amount, 20);
+});
