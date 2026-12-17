@@ -1,30 +1,15 @@
 <!-- HEADER START -->
 <div id="header" class="header">
-  <nav class="navbar navbar-expand-lg navbar-light">
-    <a class="navbar-brand" href="/">
-      <strong><div>☪</div> Qurana</strong>
+  <nav class="q-header" aria-label="Navigasi utama">
+    <a class="navbar-brand q-brand" href="/">
+      <strong><span class="q-brand-mark">☪</span> QURANA</strong>
     </a>
-    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
-    <div class="collapse navbar-collapse" id="navbarNav">
-      <ul class="navbar-nav ml-auto">
-        <% if (path == '/') {%>
-        <li class="nav-item"><a class="nav-link active" href="/">Beranda</a></li>
-        <% } else { %>
-        <li class="nav-item"><a class="nav-link" href="/">Beranda</a></li>
-        <% } %>
-        <% if (path == '/surah') {%>
-        <li class="nav-item"><a class="nav-link active" href="/surah">Surah</a></li>
-        <% } else { %>
-        <li class="nav-item"><a class="nav-link" href="/surah">Surah</a></li>
-        <% } %>
-        <% if (path == '/tafsir') {%>
-        <li class="nav-item"><a class="nav-link active" href="/tafsir">Tafsir</a></li>
-        <% } else { %>
-        <li class="nav-item"><a class="nav-link" href="/tafsir">Tafsir</a></li>
-        <% } %>
-        <li class="nav-item"><a class="nav-link" href="/github">Source Code</a></li>
+    <div class="q-nav-viewport">
+      <ul class="q-nav-pill">
+        <li><a class="q-nav-link <%= path == '/' ? 'active' : '' %>" href="/" <%= path == '/' ? 'aria-current="page"' : '' %>>Beranda</a></li>
+        <li><a class="q-nav-link <%= path == '/surah' ? 'active' : '' %>" href="/surah" <%= path == '/surah' ? 'aria-current="page"' : '' %>>Surah</a></li>
+        <li><a class="q-nav-link <%= path == '/tafsir' ? 'active' : '' %>" href="/tafsir" <%= path == '/tafsir' ? 'aria-current="page"' : '' %>>Tafsir</a></li>
+        <li><a class="q-nav-link" href="/github">Source Code</a></li>
       </ul>
     </div>
   </nav>
