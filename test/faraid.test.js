@@ -175,3 +175,64 @@ test('saudara perempuan kandung terhalang ayah', () => {
   close(r.shares.find(x => x.key === 'father-residue').amount, 120);
   assert.equal(r.shares.some(x => x.key === 'fullSister'), false);
 });
+
+
+test('saudara laki-laki sebapak menjadi ashabah jika tidak ada penghalang', () => {
+  const r = calculate({ paternalBrother: 1 }, 120);
+  assert.equal(r.ok, true);
+  close(r.shares.find(x => x.key === 'paternalBrother').amount, 120);
+  close(r.total, 120);
+});
+
+test('saudara laki-laki sebapak mengambil sisa setelah bagian istri', () => {
+  const r = calculate({ wife: 1, paternalBrother: 2 }, 120);
+  assert.equal(r.ok, true);
+  close(r.shares.find(x => x.key === 'wife').amount, 30);
+  close(r.shares.find(x => x.key === 'paternalBrother').amount, 90);
+  close(r.shares.find(x => x.key === 'paternalBrother').amount / 2, 45);
+  close(r.total, 120);
+});
+
+test('saudara laki-laki sebapak mengambil sisa setelah anak perempuan jika tidak ada saudara kandung', () => {
+  const r = calculate({ daughter: 1, paternalBrother: 1 }, 120);
+  assert.equal(r.ok, true);
+  close(r.shares.find(x => x.key === 'daughter').amount, 60);
+  close(r.shares.find(x => x.key === 'paternalBrother').amount, 60);
+  close(r.total, 120);
+});
+
+test('saudara laki-laki sebapak mengambil sisa setelah saudara perempuan kandung mendapat bagian tetap', () => {
+  const r = calculate({ fullSister: 1, paternalBrother: 1 }, 120);
+  assert.equal(r.ok, true);
+  close(r.shares.find(x => x.key === 'fullSister').amount, 60);
+  close(r.shares.find(x => x.key === 'paternalBrother').amount, 60);
+  close(r.total, 120);
+});
+
+test('saudara laki-laki sebapak terhalang oleh saudara laki-laki kandung', () => {
+  const r = calculate({ fullBrother: 1, paternalBrother: 1 }, 120);
+  assert.equal(r.ok, true);
+  close(r.shares.find(x => x.key === 'fullBrother').amount, 120);
+  assert.equal(r.shares.some(x => x.key === 'paternalBrother'), false);
+});
+
+test('saudara laki-laki sebapak terhalang oleh ayah', () => {
+  const r = calculate({ father: 1, paternalBrother: 1 }, 120);
+  assert.equal(r.ok, true);
+  close(r.shares.find(x => x.key === 'father-residue').amount, 120);
+  assert.equal(r.shares.some(x => x.key === 'paternalBrother'), false);
+});
+
+test('saudara laki-laki sebapak terhalang oleh saudara perempuan kandung yang menjadi ashabah ma al ghayr', () => {
+  const r = calculate({ daughter: 1, fullSister: 1, paternalBrother: 1 }, 120);
+  assert.equal(r.ok, true);
+  close(r.shares.find(x => x.key === 'daughter').amount, 60);
+  close(r.shares.find(x => x.key === 'fullSister').amount, 60);
+  assert.equal(r.shares.some(x => x.key === 'paternalBrother'), false);
+});
+
+test('saudara perempuan sebapak masih ditahan untuk verifikasi', () => {
+  const r = calculate({ paternalSister: 1 }, 120);
+  assert.equal(r.ok, false);
+  assert.equal(r.code, 'ADVANCED_HEIRS');
+});
