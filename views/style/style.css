@@ -342,3 +342,46 @@ body:has(.qibla-modern) { background:var(--surface) !important; color:var(--ink)
 
 /* Doa Harian: search, categories and voice playback */
 .dua-tools{max-width:760px;margin:0 auto 18px}.dua-tools input{width:100%;height:49px;padding:0 17px;border:0;border-radius:15px;outline:none;background:var(--surface);color:var(--ink);box-shadow:inset 4px 4px 8px var(--shadow-dark),inset -4px -4px 8px var(--shadow-light);font-size:13px}.dua-filters{display:flex;gap:9px;overflow-x:auto;padding:16px 3px 12px;scrollbar-width:none}.dua-filters::-webkit-scrollbar{display:none}.dua-filter{flex:none;border:0;border-radius:13px;padding:10px 15px;color:var(--muted);background:var(--surface);box-shadow:5px 5px 10px var(--shadow-dark),-5px -5px 10px var(--shadow-light);font-size:11px;font-weight:800}.dua-filter.active{color:var(--green-dark);box-shadow:inset 3px 3px 7px var(--shadow-dark),inset -3px -3px 7px var(--shadow-light)}.dua-count{margin:0 4px 12px;color:var(--muted);font-size:12px}.dua-card-top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}.dua-category{padding:6px 10px;border-radius:9px;background:var(--surface);box-shadow:inset 2px 2px 5px var(--shadow-dark),inset -2px -2px 5px var(--shadow-light);color:var(--green);font-size:10px;font-weight:800}.dua-number{color:#a3b0a7;font-size:12px;font-weight:800}.dua-audio-row{display:flex;gap:10px;flex-wrap:wrap;margin:13px 0 8px}.dua-play{display:inline-flex;align-items:center;gap:8px;min-height:39px;padding:0 14px;border:0;border-radius:12px;background:var(--surface);color:var(--green-dark);box-shadow:5px 5px 10px var(--shadow-dark),-5px -5px 10px var(--shadow-light);font-size:11px;font-weight:800}.dua-play-meaning{color:#66756b}.dua-play.speaking{box-shadow:inset 3px 3px 7px var(--shadow-dark),inset -3px -3px 7px var(--shadow-light)}.dua-voice-note{max-width:760px;margin:18px auto 0;color:var(--muted);font-size:11px;line-height:1.7;text-align:center}@media(max-width:600px){.dua-tools{margin-bottom:14px}.dua-filters{margin:0 -2px}.dua-play{flex:1;justify-content:center}.daily-dua-arabic{font-size:clamp(25px,7vw,34px)}}
+
+
+/* QURANA — Doa Harian in the same compact list language as Surah */
+.daily-dua-page { max-width:1050px; margin:30px auto 0; padding:0 24px; }
+.daily-dua-heading { text-align:center; margin-bottom:24px; }
+.daily-dua-heading .eyebrow { color:var(--green); font-size:10px; font-weight:800; letter-spacing:1.5px; }
+.daily-dua-heading h1 { margin:8px 0; color:var(--ink); font-size:clamp(26px,4vw,34px); font-weight:800; }
+.daily-dua-heading p { color:var(--muted); font-size:13px; }
+.dua-tools { max-width:760px; margin:0 auto 18px; }
+#dua-search { width:100%; min-height:48px; border:0; border-radius:15px; padding:12px 17px; color:var(--ink); background:var(--surface); box-shadow:inset 4px 4px 8px var(--shadow-dark),inset -4px -4px 8px var(--shadow-light); outline:none; }
+.dua-filters { display:flex; gap:8px; overflow-x:auto; padding:14px 2px 8px; scrollbar-width:none; }
+.dua-filters::-webkit-scrollbar { display:none; }
+.dua-filter { flex:0 0 auto; border:0; border-radius:12px; padding:9px 14px; color:var(--muted); background:var(--surface); box-shadow:4px 4px 8px var(--shadow-dark),-4px -4px 8px var(--shadow-light); font-size:11px; font-weight:800; }
+.dua-filter.active { color:var(--green-dark); box-shadow:inset 3px 3px 7px var(--shadow-dark),inset -3px -3px 7px var(--shadow-light); }
+.dua-count { margin:0 4px 12px; color:var(--muted); font-size:12px; font-weight:700; }
+.daily-dua-list { display:flex; flex-direction:column; gap:12px; }
+.dua-list-item { display:flex; align-items:flex-start; gap:15px; padding:19px; border-radius:21px; background:var(--surface); box-shadow:7px 7px 15px var(--shadow-dark),-7px -7px 15px var(--shadow-light); }
+.dua-list-number { display:grid; place-items:center; flex:0 0 43px; height:43px; border-radius:13px; color:var(--green-dark); background:var(--surface); box-shadow:inset 3px 3px 6px var(--shadow-dark),inset -3px -3px 6px var(--shadow-light); font-size:12px; font-weight:800; }
+.dua-list-content { flex:1; min-width:0; }
+.dua-list-heading { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px; }
+.dua-list-heading h2 { margin:0; color:var(--ink); font-size:15px; font-weight:800; }
+.dua-category { color:var(--green-dark); font-size:10px; font-weight:800; }
+.dua-list-preview { margin:15px 0 9px; color:var(--ink); font-family:"LPMQ_IsepMisbah",serif; font-size:clamp(23px,4vw,30px); line-height:1.9; text-align:right; }
+.dua-list-translation { margin:0 0 12px; color:#52645a; font-size:12px; line-height:1.8; }
+.dua-list-actions { display:flex; align-items:center; flex-wrap:wrap; gap:12px; }
+.dua-play { display:inline-flex; align-items:center; gap:8px; min-height:36px; border:0; border-radius:12px; padding:8px 13px; color:var(--green-dark); background:var(--surface); box-shadow:4px 4px 8px var(--shadow-dark),-4px -4px 8px var(--shadow-light); font-size:11px; font-weight:800; cursor:pointer; }
+.dua-play:active,.dua-play.speaking { box-shadow:inset 3px 3px 7px var(--shadow-dark),inset -3px -3px 7px var(--shadow-light); }
+.dua-play:disabled { opacity:.65; cursor:wait; }
+.dua-play-icon { font-size:12px; }
+.dua-list-detail { margin-top:12px; color:var(--muted); font-size:11px; }
+.dua-list-detail summary { width:max-content; cursor:pointer; font-weight:800; color:var(--green-dark); }
+.dua-list-detail .daily-dua-label { display:block; margin-top:12px; }
+.dua-list-detail .daily-dua-latin { margin-top:5px; color:var(--muted); font-size:12px; line-height:1.8; }
+.daily-dua-source { color:var(--muted); font-size:10px; }
+.dua-voice-note { margin:20px 0 0; color:var(--muted); text-align:center; font-size:10px; line-height:1.7; }
+@media(max-width:600px) {
+ .daily-dua-page { margin-top:22px; padding:0 13px; }
+ .dua-list-item { gap:11px; padding:15px 13px; border-radius:18px; }
+ .dua-list-number { flex-basis:36px; height:36px; border-radius:11px; }
+ .dua-list-heading h2 { font-size:13px; }
+ .dua-list-preview { margin-top:12px; }
+ .dua-list-translation { font-size:11px; }
+}
