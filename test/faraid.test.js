@@ -149,7 +149,7 @@ test('satu saudara perempuan kandung mendapat 1/2 tanpa keturunan atau ayah', ()
 test('dua saudara perempuan kandung mendapat 2/3 bersama', () => {
   const r = calculate({ husband: 1, fullSister: 2 }, 120);
   assert.equal(r.ok, false);
-  assert.equal(r.code, 'RESIDUE');
+  assert.equal(r.code, 'AWL');
 });
 
 test('saudara perempuan kandung menjadi ashabah ma al ghayr bersama anak perempuan', () => {
