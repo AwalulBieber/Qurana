@@ -72,6 +72,10 @@ app.get('/404', async (req, res) => {
 });
 
 
+app.get('/kalkulator-islami', (req, res) => {
+  res.render('pages/kalkulator_islami', { path: '/kalkulator-islami' });
+});
+
 app.get('/tasbih', (req, res) => {
   res.render('pages/tasbih', { path: '/tasbih' });
 });
