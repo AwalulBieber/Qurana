@@ -532,3 +532,22 @@ body:has(.qibla-modern) { background:var(--surface) !important; color:var(--ink)
 .tasbih-total-card strong{color:var(--green-dark);font-size:27px;font-weight:800;font-variant-numeric:tabular-nums}
 .tasbih-note{margin:18px 0 0;text-align:center;color:var(--muted);font-size:10px}
 @media(max-width:480px){.tasbih-page{margin-top:22px;padding:0 13px 28px}.tasbih-heading{margin-bottom:20px}.tasbih-progress-wrap{gap:15px;margin:25px 0 22px}.tasbih-progress-ring{flex-basis:120px;width:120px;height:120px}.tasbih-progress-inner{width:98px;height:98px}.tasbih-progress-inner strong{font-size:30px}.tasbih-progress-meta>strong{font-size:22px}.tasbih-card{padding:17px 14px;border-radius:20px}}
+
+
+/* Tasbih counter — handheld digital tally design */
+.tasbih-choices{display:flex;flex-wrap:wrap;gap:9px;margin:0 0 8px}
+.tasbih-choice{flex:1 1 auto;min-height:40px;padding:0 14px;border:0;border-radius:13px;color:var(--muted);background:var(--surface);box-shadow:4px 4px 8px var(--shadow-dark),-4px -4px 8px var(--shadow-light);font-size:11px;font-weight:800;cursor:pointer;transition:transform .15s,box-shadow .15s,color .15s}
+.tasbih-choice.active{color:var(--green-dark);box-shadow:inset 3px 3px 7px var(--shadow-dark),inset -3px -3px 7px var(--shadow-light)}
+.tasbih-choice:active{transform:scale(.97)}
+.tasbih-counter-device{position:relative;display:flex;align-items:center;flex-direction:column;width:min(100%,290px);min-height:330px;margin:5px auto 4px;padding:34px 25px 22px;border:1px solid rgba(255,255,255,.65);border-radius:48px;background:linear-gradient(145deg,#dce6dc,#b9c9bc);box-shadow:12px 12px 24px #aebdb1,-12px -12px 24px #f7fff8,inset 2px 2px 4px rgba(255,255,255,.7)}
+.tasbih-device-reset{position:absolute;top:15px;right:22px;display:grid;place-items:center;width:34px;height:34px;border:0;border-radius:50%;color:#52645a;background:linear-gradient(145deg,#e7eee7,#c2d0c4);box-shadow:4px 4px 8px #aebdb1,-4px -4px 8px #f7fff8;font-size:18px;font-weight:800;cursor:pointer}
+.tasbih-device-reset:active{box-shadow:inset 3px 3px 6px #aebdb1,inset -3px -3px 6px #f7fff8}
+.tasbih-device-screen{display:flex;align-items:center;justify-content:center;flex-direction:column;width:178px;min-height:82px;margin:13px 0 24px;border:5px solid #9eafa1;border-radius:13px;background:#aebfae;box-shadow:inset 4px 4px 8px rgba(50,70,54,.28),0 2px 3px rgba(255,255,255,.65);color:#263a31}
+.tasbih-screen-label{font-size:8px;font-weight:800;letter-spacing:2px;opacity:.65}
+.tasbih-device-screen strong{font-family:monospace;font-size:42px;line-height:1.2;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:3px}
+.tasbih-device-button{display:grid;place-items:center;width:174px;height:174px;border:0;border-radius:50%;background:linear-gradient(145deg,#dce6dc,#b9c9bc);box-shadow:8px 8px 16px #aebdb1,-8px -8px 16px #f7fff8;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:transform .12s,box-shadow .12s}
+.tasbih-device-button-inner{display:block;width:133px;height:133px;border-radius:50%;background:linear-gradient(145deg,#eaf1e9,#c3d2c4);box-shadow:inset 5px 5px 10px #aebdb1,inset -5px -5px 10px #f7fff8,4px 4px 8px rgba(130,150,133,.35)}
+.tasbih-device-button:active{transform:scale(.96);box-shadow:inset 5px 5px 10px #aebdb1,inset -5px -5px 10px #f7fff8}
+.tasbih-device-button:active .tasbih-device-button-inner{box-shadow:inset 7px 7px 12px #aebdb1,inset -7px -7px 12px #f7fff8}
+.tasbih-device-caption{margin-top:16px;color:#607466;font-size:8px;font-weight:800;letter-spacing:1.4px}
+@media(max-width:480px){.tasbih-counter-device{min-height:315px;width:min(100%,270px);padding-top:31px}.tasbih-device-button{width:160px;height:160px}.tasbih-device-button-inner{width:121px;height:121px}.tasbih-choice{font-size:10px;padding:0 11px}}
