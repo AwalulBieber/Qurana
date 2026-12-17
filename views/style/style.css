@@ -187,3 +187,31 @@ a:hover { color: var(--green-dark); text-decoration: none; }
  .about-social-link strong { font-size:15px; }
  .about-handle { font-size:12px; }
 }
+
+
+/* QURANA — continue reading card */
+.continue-reading {
+  display:flex; align-items:center; justify-content:space-between; gap:20px;
+  max-width:1050px; margin:24px auto 0; padding:23px 27px;
+  border-radius:25px; background:var(--surface);
+  box-shadow:8px 8px 17px var(--shadow-dark),-8px -8px 17px var(--shadow-light);
+}
+.continue-reading[hidden] { display:none; }
+.continue-copy { min-width:0; }
+.continue-eyebrow { display:block; margin-bottom:7px; color:var(--green); font-size:10px; font-weight:800; letter-spacing:1.2px; }
+.continue-copy h2 { margin:0 0 5px; color:var(--ink); font-size:20px; font-weight:800; }
+.continue-copy p { margin:0; color:var(--muted); font-size:13px; }
+.continue-button {
+  flex:0 0 auto; display:inline-flex; align-items:center; gap:10px; padding:12px 17px;
+  border-radius:14px; color:var(--green-dark)!important; font-size:12px; font-weight:800;
+  text-decoration:none!important; background:var(--surface);
+  box-shadow:5px 5px 10px var(--shadow-dark),-5px -5px 10px var(--shadow-light);
+  transition:transform .2s,box-shadow .2s;
+}
+.continue-button:active { transform:scale(.97); box-shadow:inset 4px 4px 8px var(--shadow-dark),inset -4px -4px 8px var(--shadow-light); }
+@media(max-width:600px) {
+  .continue-reading { margin:18px 14px 0; padding:19px; border-radius:21px; }
+  .continue-copy h2 { font-size:17px; }
+  .continue-copy p { font-size:12px; }
+  .continue-button { padding:11px 13px; font-size:11px; }
+}
