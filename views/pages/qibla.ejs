@@ -19,12 +19,14 @@
 
     <section class="qibla-card">
       <div class="qibla-compass" id="qibla-compass" aria-label="Kompas arah kiblat">
-        <div class="qibla-cardinal q-north">U</div>
-        <div class="qibla-cardinal q-east">T</div>
-        <div class="qibla-cardinal q-south">S</div>
-        <div class="qibla-cardinal q-west">B</div>
-        <div class="qibla-ticks"></div>
-        <div class="qibla-kaaba-marker" aria-hidden="true"><span></span></div>
+        <div class="qibla-dial" id="qibla-dial">
+          <div class="qibla-cardinal q-north">U</div>
+          <div class="qibla-cardinal q-east">T</div>
+          <div class="qibla-cardinal q-south">S</div>
+          <div class="qibla-cardinal q-west">B</div>
+          <div class="qibla-ticks"></div>
+          <div class="qibla-kaaba-marker" id="qibla-kaaba-marker" aria-label="Penanda arah Ka'bah"><span></span></div>
+        </div>
         <div class="qibla-needle" id="qibla-needle">
           <span class="qibla-needle-tip"></span>
           <span class="qibla-needle-tail"></span>
@@ -46,6 +48,8 @@
     const button = document.getElementById('qibla-start');
     const status = document.getElementById('qibla-status');
     const needle = document.getElementById('qibla-needle');
+    const dial = document.getElementById('qibla-dial');
+    const kaabaMarker = document.getElementById('qibla-kaaba-marker');
     const degree = document.getElementById('qibla-degree');
     const bearingText = document.getElementById('qibla-bearing');
     const locationText = document.getElementById('qibla-location');
@@ -53,6 +57,8 @@
     let qiblaBearing = null;
     let deviceHeading = null;
     let listening = false;
+    let smoothHeading = null;
+    let needleAngle = null;
 
     const radians = value => value * Math.PI / 180;
     const degrees = value => value * 180 / Math.PI;
@@ -75,12 +81,16 @@
       distanceText.textContent = Math.round(km).toLocaleString('id-ID') + ' km';
       locationText.textContent = lat.toFixed(3) + ', ' + lon.toFixed(3);
       degree.textContent = qiblaBearing.toFixed(1) + '°';
+      kaabaMarker.style.setProperty('--qibla-bearing', qiblaBearing + 'deg');
       renderNeedle();
     }
 
     function renderNeedle() {
       if (qiblaBearing === null) return;
       const relative = deviceHeading === null ? qiblaBearing : normalize(qiblaBearing - deviceHeading);
+      if (deviceHeading !== null) {
+        dial.style.transform = 'rotate(' + (-deviceHeading) + 'deg)';
+      }
       needle.style.transform = 'rotate(' + relative + 'deg)';
       if (deviceHeading === null) {
         status.textContent = 'Arah kiblat sudah dihitung. Putar ponsel perlahan untuk menemukan arahnya.';
@@ -108,7 +118,15 @@
         heading = 360 - event.alpha;
       }
       if (heading !== null && Number.isFinite(heading)) {
-        deviceHeading = normalize(heading);
+        const next = normalize(heading);
+        if (smoothHeading === null) {
+          smoothHeading = next;
+        } else {
+          // Smooth the shortest angular path, including across 0°/360°.
+          const delta = ((next - smoothHeading + 540) % 360) - 180;
+          smoothHeading = normalize(smoothHeading + delta * 0.22);
+        }
+        deviceHeading = smoothHeading;
         renderNeedle();
       }
     }
