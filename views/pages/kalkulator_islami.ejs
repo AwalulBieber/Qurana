@@ -139,8 +139,8 @@
       const invalidCounts=[];
       document.querySelectorAll('.heir-count').forEach(el=>{
         const raw=el.value.trim(), value=Number(raw);
-        if(raw===''||!Number.isFinite(value)||!Number.isInteger(value)||value<0||value>Number(el.max||1000)) invalidCounts.push(el.previousElementSibling.textContent);
-        heirs[el.dataset.heir]=Number.isFinite(value)?value:0;
+        if(raw!==''&&(!Number.isFinite(value)||!Number.isInteger(value)||value<0||value>Number(el.max||1000))) invalidCounts.push(el.previousElementSibling.textContent);
+        heirs[el.dataset.heir]=raw===''?0:(Number.isFinite(value)?value:0);
       });
       const unsupported=['paternalGrandfather','paternalGrandmother','maternalGrandmother','grandson','granddaughter','fullBrother','fullSister','paternalBrother','paternalSister','uterineBrother','uterineSister','fullNephew','paternalNephew','fullUncle','paternalUncle','fullCousin','paternalCousin'];
       const advanced=unsupported.filter(k=>heirs[k]>0);
