@@ -125,9 +125,14 @@
       const amount=Number(document.getElementById('zakat-amount').value);
       const nisab=Number(document.getElementById('zakat-nisab').value);
       const haul=document.getElementById('zakat-haul').checked;
+      const result=document.getElementById('zakat-result');
+      if(!Number.isFinite(amount)||amount<=0||!Number.isFinite(nisab)||nisab<=0){
+        result.hidden=false;
+        result.innerHTML='<span class="result-kicker">DATA BELUM VALID</span><h3>Periksa nominal</h3><p>Masukkan nilai harta dan nisab yang lebih besar dari nol.</p>';
+        return;
+      }
       const eligible=amount>=nisab&&(zakatType.value==='income'||haul);
       const due=eligible?amount*.025:0;
-      const result=document.getElementById('zakat-result');
       result.hidden=false;
       result.innerHTML='<span class="result-kicker">HASIL SIMULASI ZAKAT</span><h3>'+rupiah(due)+'</h3><p>'+(eligible?'Harta memenuhi nilai nisab'+(zakatType.value==='income'?' untuk simulasi penghasilan.': ' dan ketentuan haul yang dipilih.'):'Belum memenuhi nisab atau ketentuan haul yang dipilih.')+'</p><small>Simulasi kadar 2,5%. Pastikan jenis harta, metode penghitungan, nisab, dan haul sesuai pedoman zakat yang diikuti.</small>';
     });
@@ -155,7 +160,7 @@
       if(invalidCounts.length) problems.push('Jumlah ahli waris harus berupa bilangan bulat non-negatif yang valid: '+invalidCounts.join(', ')+'.');
       if(heirs.husband&&heirs.wife) problems.push('Pewaris tidak dapat meninggalkan suami dan istri sekaligus.');
       if(heirs.mother>1||heirs.father>1||heirs.husband>1||heirs.wife>4) problems.push('Jumlah ahli waris tidak valid.');
-      if(gross<=0||owned>gross) problems.push('Nilai harta atau bagian milik pewaris tidak valid.');
+      if(gross<=0||owned<=0||owned>gross) problems.push('Nilai harta atau bagian milik pewaris tidak valid.');
       const estate=owned-burial-debt;
       if(burial>owned||debt>owned-burial) problems.push('Biaya pengurusan jenazah dan utang tidak boleh melebihi bagian harta milik pewaris.');
       if(estate<0) problems.push('Biaya dan utang melebihi harta milik pewaris.');
@@ -168,14 +173,14 @@
       const distributable=estate-will;
       const calculation=window.QuranaFaraid.calculate(heirs,distributable);
       if(!calculation.ok){
-        const titles={ADVANCED_HEIRS:'Kasus Faraid lanjutan terdeteksi',AWL:'Kasus ‘aul memerlukan verifikasi',RESIDUE:'Sisa harta memerlukan analisis',NO_HEIRS:'Ahli waris belum diisi'};
+        const titles={ADVANCED_HEIRS:'Kasus Faraid lanjutan terdeteksi',AWL:'Kasus ‘aul memerlukan verifikasi',MUSYTARAKAH:'Kasus musytarakah memerlukan verifikasi',RESIDUE:'Sisa harta memerlukan analisis',NO_HEIRS:'Ahli waris belum diisi'};
         const detail=calculation.heirs?'<ul>'+calculation.heirs.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'';
         result.hidden=false;
         result.innerHTML='<span class="result-kicker">PERLU VERIFIKASI AHLI</span><h3>'+(titles[calculation.code]||'Perhitungan belum dapat diterbitkan')+'</h3><p>'+calculation.message+'</p>'+detail+'<p>Harta bersih sebelum pembagian: <strong>'+rupiah(estate)+'</strong>. Sistem tidak menerbitkan hasil yang belum didukung aturan teruji.</p>';
         return;
       }
       result.hidden=false;
-      result.innerHTML='<span class="result-kicker">HASIL SIMULASI FARAID · MAZHAB SYAFI’I</span><h3>'+rupiah(distributable)+'</h3><p>Harta bersih yang dibagikan setelah biaya jenazah dan utang.</p><div class="result-table">'+calculation.shares.map(s=>'<div class="result-line"><div><strong>'+s.name+'</strong><small>'+s.fraction+(s.count>1?' · '+s.count+' orang':'')+' · per orang '+rupiah(s.amount/s.count)+'</small></div><b>'+rupiah(s.amount)+'</b></div>').join('')+'</div><p class="calc-hint">Mesin saat ini mendukung pasangan, orang tua, anak, ayah sebagai ashabah, saudara kandung pada susunan terbatas, saudara sebapak pada susunan terbatas, serta saudara seibu pada susunan yang teruji. Bagian ibu dapat turun menjadi 1/6 jika ada keturunan atau dua saudara/lebih. Kasus lanjutan, ‘aul, radd, dan wasiat belum dihitung otomatis.</p>';
+      result.innerHTML='<span class="result-kicker">HASIL SIMULASI FARAID · MAZHAB SYAFI’I</span><h3>'+rupiah(distributable)+'</h3><p>Harta bersih yang dibagikan setelah biaya jenazah dan utang.</p><div class="result-table">'+calculation.shares.map(s=>'<div class="result-line"><div><strong>'+s.name+'</strong><small>'+s.fraction+(s.count>1?' · '+s.count+' orang':'')+' · per orang '+rupiah(s.amount/s.count)+'</small></div><b>'+rupiah(s.amount)+'</b></div>').join('')+'</div><p class="calc-hint">Mesin saat ini mendukung pasangan, orang tua, anak, ayah sebagai ashabah, saudara kandung pada susunan terbatas, saudara sebapak pada susunan terbatas, serta saudara seibu pada susunan yang teruji. Bagian ibu dapat turun menjadi 1/6 jika ada keturunan atau dua saudara/lebih. Kasus lanjutan, radd, dan wasiat belum dihitung otomatis. Kasus ‘aul yang terdeteksi dihitung dengan penyesuaian proporsional.</p>';
     });
   })();
   </script>
