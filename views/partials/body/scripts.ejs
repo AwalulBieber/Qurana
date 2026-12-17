@@ -1,13 +1,14 @@
 <!-- SCRIPT START -->
 <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.2.1/jquery.min.js"></script>
-<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRr/rE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
-<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-ApNbgh9B+Y1QKtv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
+<script src="https://code.jquery.com/jquery-3.2.1.slim.min.js" integrity="sha384-KJ3o2DKtIkvYIK3UENzmM7KCkRrE9/Qpg6aAZGJwFDMVNA/GpGFF93hXpG5KkN" crossorigin="anonymous"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/popper.js/1.12.9/umd/popper.min.js" integrity="sha384-v1j7u1K9Ktv3Rn7W3mgPxhU9K/ScQsAP7hUibX39j7fakFPskvXusvfa0b4Q" crossorigin="anonymous"></script>
 <script src="https://maxcdn.bootstrapcdn.com/bootstrap/4.0.0/js/bootstrap.min.js" integrity="sha384-JZR6Spejh4U02d8jOt6vLEHfe/JQGiRRSQQxSfFWpi1MquVdAyjUar5+76PVCmYl" crossorigin="anonymous"></script>
 <!-- SCRIPT END -->
-<!-- QURANA: remember last read ayah -->
+<!-- QURANA: remember the ayah at the reader's current scroll position -->
 <script>
 (function () {
   const STORAGE_KEY = 'qurana:last-reading';
+
   const readData = () => {
     try { return JSON.parse(localStorage.getItem(STORAGE_KEY) || 'null'); }
     catch (_) { return null; }
@@ -19,38 +20,87 @@
     if (saved && saved.surah && saved.ayah) {
       const detail = document.getElementById('continue-detail');
       const link = document.getElementById('continue-link');
-      detail.textContent = (saved.surahName || ('Surah ' + saved.surah)) + ' · Ayat ' + saved.ayah;
-      link.href = '/surah/' + encodeURIComponent(saved.surah) + '#ayat-' + encodeURIComponent(saved.ayah);
-      continueSection.hidden = false;
+      if (detail && link) {
+        detail.textContent = (saved.surahName || ('Surah ' + saved.surah)) + ' · Ayat ' + saved.ayah;
+        link.href = '/surah/' + encodeURIComponent(saved.surah) + '#ayat-' + encodeURIComponent(saved.ayah);
+        continueSection.hidden = false;
+      }
     }
   }
 
   const ayahs = Array.from(document.querySelectorAll('.quran-ayah[data-ayah]'));
   if (!ayahs.length) return;
 
+  let lastSaved = '';
+  let scheduled = false;
+
   const saveAyah = (element) => {
+    if (!element) return;
     const reading = {
       surah: element.dataset.surah,
       surahName: element.dataset.surahName,
       ayah: element.dataset.ayah
     };
-    try { localStorage.setItem(STORAGE_KEY, JSON.stringify(reading)); } catch (_) {}
+    const value = JSON.stringify(reading);
+    if (value === lastSaved) return;
+    lastSaved = value;
+    try { localStorage.setItem(STORAGE_KEY, value); } catch (_) {}
   };
 
-  if ('IntersectionObserver' in window) {
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries.filter(entry => entry.isIntersecting)
-        .sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible) saveAyah(visible.target);
-    }, { rootMargin: '-32% 0px -52% 0px', threshold: [0, 0.15, 0.4, 0.7] });
-    ayahs.forEach(ayah => observer.observe(ayah));
-  } else {
-    ayahs.forEach(ayah => ayah.addEventListener('click', () => saveAyah(ayah)));
-  }
+  // Pick the ayah crossing a fixed reading line, rather than whichever
+  // IntersectionObserver entry happened to fire most recently.
+  const updateFromScroll = () => {
+    scheduled = false;
+    const readingLine = Math.min(window.innerHeight * 0.42, 360);
+    let selected = null;
+    let smallestDistance = Infinity;
 
-  if (window.location.hash) {
-    const target = document.getElementById(decodeURIComponent(window.location.hash.slice(1)));
-    if (target) setTimeout(() => target.scrollIntoView({ behavior: 'smooth', block: 'center' }), 250);
+    for (const ayah of ayahs) {
+      const rect = ayah.getBoundingClientRect();
+      if (rect.top <= readingLine && rect.bottom > readingLine) {
+        selected = ayah;
+        break;
+      }
+      const distance = rect.top > readingLine
+        ? rect.top - readingLine
+        : readingLine - rect.bottom;
+      if (distance < smallestDistance) {
+        smallestDistance = distance;
+        selected = ayah;
+      }
+    }
+    saveAyah(selected);
+  };
+
+  const scheduleUpdate = () => {
+    if (scheduled) return;
+    scheduled = true;
+    window.requestAnimationFrame(updateFromScroll);
+  };
+
+  window.addEventListener('scroll', scheduleUpdate, { passive: true });
+  window.addEventListener('resize', scheduleUpdate);
+  window.addEventListener('pagehide', updateFromScroll);
+
+  const hash = window.location.hash;
+  if (hash) {
+    let target = null;
+    try { target = document.getElementById(decodeURIComponent(hash.slice(1))); }
+    catch (_) {}
+    if (target) {
+      // Wait for the browser to lay out the page, then align and save the
+      // exact ayah requested by the Continue Reading link.
+      window.requestAnimationFrame(() => {
+        target.scrollIntoView({ behavior: 'auto', block: 'center' });
+        saveAyah(target);
+        scheduleUpdate();
+      });
+    } else {
+      scheduleUpdate();
+    }
+  } else {
+    // Also handles browser-restored scroll positions on page reload.
+    window.requestAnimationFrame(scheduleUpdate);
   }
 })();
 </script>
