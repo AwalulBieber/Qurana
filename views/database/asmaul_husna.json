@@ -1,0 +1,695 @@
+[
+  {
+    "id": 1,
+    "arabic": "الرحمن",
+    "latin": "Ar Rahman",
+    "meaning": "Yang Maha Pengasih",
+    "explanation": ""
+  },
+  {
+    "id": 2,
+    "arabic": "الرحيم",
+    "latin": "Ar Rahiim",
+    "meaning": "Yang Maha Penyayang",
+    "explanation": ""
+  },
+  {
+    "id": 3,
+    "arabic": "الملك",
+    "latin": "Al Malik",
+    "meaning": "Yang Maha Merajai / Memerintah",
+    "explanation": ""
+  },
+  {
+    "id": 4,
+    "arabic": "القدوس",
+    "latin": "Al Quddus",
+    "meaning": "Yang Maha Suci",
+    "explanation": ""
+  },
+  {
+    "id": 5,
+    "arabic": "السلام",
+    "latin": "As Salaam",
+    "meaning": "Yang Maha Memberi Kesejahteraan",
+    "explanation": ""
+  },
+  {
+    "id": 6,
+    "arabic": "المؤمن",
+    "latin": "Al Mu 'min",
+    "meaning": "Yang Maha Memberi Keamanan",
+    "explanation": ""
+  },
+  {
+    "id": 7,
+    "arabic": "المهيمن",
+    "latin": "Al Muhaimin",
+    "meaning": "Yang Maha Pemelihara",
+    "explanation": ""
+  },
+  {
+    "id": 8,
+    "arabic": "العزيز",
+    "latin": "Al 'Aziiz",
+    "meaning": "Yang Maha Perkasa",
+    "explanation": ""
+  },
+  {
+    "id": 9,
+    "arabic": "الجبار",
+    "latin": "Al Jabbar",
+    "meaning": "Yang Memiliki Mutlak Kegagahan",
+    "explanation": ""
+  },
+  {
+    "id": 10,
+    "arabic": "المتكبر",
+    "latin": "Al Mutakabbir",
+    "meaning": "Yang Maha Megah, Yang Memiliki Kebesaran",
+    "explanation": ""
+  },
+  {
+    "id": 11,
+    "arabic": "الخالق",
+    "latin": "Al Khaliq",
+    "meaning": "Yang Maha Pencipta",
+    "explanation": ""
+  },
+  {
+    "id": 12,
+    "arabic": "البارئ",
+    "latin": "Al Baari '",
+    "meaning": "Yang Maha Melepaskan(Membuat, Membentuk, Menyeimbangkan)",
+    "explanation": ""
+  },
+  {
+    "id": 13,
+    "arabic": "المصور",
+    "latin": "Al Mushawwir",
+    "meaning": "Yang Maha Membentuk Rupa(makhluknya)",
+    "explanation": ""
+  },
+  {
+    "id": 14,
+    "arabic": "الغفار",
+    "latin": "Al Ghaffaar",
+    "meaning": "Yang Maha Pengampun",
+    "explanation": ""
+  },
+  {
+    "id": 15,
+    "arabic": "القهار",
+    "latin": "Al Qahhaar",
+    "meaning": "Yang Maha Memaksa",
+    "explanation": ""
+  },
+  {
+    "id": 16,
+    "arabic": "الوهاب",
+    "latin": "Al Wahhaab",
+    "meaning": "Yang Maha Pemberi Karunia",
+    "explanation": ""
+  },
+  {
+    "id": 17,
+    "arabic": "الرزاق",
+    "latin": "Ar Razzaaq",
+    "meaning": "Yang Maha Pemberi Rezeki",
+    "explanation": ""
+  },
+  {
+    "id": 18,
+    "arabic": "الفتاح",
+    "latin": "Al Fattaah",
+    "meaning": "Yang Maha Pembuka Rahmat",
+    "explanation": ""
+  },
+  {
+    "id": 19,
+    "arabic": "العليم",
+    "latin": "Al 'Aliim",
+    "meaning": "Yang Maha Mengetahui(Memiliki Ilmu)",
+    "explanation": ""
+  },
+  {
+    "id": 20,
+    "arabic": "القابض",
+    "latin": "Al Qaabidh",
+    "meaning": "Yang Maha Menyempitkan(makhluknya)",
+    "explanation": ""
+  },
+  {
+    "id": 21,
+    "arabic": "الباسط",
+    "latin": "Al Baasith",
+    "meaning": "Yang Maha Melapangkan(makhluknya)",
+    "explanation": ""
+  },
+  {
+    "id": 22,
+    "arabic": "الخافض",
+    "latin": "Al Khaafidh",
+    "meaning": "Yang Maha Merendahkan(makhluknya)",
+    "explanation": ""
+  },
+  {
+    "id": 23,
+    "arabic": "الرافع",
+    "latin": "Ar Raafi '",
+    "meaning": "Yang Maha Meninggikan(makhluknya)",
+    "explanation": ""
+  },
+  {
+    "id": 24,
+    "arabic": "المعز",
+    "latin": "Al Mu'izz",
+    "meaning": "Yang Maha Memuliakan(makhluknya)",
+    "explanation": ""
+  },
+  {
+    "id": 25,
+    "arabic": "المذل",
+    "latin": "Al Mudzil",
+    "meaning": "Yang Maha Menghinakan(makhluknya)",
+    "explanation": ""
+  },
+  {
+    "id": 26,
+    "arabic": "السميع",
+    "latin": "Al Samii '",
+    "meaning": "Yang Maha Mendengar",
+    "explanation": ""
+  },
+  {
+    "id": 27,
+    "arabic": "البصير",
+    "latin": "Al Bashiir",
+    "meaning": "Yang Maha Melihat",
+    "explanation": ""
+  },
+  {
+    "id": 28,
+    "arabic": "الحكم",
+    "latin": "Al Hakam",
+    "meaning": "Yang Maha Menetapkan",
+    "explanation": ""
+  },
+  {
+    "id": 29,
+    "arabic": "العدل",
+    "latin": "Al 'Adl",
+    "meaning": "Yang Maha Adil",
+    "explanation": ""
+  },
+  {
+    "id": 30,
+    "arabic": "اللطيف",
+    "latin": "Al Lathiif",
+    "meaning": "Yang Maha Lembut",
+    "explanation": ""
+  },
+  {
+    "id": 31,
+    "arabic": "الخبير",
+    "latin": "Al Khabiir",
+    "meaning": "Yang Maha Mengenal",
+    "explanation": ""
+  },
+  {
+    "id": 32,
+    "arabic": "الحليم",
+    "latin": "Al Haliim",
+    "meaning": "Yang Maha Penyantun",
+    "explanation": ""
+  },
+  {
+    "id": 33,
+    "arabic": "العظيم",
+    "latin": "Al 'Azhiim",
+    "meaning": "Yang Maha Agung",
+    "explanation": ""
+  },
+  {
+    "id": 34,
+    "arabic": "الغفور",
+    "latin": "Al Ghafuur",
+    "meaning": "Yang Maha Pengampun",
+    "explanation": ""
+  },
+  {
+    "id": 35,
+    "arabic": "الشكور",
+    "latin": "As Syakuur",
+    "meaning": "Yang Maha Pembalas Budi(Menghargai)",
+    "explanation": ""
+  },
+  {
+    "id": 36,
+    "arabic": "العلى",
+    "latin": "Al 'Aliy",
+    "meaning": "Yang Maha Tinggi",
+    "explanation": ""
+  },
+  {
+    "id": 37,
+    "arabic": "الكبير",
+    "latin": "Al Kabiir",
+    "meaning": "Yang Maha Besar",
+    "explanation": ""
+  },
+  {
+    "id": 38,
+    "arabic": "الحفيظ",
+    "latin": "Al Hafizh",
+    "meaning": "Yang Maha Memelihara",
+    "explanation": ""
+  },
+  {
+    "id": 39,
+    "arabic": "المقيت",
+    "latin": "Al Muqiit",
+    "meaning": "Yang Maha Pemberi Kecukupan",
+    "explanation": ""
+  },
+  {
+    "id": 40,
+    "arabic": "الحسيب",
+    "latin": "Al Hasiib",
+    "meaning": "Yang Maha Membuat Perhitungan",
+    "explanation": ""
+  },
+  {
+    "id": 41,
+    "arabic": "الجليل",
+    "latin": "Al Jaliil",
+    "meaning": "Yang Maha Mulia",
+    "explanation": ""
+  },
+  {
+    "id": 42,
+    "arabic": "الكريم",
+    "latin": "Al Kariim",
+    "meaning": "Yang Maha Mulia",
+    "explanation": ""
+  },
+  {
+    "id": 43,
+    "arabic": "الرقيب",
+    "latin": "Ar Raqiib",
+    "meaning": "Yang Maha Mengawasi",
+    "explanation": ""
+  },
+  {
+    "id": 44,
+    "arabic": "المجيب",
+    "latin": "Al Mujiib",
+    "meaning": "Yang Maha Mengabulkan",
+    "explanation": ""
+  },
+  {
+    "id": 45,
+    "arabic": "الواسع",
+    "latin": "Al Waasi '",
+    "meaning": "Yang Maha Luas",
+    "explanation": ""
+  },
+  {
+    "id": 46,
+    "arabic": "الحكيم",
+    "latin": "Al Hakiim",
+    "meaning": "Yang Maha Maka Bijaksana",
+    "explanation": ""
+  },
+  {
+    "id": 47,
+    "arabic": "الودود",
+    "latin": "Al Waduud",
+    "meaning": "Yang Maha Mengasihi",
+    "explanation": ""
+  },
+  {
+    "id": 48,
+    "arabic": "المجيد",
+    "latin": "Al Majiid",
+    "meaning": "Yang Maha Mulia",
+    "explanation": ""
+  },
+  {
+    "id": 49,
+    "arabic": "الباعث",
+    "latin": "Al Baa'its",
+    "meaning": "Yang Maha Membangkitkan",
+    "explanation": ""
+  },
+  {
+    "id": 50,
+    "arabic": "الشهيد",
+    "latin": "As Syahiid",
+    "meaning": "Yang Maha Menyaksikan",
+    "explanation": ""
+  },
+  {
+    "id": 51,
+    "arabic": "الحق",
+    "latin": "Al Haqq",
+    "meaning": "Yang Maha Benar",
+    "explanation": ""
+  },
+  {
+    "id": 52,
+    "arabic": "الوكيل",
+    "latin": "Al Wakiil",
+    "meaning": "Yang Maha Memelihara",
+    "explanation": ""
+  },
+  {
+    "id": 53,
+    "arabic": "القوى",
+    "latin": "Al Qawiyyu",
+    "meaning": "Yang Maha Kuat",
+    "explanation": ""
+  },
+  {
+    "id": 54,
+    "arabic": "المتين",
+    "latin": "Al Matiin",
+    "meaning": "Yang Maha Kokoh",
+    "explanation": ""
+  },
+  {
+    "id": 55,
+    "arabic": "الولى",
+    "latin": "Al Waliyy",
+    "meaning": "Yang Maha Melindungi",
+    "explanation": ""
+  },
+  {
+    "id": 56,
+    "arabic": "الحميد",
+    "latin": "Al Hamiid",
+    "meaning": "Yang Maha Terpuji",
+    "explanation": ""
+  },
+  {
+    "id": 57,
+    "arabic": "المحصى",
+    "latin": "Al Muhshii",
+    "meaning": "Yang Maha Mengalkulasi(Menghitung Segala Sesuatu)",
+    "explanation": ""
+  },
+  {
+    "id": 58,
+    "arabic": "المبدئ",
+    "latin": "Al Mubdi '",
+    "meaning": "Yang Maha Memulai",
+    "explanation": ""
+  },
+  {
+    "id": 59,
+    "arabic": "المعيد",
+    "latin": "Al Mu'iid",
+    "meaning": "Yang Maha Mengembalikan Kehidupan",
+    "explanation": ""
+  },
+  {
+    "id": 60,
+    "arabic": "المحيى",
+    "latin": "Al Muhyii",
+    "meaning": "Yang Maha Menghidupkan",
+    "explanation": ""
+  },
+  {
+    "id": 61,
+    "arabic": "المميت",
+    "latin": "Al Mumiitu",
+    "meaning": "Yang Maha Mematikan",
+    "explanation": ""
+  },
+  {
+    "id": 62,
+    "arabic": "الحي",
+    "latin": "Al Hayyu",
+    "meaning": "Yang Maha Hidup",
+    "explanation": ""
+  },
+  {
+    "id": 63,
+    "arabic": "القيوم",
+    "latin": "Al Qayyuum",
+    "meaning": "Yang Maha Mandiri",
+    "explanation": ""
+  },
+  {
+    "id": 64,
+    "arabic": "الواجد",
+    "latin": "Al Waajid",
+    "meaning": "Yang Maha Penemu",
+    "explanation": ""
+  },
+  {
+    "id": 65,
+    "arabic": "الماجد",
+    "latin": "Al Maajid",
+    "meaning": "Yang Maha Mulia",
+    "explanation": ""
+  },
+  {
+    "id": 66,
+    "arabic": "الواحد",
+    "latin": "Al Wahiid",
+    "meaning": "Yang Maha Tunggal",
+    "explanation": ""
+  },
+  {
+    "id": 67,
+    "arabic": "الاحد",
+    "latin": "Al Ahad",
+    "meaning": "Yang Maha Esa",
+    "explanation": ""
+  },
+  {
+    "id": 68,
+    "arabic": "الصمد",
+    "latin": "As Shamad",
+    "meaning": "Yang Maha Dibutuhkan, Tempat Meminta",
+    "explanation": ""
+  },
+  {
+    "id": 69,
+    "arabic": "القادر",
+    "latin": "Al Qaadir",
+    "meaning": "Yang Maha Menentukan, Maha Menyeimbangkan",
+    "explanation": ""
+  },
+  {
+    "id": 70,
+    "arabic": "المقتدر",
+    "latin": "Al Muqtadir",
+    "meaning": "Yang Maha Berkuasa",
+    "explanation": ""
+  },
+  {
+    "id": 71,
+    "arabic": "المقدم",
+    "latin": "Al Muqaddim",
+    "meaning": "Yang Maha Mendahulukan",
+    "explanation": ""
+  },
+  {
+    "id": 72,
+    "arabic": "المؤخر",
+    "latin": "Al Mu 'akkhir",
+    "meaning": "Yang Maha Mengakhirkan",
+    "explanation": ""
+  },
+  {
+    "id": 73,
+    "arabic": "الأول",
+    "latin": "Al Awwal",
+    "meaning": "Yang Maha Awal",
+    "explanation": ""
+  },
+  {
+    "id": 74,
+    "arabic": "الأخر",
+    "latin": "Al Aakhir",
+    "meaning": "Yang Maha Akhir",
+    "explanation": ""
+  },
+  {
+    "id": 75,
+    "arabic": "الظاهر",
+    "latin": "Az Zhaahir",
+    "meaning": "Yang Maha Nyata",
+    "explanation": ""
+  },
+  {
+    "id": 76,
+    "arabic": "الباطن",
+    "latin": "Al Baathin",
+    "meaning": "Yang Maha Ghaib",
+    "explanation": ""
+  },
+  {
+    "id": 77,
+    "arabic": "الوالي",
+    "latin": "Al Waali",
+    "meaning": "Yang Maha Memerintah",
+    "explanation": ""
+  },
+  {
+    "id": 78,
+    "arabic": "المتعالي",
+    "latin": "Al Muta'aalii",
+    "meaning": "Yang Maha Tinggi",
+    "explanation": ""
+  },
+  {
+    "id": 79,
+    "arabic": "البر",
+    "latin": "Al Barru",
+    "meaning": "Yang Maha Penderma(Maha Pemberi Kebajikan)",
+    "explanation": ""
+  },
+  {
+    "id": 80,
+    "arabic": "التواب",
+    "latin": "At Tawwaab",
+    "meaning": "Yang Maha Penerima Tobat",
+    "explanation": ""
+  },
+  {
+    "id": 81,
+    "arabic": "المنتقم",
+    "latin": "Al Muntaqim",
+    "meaning": "Yang Maha Pemberi Balasan",
+    "explanation": ""
+  },
+  {
+    "id": 82,
+    "arabic": "العفو",
+    "latin": "Al Afuww",
+    "meaning": "Yang Maha Pemaaf",
+    "explanation": ""
+  },
+  {
+    "id": 83,
+    "arabic": "الرؤوف",
+    "latin": "Ar Ra 'uuf",
+    "meaning": "Yang Maha Pengasuh",
+    "explanation": ""
+  },
+  {
+    "id": 84,
+    "arabic": "مالك الملك",
+    "latin": "Malikul Mulk",
+    "meaning": "Yang Maha Penguasa Kerajaan(Semesta)",
+    "explanation": ""
+  },
+  {
+    "id": 85,
+    "arabic": "ذو الجلال و الإكرام",
+    "latin": "Dzul Jalaali Wal Ikraam",
+    "meaning": "Yang Maha Pemilik Kebesaran dan Kemuliaan",
+    "explanation": ""
+  },
+  {
+    "id": 86,
+    "arabic": "المقسط",
+    "latin": "Al Muqsith",
+    "meaning": "Yang Maha Pemberi Keadilan",
+    "explanation": ""
+  },
+  {
+    "id": 87,
+    "arabic": "الجامع",
+    "latin": "Al Jamii'",
+    "meaning": "Yang Maha Mengumpulkan",
+    "explanation": ""
+  },
+  {
+    "id": 88,
+    "arabic": "الغنى",
+    "latin": "Al Ghaniyy",
+    "meaning": "Yang Maha Kaya",
+    "explanation": ""
+  },
+  {
+    "id": 89,
+    "arabic": "المغنى",
+    "latin": "Al Mughnii",
+    "meaning": "Yang Maha Pemberi Kekayaan",
+    "explanation": ""
+  },
+  {
+    "id": 90,
+    "arabic": "المانع",
+    "latin": "Al Maani",
+    "meaning": "Yang Maha Mencegah",
+    "explanation": ""
+  },
+  {
+    "id": 91,
+    "arabic": "الضار",
+    "latin": "Ad Dhaar",
+    "meaning": "Yang Maha Penimpa Kemudharatan",
+    "explanation": ""
+  },
+  {
+    "id": 92,
+    "arabic": "النافع",
+    "latin": "An Nafii '",
+    "meaning": "Yang Maha Memberi Manfaat",
+    "explanation": ""
+  },
+  {
+    "id": 93,
+    "arabic": "النور",
+    "latin": "An Nuur",
+    "meaning": "Yang Maha Bercahaya(Menerangi, Memberi Cahaya)",
+    "explanation": ""
+  },
+  {
+    "id": 94,
+    "arabic": "الهادئ",
+    "latin": "Al Haadii",
+    "meaning": "Yang Maha Pemberi Petunjuk",
+    "explanation": ""
+  },
+  {
+    "id": 95,
+    "arabic": "البديع",
+    "latin": "Al Badii'",
+    "meaning": "Yang Maha Pencipta Yang Tiada Bandingannya",
+    "explanation": ""
+  },
+  {
+    "id": 96,
+    "arabic": "الباقي",
+    "latin": "Al Baaqii",
+    "meaning": "Yang Maha Kekal",
+    "explanation": ""
+  },
+  {
+    "id": 97,
+    "arabic": "الوارث",
+    "latin": "Al Waarits",
+    "meaning": "Yang Maha Pewaris",
+    "explanation": ""
+  },
+  {
+    "id": 98,
+    "arabic": "الرشيد",
+    "latin": "Ar Rasyiid",
+    "meaning": "Yang Maha Pandai",
+    "explanation": ""
+  },
+  {
+    "id": 99,
+    "arabic": "الصبور",
+    "latin": "As Shabuur",
+    "meaning": "Yang Maha Sabar",
+    "explanation": ""
+  }
+]
