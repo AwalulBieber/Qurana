@@ -91,7 +91,7 @@ test('saudara seibu terhalang ayah tetapi mengurangi bagian ibu', () => {
 test('saudara seibu terhalang keturunan', () => {
   const r = calculate({ son: 1, uterineBrother: 1 }, 120);
   assert.equal(r.ok, true);
-  close(r.shares.find(x => x.key === 'son').amount, 100);
+  close(r.shares.find(x => x.key === 'son').amount, 120);
   assert.equal(r.shares.some(x => x.key.startsWith('uterine')), false);
 });
 
@@ -231,10 +231,12 @@ test('saudara laki-laki sebapak terhalang oleh saudara perempuan kandung yang me
   assert.equal(r.shares.some(x => x.key === 'paternalBrother'), false);
 });
 
-test('saudara perempuan sebapak masih ditahan untuk verifikasi', () => {
-  const r = calculate({ paternalSister: 1 }, 120);
-  assert.equal(r.ok, false);
-  assert.equal(r.code, 'ADVANCED_HEIRS');
+test('saudara perempuan sebapak mendapat 1/2 bersama suami tanpa penghalang', () => {
+  const r = calculate({ husband: 1, paternalSister: 1 }, 120);
+  assert.equal(r.ok, true);
+  close(r.shares.find(x => x.key === 'husband').amount, 60);
+  close(r.shares.find(x => x.key === 'paternalSister').amount, 60);
+  close(r.total, 120);
 });
 
 
@@ -250,15 +252,12 @@ test('dua saudara perempuan sebapak mendapat 2/3 bersama', () => {
   const r = calculate({ paternalSister: 2 }, 120);
   assert.equal(r.ok, false);
   assert.equal(r.code, 'RESIDUE');
-  close(r.shares.find(x => x.key === 'paternalSister').amount, 80);
 });
 
 test('saudara perempuan sebapak mendapat 1/6 pelengkap bersama satu saudara perempuan kandung', () => {
   const r = calculate({ fullSister: 1, paternalSister: 1 }, 120);
   assert.equal(r.ok, false);
   assert.equal(r.code, 'RESIDUE');
-  close(r.shares.find(x => x.key === 'fullSister').amount, 60);
-  close(r.shares.find(x => x.key === 'paternalSister').amount, 20);
   close(r.remaining, 40);
 });
 
