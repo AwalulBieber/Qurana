@@ -7,23 +7,26 @@
     <header class="daily-dua-heading">
       <span class="eyebrow">KUMPULAN DOA SEHARI-HARI</span>
       <h1>Doa Harian</h1>
-      <p>Kumpulan doa dari berbagai aktivitas sehari-hari.</p>
+      <p id="dua-subtitle">Pilih doa yang ingin kamu baca.</p>
     </header>
-    <div class="dua-tools">
-      <input id="dua-search" type="search" placeholder="Cari nama doa atau isi doa..." aria-label="Cari doa">
-      <div class="dua-filters" role="group" aria-label="Kategori doa">
-        <button class="dua-filter active" data-filter="Semua" type="button">Semua</button>
-        <button class="dua-filter" data-filter="Pagi & Malam" type="button">Pagi & Malam</button>
-        <button class="dua-filter" data-filter="Aktivitas" type="button">Aktivitas</button>
-        <button class="dua-filter" data-filter="Ibadah" type="button">Ibadah</button>
-        <button class="dua-filter" data-filter="Lainnya" type="button">Lainnya</button>
+    <div id="dua-index">
+      <div class="dua-tools">
+        <input id="dua-search" type="search" placeholder="Cari judul doa..." aria-label="Cari judul doa">
+        <div class="dua-filters" role="group" aria-label="Kategori doa">
+          <button class="dua-filter active" data-filter="Semua" type="button">Semua</button>
+          <button class="dua-filter" data-filter="Pagi & Malam" type="button">Pagi & Malam</button>
+          <button class="dua-filter" data-filter="Aktivitas" type="button">Aktivitas</button>
+          <button class="dua-filter" data-filter="Ibadah" type="button">Ibadah</button>
+          <button class="dua-filter" data-filter="Lainnya" type="button">Lainnya</button>
+        </div>
       </div>
+      <p class="dua-count" id="dua-count" aria-live="polite">Memuat kumpulan doa…</p>
+      <section class="daily-dua-list" id="daily-dua-list" aria-label="Daftar doa harian">
+        <div class="dua-loading">Menyiapkan daftar doa…</div>
+      </section>
+      <p class="dua-data-note">Data doa: <a href="https://gist.github.com/andes2912/af9412236fd906d5a2241f37f994567e" target="_blank" rel="noopener">Gist doa oleh andes2912</a>.</p>
     </div>
-    <p class="dua-count" id="dua-count" aria-live="polite">Memuat kumpulan doa…</p>
-    <section class="daily-dua-list" id="daily-dua-list" aria-label="Daftar doa harian">
-      <div class="dua-loading">Menyiapkan daftar doa…</div>
-    </section>
-    <p class="dua-data-note">Data doa: <a href="https://gist.github.com/andes2912/af9412236fd906d5a2241f37f994567e" target="_blank" rel="noopener">Gist doa oleh andes2912</a>.</p>
+    <section id="dua-detail-view" class="dua-detail-view" hidden aria-live="polite"></section>
   </main>
   <%- include('../partials/body/footer'); %>
   <%- include('../partials/body/scripts'); %>
@@ -34,6 +37,9 @@
     const search=document.getElementById('dua-search');
     const count=document.getElementById('dua-count');
     const filters=document.querySelectorAll('.dua-filter');
+    const index=document.getElementById('dua-index');
+    const detail=document.getElementById('dua-detail-view');
+    const subtitle=document.getElementById('dua-subtitle');
     let duas=[];
     let filter='Semua';
     const escapeHTML=value=>String(value??'').replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
@@ -41,45 +47,36 @@
       const t=(title||'').toLocaleLowerCase('id');
       if(/tidur|bangun|pagi|petang|malam|subuh|sore/.test(t))return 'Pagi & Malam';
       if(/shalat|wudhu|masjid|ibadah|puasa|dzikir|azan|adzan|quran/.test(t))return 'Ibadah';
-      if(/makan|minum|rumah|mandi|pakaian|bersin|hujan|sakit|kendaraan|perjalanan|angin|belajar|kerja|bersin|marah|bersin/.test(t))return 'Aktivitas';
+      if(/makan|minum|rumah|mandi|pakaian|bersin|hujan|sakit|kendaraan|perjalanan|angin|belajar|kerja|marah/.test(t))return 'Aktivitas';
       return 'Lainnya';
     }
     function render(){
       const q=search.value.trim().toLocaleLowerCase('id');
-      const found=duas.filter(d=>(filter==='Semua'||d.category===filter)&&[d.title,d.arabic,d.latin,d.translation,d.about].join(' ').toLocaleLowerCase('id').includes(q));
+      const found=duas.filter(d=>(filter==='Semua'||d.category===filter)&&d.title.toLocaleLowerCase('id').includes(q));
       count.textContent=found.length+' dari '+duas.length+' doa';
       if(!found.length){list.innerHTML='<div class="dua-empty">Doa tidak ditemukan. Coba kata kunci lain.</div>';return;}
-      list.innerHTML=found.map((d,i)=>{
-        const ref=d.about||'';
-        return '<article class="dua-list-item"><div class="dua-list-number">'+String(d.id??i+1).padStart(2,'0')+'</div><div class="dua-list-content"><div class="dua-list-heading"><h2>'+escapeHTML(d.title)+'</h2><span class="dua-category">'+escapeHTML(d.category)+'</span></div><p class="dua-list-preview" dir="rtl" lang="ar">'+escapeHTML(d.arabic)+'</p><div class="dua-section"><span class="dua-section-label">Arti</span><p class="dua-list-translation">'+escapeHTML(d.translation)+'</p></div><details class="dua-list-detail"><summary>Lihat latin & sumber</summary><div class="dua-detail-body"><span class="dua-section-label">Bacaan Latin</span><p class="daily-dua-latin">'+escapeHTML(d.latin)+'</p>'+(ref?'<span class="dua-section-label">Keterangan & sumber</span><p class="dua-reference">'+escapeHTML(ref).replace(/\n/g,'<br>')+'</p>':'')+'</div></details></div></article>';
-      }).join('');
+      list.innerHTML=found.map(d=>'<button class="dua-choice" type="button" data-dua-id="'+escapeHTML(d.id)+'"><span class="dua-choice-number">'+String(d.id).padStart(2,'0')+'</span><span class="dua-choice-title">'+escapeHTML(d.title)+'</span><span class="dua-choice-arrow" aria-hidden="true">›</span></button>').join('');
+      list.querySelectorAll('.dua-choice').forEach(btn=>btn.addEventListener('click',()=>openDua(btn.dataset.duaId)));
     }
+    function openDua(id){
+      const d=duas.find(item=>String(item.id)===String(id));
+      if(!d)return;
+      detail.innerHTML='<button class="dua-back" type="button">‹ Kembali ke daftar doa</button><article class="dua-detail-card"><span class="dua-category">'+escapeHTML(d.category)+'</span><h2>'+escapeHTML(d.title)+'</h2><p class="dua-detail-arabic" dir="rtl" lang="ar">'+escapeHTML(d.arabic)+'</p><div class="dua-detail-section"><span class="dua-section-label">Bacaan Latin</span><p>'+escapeHTML(d.latin)+'</p></div><div class="dua-detail-section"><span class="dua-section-label">Artinya</span><p>'+escapeHTML(d.translation)+'</p></div>'+(d.about?'<div class="dua-detail-section"><span class="dua-section-label">Keterangan & sumber</span><p>'+escapeHTML(d.about).replace(/\n/g,'<br>')+'</p></div>':'')+'</article>';
+      index.hidden=true;detail.hidden=false;subtitle.textContent='Bacaan doa pilihanmu.';detail.querySelector('.dua-back').addEventListener('click',closeDua);window.scrollTo({top:0,behavior:'smooth'});
+    }
+    function closeDua(){detail.hidden=true;index.hidden=false;subtitle.textContent='Pilih doa yang ingin kamu baca.';window.scrollTo({top:0,behavior:'smooth'});}
     search.addEventListener('input',render);
     filters.forEach(btn=>btn.addEventListener('click',()=>{
-      filters.forEach(b=>b.classList.remove('active'));
-      btn.classList.add('active');
-      filter=btn.dataset.filter;
-      render();
+      filters.forEach(b=>b.classList.remove('active'));btn.classList.add('active');filter=btn.dataset.filter;render();
     }));
     fetch(DATA_URL)
       .then(response=>{if(!response.ok)throw new Error('Data doa tidak dapat diambil.');return response.json();})
       .then(data=>{
         if(!Array.isArray(data))throw new Error('Format data doa tidak sesuai.');
-        duas=data.map((item,index)=>({
-          id:item.id??index+1,
-          title:item.title||'Doa tanpa judul',
-          arabic:item.arabic||'',
-          latin:item.latin||'',
-          translation:item.translation||'',
-          about:item.tentang||'',
-          category:categoryFor(item.title||'')
-        })).filter(d=>d.arabic||d.latin||d.translation);
+        duas=data.map((item,index)=>({id:item.id??index+1,title:item.title||'Doa tanpa judul',arabic:item.arabic||'',latin:item.latin||'',translation:item.translation||'',about:item.tentang||'',category:categoryFor(item.title||'')})).filter(d=>d.arabic||d.latin||d.translation);
         render();
       })
-      .catch(error=>{
-        count.textContent='Daftar doa belum dapat dimuat';
-        list.innerHTML='<div class="dua-empty">Data dari sumber belum berhasil dimuat. Periksa koneksi internet lalu muat ulang halaman.<br><small>'+escapeHTML(error.message)+'</small></div>';
-      });
+      .catch(error=>{count.textContent='Daftar doa belum dapat dimuat';list.innerHTML='<div class="dua-empty">Data dari sumber belum berhasil dimuat. Periksa koneksi internet lalu muat ulang halaman.<br><small>'+escapeHTML(error.message)+'</small></div>';});
   })();
   </script>
 </body>
