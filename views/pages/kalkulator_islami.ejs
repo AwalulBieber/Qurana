@@ -132,9 +132,16 @@
     });
     document.getElementById('waris-form').addEventListener('submit',e=>{
       e.preventDefault();
-      const get=id=>Math.max(0,Number(document.getElementById(id).value)||0);
-      const gross=get('estate-total'), owned=get('estate-owned'), burial=get('estate-burial'), debt=get('estate-debt'), will=get('estate-will');
       const result=document.getElementById('waris-result');
+      const moneyIds=['estate-total','estate-owned','estate-burial','estate-debt','estate-will'];
+      const moneyErrors=[];
+      const money={};
+      moneyIds.forEach(id=>{
+        const el=document.getElementById(id), raw=el.value.trim(), value=Number(raw);
+        if(raw===''||!Number.isFinite(value)||value<0) moneyErrors.push(el.previousElementSibling.textContent);
+        money[id]=Number.isFinite(value)?value:0;
+      });
+      const gross=money['estate-total'], owned=money['estate-owned'], burial=money['estate-burial'], debt=money['estate-debt'], will=money['estate-will'];
       const heirs={};
       const invalidCounts=[];
       document.querySelectorAll('.heir-count').forEach(el=>{
@@ -145,15 +152,18 @@
       const unsupported=['paternalGrandfather','paternalGrandmother','maternalGrandmother','grandson','granddaughter','fullBrother','fullSister','paternalBrother','paternalSister','uterineBrother','uterineSister','fullNephew','paternalNephew','fullUncle','paternalUncle','fullCousin','paternalCousin'];
       const advanced=unsupported.filter(k=>heirs[k]>0);
       const problems=[];
+      if(moneyErrors.length) problems.push('Isi semua nominal harta dengan angka nol atau lebih: '+moneyErrors.join(', ')+'.');
       if(invalidCounts.length) problems.push('Jumlah ahli waris harus berupa bilangan bulat non-negatif yang valid: '+invalidCounts.join(', ')+'.');
       if(heirs.husband&&heirs.wife) problems.push('Pewaris tidak dapat meninggalkan suami dan istri sekaligus.');
       if(heirs.father&&heirs.paternalGrandfather) problems.push('Periksa hubungan ayah dan kakek: kakek dari ayah terhalang oleh ayah.');
       if(heirs.mother>1||heirs.father>1||heirs.husband>1||heirs.wife>4) problems.push('Jumlah ahli waris tidak valid.');
       if(gross<=0||owned>gross) problems.push('Nilai harta atau bagian milik pewaris tidak valid.');
       const estate=owned-burial-debt;
+      if(burial>owned||debt>owned-burial) problems.push('Biaya pengurusan jenazah dan utang tidak boleh melebihi bagian harta milik pewaris.');
       if(estate<0) problems.push('Biaya dan utang melebihi harta milik pewaris.');
       const willCap=Math.max(0,estate/3);
-      if(will>willCap) problems.push('Wasiat melebihi batas simulasi sepertiga harta bersih. Perlu persetujuan ahli waris atau pemeriksaan khusus.');
+      if(will>willCap) problems.push('Wasiat melebihi batas sepertiga harta bersih setelah biaya jenazah dan utang. Perlu persetujuan ahli waris atau pemeriksaan khusus.');
+      if(will>0) problems.push('Simulasi mengasumsikan wasiat diberikan kepada bukan ahli waris dan sah. Wasiat kepada ahli waris, sengketa, atau wasiat yang melebihi sepertiga memerlukan persetujuan ahli waris dan verifikasi pihak berwenang.');
       const distributable=estate-will;
       if(!heirs.husband&&!heirs.wife&&!heirs.father&&!heirs.mother&&!heirs.son&&!heirs.daughter&&!advanced.length) problems.push('Masukkan minimal satu ahli waris.');
       if(problems.length){
