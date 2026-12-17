@@ -164,7 +164,7 @@ a:hover { color: var(--green-dark); text-decoration: none; }
 .about-identity { padding-top:28px; }
 .about-identity h1 { margin:0 0 5px; color:var(--ink); font-size:clamp(26px,4vw,38px); font-weight:800; letter-spacing:-1.2px; }
 .about-identity p { margin:0; color:var(--muted); font-size:16px; font-weight:700; }
-.about-avatar { display:grid; place-items:center; width:clamp(104px,18vw,150px); height:clamp(104px,18vw,150px); flex:0 0 auto; margin-top:-74px; border:6px solid var(--surface); border-radius:50%; color:#edf2ee; background:linear-gradient(145deg,#263a31,#718078); font-size:48px; font-weight:800; box-shadow:7px 7px 15px var(--shadow-dark),-7px -7px 15px var(--shadow-light); }
+.about-avatar { display:block; width:clamp(104px,18vw,150px); height:clamp(104px,18vw,150px); flex:0 0 auto; margin-top:-74px; object-fit:cover; object-position:center; border:6px solid var(--surface); border-radius:50%; box-shadow:7px 7px 15px var(--shadow-dark),-7px -7px 15px var(--shadow-light); }
 .about-social { margin:34px 0 0; }
 .about-social h2 { margin:0 0 15px 8px; color:var(--ink); font-size:18px; font-weight:800; }
 .about-social-card { padding:0 28px; border-radius:25px; background:var(--surface); box-shadow:8px 8px 17px var(--shadow-dark),-8px -8px 17px var(--shadow-light); }
