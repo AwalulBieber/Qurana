@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="id">
+<head><%- include('../partials/head/header'); %></head>
+<body>
+  <%- include('../partials/body/navbar'); %>
+  <main class="tasbih-page">
+    <header class="tasbih-heading">
+      <span class="eyebrow">DZIKIR HARIAN</span>
+      <h1>Tasbih Digital</h1>
+      <p>Hitung dzikir dan pantau progres targetmu.</p>
+    </header>
+
+    <section class="tasbih-card" aria-label="Penghitung tasbih">
+      <label class="tasbih-label" for="tasbih-type">Pilih dzikir</label>
+      <select id="tasbih-type" class="tasbih-select">
+        <option value="سُبْحَانَ اللَّهِ|Subhanallah|Maha Suci Allah">Subhanallah</option>
+        <option value="الْحَمْدُ لِلَّهِ|Alhamdulillah|Segala puji bagi Allah">Alhamdulillah</option>
+        <option value="اللَّهُ أَكْبَرُ|Allahu Akbar|Allah Maha Besar">Allahu Akbar</option>
+        <option value="أَسْتَغْفِرُ اللَّهَ|Astaghfirullah|Aku memohon ampun kepada Allah">Astaghfirullah</option>
+        <option value="لَا إِلَٰهَ إِلَّا اللَّهُ|La ilaha illallah|Tiada Tuhan selain Allah">La ilaha illallah</option>
+        <option value="اللَّهُمَّ صَلِّ عَلَىٰ مُحَمَّدٍ|Shalawat|Semoga rahmat tercurah kepada Nabi Muhammad">Shalawat</option>
+      </select>
+
+      <div class="tasbih-arabic" id="tasbih-arabic" lang="ar" dir="rtl">سُبْحَانَ اللَّهِ</div>
+      <div class="tasbih-latin" id="tasbih-latin">Subhanallah</div>
+      <div class="tasbih-meaning" id="tasbih-meaning">Maha Suci Allah</div>
+
+      <div class="tasbih-progress-wrap">
+        <div class="tasbih-progress-ring" id="tasbih-ring" role="img" aria-label="Progres target 0 persen">
+          <div class="tasbih-progress-inner">
+            <strong id="tasbih-count">0</strong>
+            <span>hitungan</span>
+          </div>
+        </div>
+        <div class="tasbih-progress-meta">
+          <strong id="tasbih-percent">0%</strong>
+          <span>Progres target</span>
+          <div class="tasbih-progress-track"><span id="tasbih-progress-bar"></span></div>
+          <small><b id="tasbih-remaining">33</b> lagi untuk mencapai target</small>
+        </div>
+      </div>
+
+      <div class="tasbih-targets" role="group" aria-label="Pilih target">
+        <button type="button" class="tasbih-target active" data-target="33">33</button>
+        <button type="button" class="tasbih-target" data-target="99">99</button>
+        <button type="button" class="tasbih-target" data-target="100">100</button>
+      </div>
+      <button type="button" class="tasbih-tap" id="tasbih-tap">
+        <span class="tasbih-tap-icon">＋</span>
+        <span id="tasbih-tap-label">Ketuk untuk berdzikir</span>
+      </button>
+      <div class="tasbih-actions">
+        <button type="button" id="tasbih-minus" aria-label="Kurangi hitungan">− Kurangi</button>
+        <button type="button" id="tasbih-reset">↻ Reset</button>
+      </div>
+    </section>
+
+    <section class="tasbih-total-card">
+      <span>Total dzikir tersimpan</span>
+      <strong id="tasbih-total">0</strong>
+      <small>Hitungan tersimpan otomatis di perangkat ini.</small>
+    </section>
+    <p class="tasbih-note">Semoga setiap dzikir menjadi pengingat dan kebaikan.</p>
+  </main>
+  <%- include('../partials/body/footer'); %>
+  <%- include('../partials/body/scripts'); %>
+  <script>
+  (function(){
+    const KEY='qurana:tasbih:v1';
+    const type=document.getElementById('tasbih-type');
+    const arabic=document.getElementById('tasbih-arabic');
+    const latin=document.getElementById('tasbih-latin');
+    const meaning=document.getElementById('tasbih-meaning');
+    const countEl=document.getElementById('tasbih-count');
+    const percentEl=document.getElementById('tasbih-percent');
+    const remainingEl=document.getElementById('tasbih-remaining');
+    const bar=document.getElementById('tasbih-progress-bar');
+    const ring=document.getElementById('tasbih-ring');
+    const totalEl=document.getElementById('tasbih-total');
+    const tap=document.getElementById('tasbih-tap');
+    const tapLabel=document.getElementById('tasbih-tap-label');
+    const targets=[...document.querySelectorAll('.tasbih-target')];
+    let state={count:0,target:33,total:0,type:0};
+    try { const saved=JSON.parse(localStorage.getItem(KEY)||'null'); if(saved&&typeof saved==='object') state={...state,...saved}; } catch(e) {}
+    state.count=Math.max(0,Number(state.count)||0);
+    state.target=[33,99,100].includes(Number(state.target))?Number(state.target):33;
+    state.total=Math.max(0,Number(state.total)||0);
+    state.type=Math.min(Math.max(0,Number(state.type)||0),type.options.length-1);
+    type.selectedIndex=state.type;
+    function save(){ try{localStorage.setItem(KEY,JSON.stringify(state));}catch(e){} }
+    function update(){
+      const pct=Math.min(100,Math.round(state.count/state.target*100));
+      countEl.textContent=state.count;
+      percentEl.textContent=pct+'%';
+      remainingEl.textContent=Math.max(0,state.target-state.count);
+      bar.style.width=pct+'%';
+      ring.style.setProperty('--progress',pct+'%');
+      ring.setAttribute('aria-label','Progres target '+pct+' persen');
+      totalEl.textContent=state.total.toLocaleString('id-ID');
+      targets.forEach(b=>b.classList.toggle('active',Number(b.dataset.target)===state.target));
+      const done=state.count>=state.target;
+      tap.classList.toggle('completed',done);
+      tapLabel.textContent=done?'Target tercapai · putaran baru':'Ketuk untuk berdzikir';
+      save();
+    }
+    function showType(){
+      const parts=type.value.split('|');
+      arabic.textContent=parts[0]||'';
+      latin.textContent=parts[1]||'';
+      meaning.textContent=parts[2]||'';
+    }
+    type.addEventListener('change',()=>{state.type=type.selectedIndex;state.count=0;showType();update();});
+    targets.forEach(b=>b.addEventListener('click',()=>{state.target=Number(b.dataset.target);update();}));
+    tap.addEventListener('click',()=>{
+      if(state.count>=state.target) state.count=0;
+      state.count++;state.total++;update();
+    });
+    document.getElementById('tasbih-minus').addEventListener('click',()=>{if(state.count>0){state.count--;state.total=Math.max(0,state.total-1);update();}});
+    document.getElementById('tasbih-reset').addEventListener('click',()=>{state.count=0;update();});
+    showType();update();
+  })();
+  </script>
+</body>
+</html>
