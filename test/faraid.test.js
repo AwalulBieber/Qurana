@@ -1,0 +1,64 @@
+'use strict';
+const test = require('node:test');
+const assert = require('node:assert/strict');
+const { calculate } = require('../lib/faraid');
+
+const close = (actual, expected) => assert.ok(Math.abs(actual - expected) < 0.001, actual + ' != ' + expected);
+
+test('suami, ibu, ayah tanpa keturunan — gharrawayn', () => {
+  const r = calculate({ husband: 1, mother: 1, father: 1 }, 120);
+  assert.equal(r.ok, true);
+  close(r.shares.find(x => x.key === 'husband').amount, 60);
+  close(r.shares.find(x => x.key === 'mother').amount, 20);
+  close(r.shares.find(x => x.key === 'father-residue').amount, 40);
+});
+
+test('istri, ibu, ayah tanpa keturunan — gharrawayn', () => {
+  const r = calculate({ wife: 1, mother: 1, father: 1 }, 120);
+  assert.equal(r.ok, true);
+  close(r.shares.find(x => x.key === 'wife').amount, 30);
+  close(r.shares.find(x => x.key === 'mother').amount, 30);
+  close(r.shares.find(x => x.key === 'father-residue').amount, 60);
+});
+
+test('ayah dan ibu bersama anak laki-laki: masing-masing orang tua 1/6', () => {
+  const r = calculate({ father: 1, mother: 1, son: 1 }, 120);
+  assert.equal(r.ok, true);
+  close(r.shares.find(x => x.key === 'father').amount, 20);
+  close(r.shares.find(x => x.key === 'mother').amount, 20);
+  close(r.shares.find(x => x.key === 'son').amount, 80);
+});
+
+test('ayah bersama anak perempuan menerima 1/6 dan sisa', () => {
+  const r = calculate({ father: 1, daughter: 1 }, 120);
+  assert.equal(r.ok, true);
+  close(r.shares.find(x => x.key === 'father').amount, 20);
+  close(r.shares.find(x => x.key === 'father-residue').amount, 40);
+  close(r.shares.find(x => x.key === 'daughter').amount, 60);
+});
+
+test('pasangan dan anak laki-laki membagi sisa dengan rasio 2:1', () => {
+  const r = calculate({ wife: 1, son: 1, daughter: 1 }, 120);
+  assert.equal(r.ok, true);
+  close(r.shares.find(x => x.key === 'wife').amount, 15);
+  close(r.shares.find(x => x.key === 'son').amount, 70);
+  close(r.shares.find(x => x.key === 'daughter').amount, 35);
+});
+
+test('kasus radd tanpa ashabah ditolak, tidak dipaksakan', () => {
+  const r = calculate({ husband: 1, daughter: 1 }, 120);
+  assert.equal(r.ok, false);
+  assert.equal(r.code, 'RESIDUE');
+});
+
+test('ahli waris lanjutan ditolak untuk verifikasi', () => {
+  const r = calculate({ father: 1, fullBrother: 1 }, 120);
+  assert.equal(r.ok, false);
+  assert.equal(r.code, 'ADVANCED_HEIRS');
+});
+
+test('jumlah ahli waris tidak bulat ditolak', () => {
+  const r = calculate({ son: 1.5 }, 120);
+  assert.equal(r.ok, false);
+  assert.equal(r.code, 'INVALID_COUNT');
+});
