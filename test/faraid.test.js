@@ -64,11 +64,12 @@ test('jumlah ahli waris tidak bulat ditolak', () => {
 });
 
 test('satu saudara seibu mendapat 1/6 jika tidak terhalang', () => {
-  const r = calculate({ husband: 1, uterineBrother: 1 }, 120);
+  const r = calculate({ husband: 1, mother: 1, uterineBrother: 1 }, 120);
   assert.equal(r.ok, true);
   close(r.shares.find(x => x.key === 'husband').amount, 60);
+  close(r.shares.find(x => x.key === 'mother').amount, 40);
   close(r.shares.find(x => x.key === 'uterineBrother').amount, 20);
-  close(r.total, 80);
+  close(r.total, 120);
 });
 
 test('dua saudara seibu berbagi 1/3 sama rata', () => {
