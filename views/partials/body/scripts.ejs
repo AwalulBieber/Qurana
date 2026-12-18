@@ -104,3 +104,209 @@
   }
 })();
 </script>
+
+
+<!-- QURANA home dashboard: location, prayer times, countdown and daily reminder -->
+<script>
+(function () {
+  const home = document.getElementById('q-home');
+  if (!home) return;
+
+  const locationLabel = document.getElementById('q-location-label');
+  const locationEdit = document.getElementById('q-location-edit');
+  const manualPanel = document.getElementById('q-manual-location');
+  const cityInput = document.getElementById('q-city-input');
+  const citySubmit = document.getElementById('q-city-submit');
+  const prayerList = document.getElementById('q-prayer-list');
+  const nextName = document.getElementById('q-next-name');
+  const nextDate = document.getElementById('q-next-date');
+  const countdown = document.getElementById('q-countdown');
+  const prayerDate = document.getElementById('q-prayer-date');
+  const dailyData = document.getElementById('q-daily-data');
+
+  const prayers = [
+    { key: 'Fajr', label: 'Subuh', icon: 'fa-moon', next: true },
+    { key: 'Sunrise', label: 'Terbit', icon: 'fa-sun', next: false },
+    { key: 'Dhuhr', label: 'Zuhur', icon: 'fa-sun', next: true },
+    { key: 'Asr', label: 'Asar', icon: 'fa-cloud-sun', next: true },
+    { key: 'Maghrib', label: 'Magrib', icon: 'fa-cloud-moon', next: true },
+    { key: 'Isha', label: 'Isya', icon: 'fa-moon', next: true }
+  ];
+  let timings = null;
+  let targetPrayer = null;
+  let targetAt = null;
+  let lastReloadKey = '';
+
+  const cleanTime = value => String(value || '').split(' ')[0].slice(0, 5);
+  const parseToday = value => {
+    const parts = cleanTime(value).split(':').map(Number);
+    const date = new Date();
+    date.setHours(parts[0] || 0, parts[1] || 0, 0, 0);
+    return date;
+  };
+  const formatDate = date => new Intl.DateTimeFormat('id-ID', {
+    weekday: 'long', day: 'numeric', month: 'long'
+  }).format(date);
+  const displayTime = value => cleanTime(value);
+
+  function showManual() {
+    manualPanel.hidden = false;
+    cityInput.focus();
+  }
+
+  async function setLocationLabel(lat, lon) {
+    try {
+      const response = await fetch('https://nominatim.openstreetmap.org/reverse?format=jsonv2&lat=' + encodeURIComponent(lat) + '&lon=' + encodeURIComponent(lon));
+      if (!response.ok) throw new Error('reverse lookup failed');
+      const data = await response.json();
+      const a = data.address || {};
+      const name = a.city || a.town || a.village || a.county || a.state || 'Lokasi Anda';
+      locationLabel.textContent = name;
+    } catch (_) {
+      locationLabel.textContent = 'Lokasi saat ini';
+    }
+  }
+
+  function renderDailyReminder() {
+    if (!dailyData) return;
+    const dayNumber = Math.floor(Date.now() / 86400000);
+    const isHadith = dayNumber % 2 === 1;
+    document.getElementById('q-daily-type').textContent = isHadith ? 'HADIS HARIAN' : 'AYAT HARIAN';
+    document.getElementById('q-daily-text').textContent = isHadith ? dailyData.dataset.hadith : dailyData.dataset.ayah;
+    document.getElementById('q-daily-source').textContent = isHadith ? dailyData.dataset.hadithSource : dailyData.dataset.ayahSource;
+  }
+
+  function renderPrayerList() {
+    if (!timings) return;
+    const activeKey = targetPrayer ? targetPrayer.key : '';
+    prayerList.innerHTML = prayers.map(item => {
+      const active = item.key === activeKey;
+      return '<div class="q-prayer-row' + (active ? ' is-next' : '') + '">' +
+        '<span class="q-prayer-symbol"><i class="fa-solid ' + item.icon + '"></i></span>' +
+        '<span class="q-prayer-name">' + item.label + (active ? '<small>Berikutnya</small>' : '') + '</span>' +
+        '<strong>' + displayTime(timings[item.key]) + '</strong></div>';
+    }).join('');
+  }
+
+  function findNextPrayer() {
+    const now = new Date();
+    const next = prayers.filter(p => p.next).map(p => ({ ...p, at: parseToday(timings[p.key]) })).find(p => p.at > now);
+    if (next) return next;
+    const tomorrow = prayers.find(p => p.key === 'Fajr');
+    const at = parseToday(timings.Fajr);
+    at.setDate(at.getDate() + 1);
+    return { ...tomorrow, at };
+  }
+
+  function updateCountdown() {
+    if (!targetAt || !targetPrayer) return;
+    const diff = Math.max(0, targetAt.getTime() - Date.now());
+    const hours = Math.floor(diff / 3600000);
+    const minutes = Math.floor((diff % 3600000) / 60000);
+    const seconds = Math.floor((diff % 60000) / 1000);
+    countdown.textContent = [hours, minutes, seconds].map(n => String(n).padStart(2, '0')).join(':');
+    if (diff === 0) {
+      const key = new Date().toDateString();
+      if (lastReloadKey !== key + targetPrayer.key) {
+        lastReloadKey = key + targetPrayer.key;
+        setTimeout(() => loadByCoordinates(activeCoordinates), 1200);
+      }
+    }
+  }
+
+  function applyTimings(data, label) {
+    timings = data;
+    locationLabel.textContent = label;
+    targetPrayer = findNextPrayer();
+    targetAt = targetPrayer.at;
+    nextName.textContent = targetPrayer.label;
+    nextDate.textContent = targetAt.toDateString() === new Date().toDateString()
+      ? 'Hari ini · ' + displayTime(timings[targetPrayer.key])
+      : 'Besok · ' + displayTime(timings[targetPrayer.key]);
+    prayerDate.textContent = formatDate(new Date());
+    renderPrayerList();
+    updateCountdown();
+    manualPanel.hidden = true;
+  }
+
+  let activeCoordinates = null;
+  async function loadByCoordinates(coords) {
+    activeCoordinates = coords;
+    prayerList.innerHTML = '<div class="q-prayer-loading">Memuat jadwal salat...</div>';
+    try {
+      const url = 'https://api.aladhan.com/v1/timings?latitude=' + encodeURIComponent(coords.latitude) +
+        '&longitude=' + encodeURIComponent(coords.longitude) + '&method=20';
+      const response = await fetch(url);
+      if (!response.ok) throw new Error('Jadwal tidak tersedia');
+      const json = await response.json();
+      if (!json.data || !json.data.timings) throw new Error('Data jadwal tidak valid');
+      await setLocationLabel(coords.latitude, coords.longitude);
+      applyTimings(json.data.timings, locationLabel.textContent);
+    } catch (_) {
+      prayerList.innerHTML = '<div class="q-prayer-loading">Jadwal belum tersedia. Atur lokasi secara manual.</div>';
+      showManual();
+    }
+  }
+
+  async function loadByCity(city) {
+    if (!city.trim()) return;
+    citySubmit.disabled = true;
+    citySubmit.textContent = 'Memuat...';
+    try {
+      const url = 'https://api.aladhan.com/v1/timingsByAddress?address=' + encodeURIComponent(city) + '&method=20';
+      const response = await fetch(url);
+      if (!response.ok) throw new Error('Lokasi tidak ditemukan');
+      const json = await response.json();
+      if (!json.data || !json.data.timings) throw new Error('Jadwal tidak tersedia');
+      activeCoordinates = null;
+      applyTimings(json.data.timings, city.trim());
+    } catch (_) {
+      prayerList.innerHTML = '<div class="q-prayer-loading">Lokasi tidak ditemukan. Coba tulis nama kota dan negara.</div>';
+      manualPanel.hidden = false;
+    } finally {
+      citySubmit.disabled = false;
+      citySubmit.textContent = 'Terapkan';
+    }
+  }
+
+  locationEdit.addEventListener('click', () => {
+    manualPanel.hidden ? showManual() : (manualPanel.hidden = true);
+  });
+  citySubmit.addEventListener('click', () => loadByCity(cityInput.value));
+  cityInput.addEventListener('keydown', event => {
+    if (event.key === 'Enter') loadByCity(cityInput.value);
+  });
+
+  renderDailyReminder();
+  setInterval(updateCountdown, 1000);
+  prayerDate.textContent = formatDate(new Date());
+
+  if (navigator.geolocation) {
+    navigator.geolocation.getCurrentPosition(
+      position => loadByCoordinates({
+        latitude: position.coords.latitude,
+        longitude: position.coords.longitude
+      }),
+      () => {
+        locationLabel.textContent = 'Pilih lokasi';
+        prayerList.innerHTML = '<div class="q-prayer-loading">Izinkan lokasi atau atur kota secara manual.</div>';
+        showManual();
+      },
+      { enableHighAccuracy: true, timeout: 12000, maximumAge: 300000 }
+    );
+  } else {
+    locationLabel.textContent = 'Pilih lokasi';
+    showManual();
+  }
+
+  const continueFeature = document.getElementById('q-continue-feature');
+  try {
+    const saved = JSON.parse(localStorage.getItem('qurana:last-reading') || 'null');
+    if (saved && saved.surah && saved.ayah && continueFeature) {
+      continueFeature.hidden = false;
+      continueFeature.href = '/surah/' + encodeURIComponent(saved.surah) + '#ayat-' + encodeURIComponent(saved.ayah);
+      continueFeature.querySelector('span:last-child').textContent = 'Lanjut Baca';
+    }
+  } catch (_) {}
+})();
+</script>
