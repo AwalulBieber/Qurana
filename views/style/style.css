@@ -609,7 +609,8 @@ body:has(.qibla-modern) { background:var(--surface) !important; color:var(--ink)
 .q-bottom-nav .q-nav-link.active{color:var(--green-dark)!important;background:var(--surface);box-shadow:inset 3px 3px 7px var(--shadow-dark),inset -3px -3px 7px var(--shadow-light)}
 body{padding-bottom:100px}
 .q-home-screen{display:flex;flex-direction:column;gap:clamp(8px,1.45vh,14px);width:min(100%,760px);height:calc(100svh - 94px);min-height:570px;max-height:900px;margin:0 auto;padding:clamp(13px,2vh,20px) clamp(14px,4vw,25px) 7px;overflow:hidden}
-body:has(.q-home-screen){overflow:hidden;padding-bottom:0}
+html:has(.q-home-screen),body:has(.q-home-screen){height:100%;overflow:hidden;padding-bottom:0}
+body:has(.q-home-screen) .scroll{display:none}
 body:has(.q-home-screen)>.footer{display:none}
 .q-home-header{flex:0 0 auto;position:relative;padding:0 3px}
 .q-home-brand{display:flex;align-items:center;gap:7px;color:var(--green-dark);font-size:17px;font-weight:800;letter-spacing:-.5px}
