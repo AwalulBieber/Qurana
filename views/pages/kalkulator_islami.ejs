@@ -73,8 +73,9 @@
   </main>
   <%- include('../partials/body/footer'); %>
   <%- include('../partials/body/scripts'); %>
-  <script src="/assets/js/waris.umd.js"></script>
-  <script>
+  
+  <script type="module">
+  import { Waris } from '/assets/js/waris.es.mjs';
   (function(){
     const form=document.getElementById('waris-form');
     const result=document.getElementById('waris-result');
@@ -144,9 +145,7 @@
         if(heirs.suami&&heirs.istri) throw new Error('Pewaris tidak dapat meninggalkan suami dan istri sekaligus.');
         if(!Object.values(heirs).some(Boolean)) throw new Error('Masukkan minimal satu ahli waris.');
         const num=will,den=afterDebt,divisor=gcd(num,den);
-        const api=window.Waris?.Waris?.calculateFaraidh||window.Waris?.calculateFaraidh;
-        if(typeof api!=='function') throw new Error('Mesin Faraidh belum berhasil dimuat. Muat ulang halaman beberapa saat lagi.');
-        const calculation=api({
+        const calculation=Waris.calculateFaraidh({
           totalAssets:owned-burial,
           utang:debt,
           wasiatFraction:{num:num/divisor,den:den/divisor},
