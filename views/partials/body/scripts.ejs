@@ -123,11 +123,11 @@
   const dailyData = document.getElementById('q-daily-data');
 
   const prayers = [
-    { key: 'Fajr', label: 'Subuh', icon: 'fa-moon', next: true },
-    { key: 'Dhuhr', label: 'Zuhur', icon: 'fa-sun', next: true },
-    { key: 'Asr', label: 'Asar', icon: 'fa-cloud-sun', next: true },
-    { key: 'Maghrib', label: 'Magrib', icon: 'fa-cloud-moon', next: true },
-    { key: 'Isha', label: 'Isya', icon: 'fa-moon', next: true }
+    { key: 'Fajr', label: 'Subuh', icon: '☾', next: true },
+    { key: 'Dhuhr', label: 'Zuhur', icon: '☀', next: true },
+    { key: 'Asr', label: 'Asar', icon: '◐', next: true },
+    { key: 'Maghrib', label: 'Magrib', icon: '☾', next: true },
+    { key: 'Isha', label: 'Isya', icon: '☽', next: true }
   ];
   let timings = null;
   let targetPrayer = null;
@@ -175,7 +175,7 @@
     prayerList.innerHTML = prayers.map(item => {
       const active = item.key === activeKey;
       return '<div class="q-prayer-row' + (active ? ' is-next' : '') + '">' +
-        '<span class="q-prayer-symbol"><i class="fa-solid ' + item.icon + '"></i></span>' +
+        '<span class="q-prayer-symbol" aria-hidden="true">' + item.icon + '</span>' +
         '<span class="q-prayer-name">' + item.label + (active ? '<small>Berikutnya</small>' : '') + '</span>' +
         '<strong>' + displayTime(timings[item.key]) + '</strong></div>';
     }).join('');
