@@ -1,33 +1,57 @@
-<!-- CONTINUE READING START -->
-<section class="continue-reading" id="continue-reading" hidden aria-live="polite">
-  <div class="continue-copy">
-    <span class="continue-eyebrow">LANJUTKAN PERJALANANMU</span>
-    <h2>Lanjutkan Bacaan</h2>
-    <p id="continue-detail">Buka kembali ayat terakhir yang kamu baca.</p>
-  </div>
-  <a class="continue-button" id="continue-link" href="/surah">Lanjutkan <i class="fa-solid fa-arrow-right"></i></a>
-</section>
-<!-- CONTINUE READING END -->
+<main class="q-home-screen" id="q-home">
+  <header class="q-home-header">
+    <div class="q-home-brand"><span class="q-home-logo">☪</span><span>QURANA</span></div>
+    <div class="q-home-greeting">Assalamu'alaikum</div>
+    <div class="q-home-location"><i class="fa-solid fa-location-dot"></i><span id="q-location-label">Mencari lokasi...</span><button type="button" id="q-location-edit" aria-label="Atur lokasi"><i class="fa-solid fa-chevron-down"></i></button></div>
+  </header>
 
-<!-- JUMBOTRON START -->
-<div class="jumbotron jumbotron-fluid">
-	<div class="container">
-		<h2>☪ QURANA </h2>
-		<h1 class="display-4">Penuhi Kebutuhan Islami Harian Anda Di Sini. Akses Kapan Saja Di Mana Saja, Semuanya Lebih Mudah Dengan QURANA</h1>
-		<a class="btn btn-light" href="/surah">Ayo Mulai!</a>
-	</div>
-</div>
-<!-- JUMBOTRON END -->
+  <section class="q-next-prayer" aria-live="polite">
+    <div class="q-next-copy">
+      <span class="q-section-kicker">WAKTU SALAT BERIKUTNYA</span>
+      <h1 id="q-next-name">Memuat jadwal...</h1>
+      <p id="q-next-date">Jadwal salat hari ini</p>
+    </div>
+    <div class="q-countdown"><span>Menuju waktu salat</span><strong id="q-countdown">--:--:--</strong></div>
+  </section>
 
-<!-- LIST START -->
-<div class="list" id="list">
-	<p class="list-title">Potongan Ayat</p>
-	<div class="box">
-		<h4 class="nomor"><%= random.data.inti %></h4>
-		<h3 class="arab" dir="auto"><%= random.data.arab %></h3>
-		<p class="latin"><%= random.data.latin %></p>
-		<!-- Q.S. Al-Hasyr/59: 7 -->
-		<p class="arti"><%= random.data.arti %> (Q.S. <%= random.nama_latin %>/<%= random.nomor %>: <%= random.data.nomor %>)</p>
-	</div>
-</div>
-<!-- LIST END -->
+  <section class="q-prayer-section">
+    <div class="q-section-heading"><h2>Jadwal Salat</h2><span id="q-prayer-date"></span></div>
+    <div class="q-prayer-list" id="q-prayer-list" aria-live="polite">
+      <div class="q-prayer-loading">Memuat waktu salat...</div>
+    </div>
+    <div class="q-manual-location" id="q-manual-location" hidden>
+      <label for="q-city-input">Atur lokasi secara manual</label>
+      <div class="q-location-form"><input id="q-city-input" type="text" placeholder="Contoh: Palangka Raya, Indonesia"><button id="q-city-submit" type="button">Terapkan</button></div>
+      <small>Gunakan nama kota dan negara.</small>
+    </div>
+  </section>
+
+  <section class="q-daily-card" aria-live="polite">
+    <div class="q-daily-icon"><i class="fa-solid fa-book-open"></i></div>
+    <div class="q-daily-copy">
+      <span id="q-daily-type">AYAT HARIAN</span>
+      <strong id="q-daily-text"><%= random.data.inti %></strong>
+      <small id="q-daily-source">QS. <%= random.nama_latin %> · <%= random.nomor %>:<%= random.data.nomor %></small>
+    </div>
+    <div class="q-daily-switch" aria-hidden="true"><i class="fa-solid fa-sparkles"></i></div>
+  </section>
+  <div class="q-daily-data" id="q-daily-data"
+    data-ayah="<%= random.data.inti %>"
+    data-ayah-source="QS. <%= random.nama_latin %> · <%= random.nomor %>:<%= random.data.nomor %>"
+    data-hadith="Senyummu kepada saudaramu adalah sedekah."
+    data-hadith-source="HR. Tirmidzi no. 1956"></div>
+
+  <section class="q-features-section">
+    <div class="q-section-heading"><h2>Jelajahi QURANA</h2><span>Geser untuk melihat</span></div>
+    <div class="q-feature-track" aria-label="Fitur QURANA">
+      <a class="q-feature-item" href="/surah"><span class="q-feature-icon"><i class="fa-solid fa-book-quran"></i></span><span>Al-Qur'an</span></a>
+      <a class="q-feature-item" href="/tafsir"><span class="q-feature-icon"><i class="fa-solid fa-book-open"></i></span><span>Tafsir</span></a>
+      <a class="q-feature-item" href="/asmaul-husna"><span class="q-feature-icon"><i class="fa-solid fa-star-and-crescent"></i></span><span>Asmaul Husna</span></a>
+      <a class="q-feature-item" href="/doa"><span class="q-feature-icon"><i class="fa-solid fa-hands-praying"></i></span><span>Doa Harian</span></a>
+      <a class="q-feature-item" href="/tasbih"><span class="q-feature-icon"><i class="fa-solid fa-circle-dot"></i></span><span>Tasbih</span></a>
+      <a class="q-feature-item" href="/kiblat"><span class="q-feature-icon"><i class="fa-solid fa-compass"></i></span><span>Kiblat</span></a>
+      <a class="q-feature-item" href="#list"><span class="q-feature-icon"><i class="fa-solid fa-quote-right"></i></span><span>Potongan Ayat</span></a>
+      <a class="q-feature-item" href="/tentang"><span class="q-feature-icon"><i class="fa-solid fa-circle-info"></i></span><span>Tentang</span></a>
+    </div>
+  </section>
+</main>
