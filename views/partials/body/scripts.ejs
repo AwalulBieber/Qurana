@@ -206,11 +206,13 @@
     const seconds = Math.floor((diff % 60000) / 1000);
     countdown.textContent = [hours, minutes, seconds].map(n => String(n).padStart(2, '0')).join(':');
     if (diff === 0) {
-      const key = new Date().toDateString();
-      if (lastReloadKey !== key + targetPrayer.key) {
-        lastReloadKey = key + targetPrayer.key;
-        setTimeout(() => loadByCoordinates(activeCoordinates), 1200);
-      }
+      targetPrayer = findNextPrayer();
+      targetAt = targetPrayer.at;
+      nextName.textContent = targetPrayer.label;
+      nextDate.textContent = targetAt.toDateString() === new Date().toDateString()
+        ? 'Hari ini · ' + displayTime(timings[targetPrayer.key])
+        : 'Besok · ' + displayTime(timings[targetPrayer.key]);
+      renderPrayerList();
     }
   }
 
