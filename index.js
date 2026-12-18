@@ -72,8 +72,9 @@ app.get('/404', async (req, res) => {
 });
 
 
-app.get('/assets/js/waris.umd.js', (req, res) => {
-  res.sendFile('node_modules/waris/dist/waris.umd.js', { root: __dirname });
+app.get('/assets/js/waris.es.mjs', (req, res) => {
+  res.type('application/javascript');
+  res.sendFile('node_modules/waris/dist/waris.es.mjs', { root: __dirname });
 });
 
 app.get('/assets/js/faraid.js', (req, res) => {
