@@ -119,11 +119,11 @@
   const nextDate = document.getElementById('q-next-date');
   const countdown = document.getElementById('q-countdown');
   const prayerDate = document.getElementById('q-prayer-date');
+  const homeDate = document.getElementById('q-home-date');
   const dailyData = document.getElementById('q-daily-data');
 
   const prayers = [
     { key: 'Fajr', label: 'Subuh', icon: 'fa-moon', next: true },
-    { key: 'Sunrise', label: 'Terbit', icon: 'fa-sun', next: false },
     { key: 'Dhuhr', label: 'Zuhur', icon: 'fa-sun', next: true },
     { key: 'Asr', label: 'Asar', icon: 'fa-cloud-sun', next: true },
     { key: 'Maghrib', label: 'Magrib', icon: 'fa-cloud-moon', next: true },
@@ -219,6 +219,7 @@
       ? 'Hari ini · ' + displayTime(timings[targetPrayer.key])
       : 'Besok · ' + displayTime(timings[targetPrayer.key]);
     prayerDate.textContent = formatDate(new Date());
+  if (homeDate) homeDate.textContent = formatDate(new Date());
     renderPrayerList();
     updateCountdown();
   }
