@@ -2,9 +2,12 @@
 
 const test = require('node:test');
 const assert = require('node:assert/strict');
-const packageApi = require('waris');
-const engine = packageApi.Waris || packageApi.default || packageApi;
-const calculateFaraidh = engine.calculateFaraidh || packageApi.calculateFaraidh;
+
+async function loadEngine() {
+  const packageApi = await import('waris');
+  const engine = packageApi.Waris || packageApi.default || packageApi;
+  return engine.calculateFaraidh || packageApi.calculateFaraidh;
+}
 
 const emptyHeirs = () => ({
   suami: 0, istri: 0, ayah: 0, ibu: 0,
@@ -18,11 +21,13 @@ const emptyHeirs = () => ({
   pamanKandung: 0, pamanSeayah: 0
 });
 
-test('Waris package exposes the Syafii faraidh engine', () => {
+test('Waris package exposes the Syafii faraidh engine', async () => {
+  const calculateFaraidh = await loadEngine();
   assert.equal(typeof calculateFaraidh, 'function');
 });
 
-test('Waris engine calculates wife and son shares using BigInt', () => {
+test('Waris engine calculates wife and son shares using BigInt', async () => {
+  const calculateFaraidh = await loadEngine();
   const heirs = emptyHeirs();
   heirs.istri = 1;
   heirs.anakLaki = 1;
