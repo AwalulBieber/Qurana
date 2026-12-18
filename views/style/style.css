@@ -680,3 +680,30 @@ body:has(.q-home-screen)>.footer{display:none}
  .q-feature-item{flex-basis:60px}
 }
 @media(prefers-reduced-motion:reduce){.q-feature-icon{transition:none}}
+
+
+/* QURANA home refinement — clean iOS, white + sage, compact four-column swipe */
+body:has(.q-home-screen){background:#fff!important;color:#263a31;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,sans-serif}
+body:has(.q-home-screen) *{font-family:-apple-system,BlinkMacSystemFont,"SF Pro Display","SF Pro Text",Inter,sans-serif}
+.q-home-screen{background:#fff;gap:clamp(7px,1.2vh,11px)}
+.q-home-header{padding:0 3px 2px}
+.q-home-brand{font-size:13px;letter-spacing:.7px;color:#527b66}
+.q-home-logo{width:25px;height:25px;border-radius:50%;background:#f7faf7;box-shadow:2px 2px 5px #e6ece7,-2px -2px 5px #fff;font-size:14px}
+.q-home-greeting{margin-top:8px;font-size:clamp(24px,6.3vw,30px);line-height:1.12;font-weight:750;letter-spacing:-1.05px;color:#263a31}
+.q-home-date{margin-top:5px;color:#89958d;font-size:10px;font-weight:600}
+.q-home-location{margin-top:3px;font-size:10px;color:#718078}
+.q-home-location button{background:#fff;box-shadow:2px 2px 5px #e6ece7,-2px -2px 5px #fff}
+.q-next-prayer{background:#fff;box-shadow:4px 4px 10px #e8eee9,-4px -4px 10px #fff;border:1px solid #f1f4f1}
+.q-prayer-row{background:#fff;box-shadow:2px 2px 5px #e9eeea,-2px -2px 5px #fff;border:1px solid #f4f6f4}
+.q-prayer-symbol{background:#fff;box-shadow:inset 1px 1px 3px #e9eeea,inset -1px -1px 3px #fff}
+.q-prayer-row.is-next{background:#f2f7f2;box-shadow:inset 2px 2px 5px #e2ebe3,inset -2px -2px 5px #fff}
+.q-daily-card{background:#fff;box-shadow:4px 4px 9px #e9eeea,-4px -4px 9px #fff;border:1px solid #f1f4f1}
+.q-daily-icon{background:#fff;box-shadow:inset 2px 2px 4px #e9eeea,inset -2px -2px 4px #fff}
+.q-daily-switch{display:none}
+.q-features-section{min-height:104px}
+.q-feature-track{display:grid;grid-auto-flow:column;grid-auto-columns:calc((100% - 30px)/4);grid-template-rows:1fr;gap:10px;overflow-x:auto;padding:7px 4px 11px;scroll-snap-type:x mandatory}
+.q-feature-item{width:100%;min-width:0;flex:none;gap:5px;font-size:9px}
+.q-feature-icon{width:43px;height:43px;background:#fff;box-shadow:3px 3px 7px #e8eee9,-3px -3px 7px #fff;font-size:16px}
+.q-feature-item:active .q-feature-icon{box-shadow:inset 2px 2px 5px #e8eee9,inset -2px -2px 5px #fff}
+@media(max-height:740px){.q-home-greeting{font-size:23px}.q-home-date{margin-top:3px}.q-feature-icon{width:39px;height:39px}}
+@media(max-width:380px){.q-feature-track{grid-auto-columns:calc((100% - 24px)/4);gap:8px}.q-feature-icon{width:40px;height:40px}}
