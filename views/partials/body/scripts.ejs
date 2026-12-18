@@ -114,9 +114,6 @@
 
   const locationLabel = document.getElementById('q-location-label');
   const locationEdit = document.getElementById('q-location-edit');
-  const manualPanel = document.getElementById('q-manual-location');
-  const cityInput = document.getElementById('q-city-input');
-  const citySubmit = document.getElementById('q-city-submit');
   const prayerList = document.getElementById('q-prayer-list');
   const nextName = document.getElementById('q-next-name');
   const nextDate = document.getElementById('q-next-date');
@@ -149,10 +146,6 @@
   }).format(date);
   const displayTime = value => cleanTime(value);
 
-  function showManual() {
-    manualPanel.hidden = false;
-    cityInput.focus();
-  }
 
   async function setLocationLabel(lat, lon) {
     try {
@@ -228,7 +221,6 @@
     prayerDate.textContent = formatDate(new Date());
     renderPrayerList();
     updateCountdown();
-    manualPanel.hidden = true;
   }
 
   let activeCoordinates = null;
@@ -246,60 +238,34 @@
       applyTimings(json.data.timings, locationLabel.textContent);
     } catch (_) {
       prayerList.innerHTML = '<div class="q-prayer-loading">Jadwal belum tersedia. Atur lokasi secara manual.</div>';
-      showManual();
+      locationLabel.textContent = 'Izin lokasi diperlukan';
     }
   }
 
-  async function loadByCity(city) {
-    if (!city.trim()) return;
-    citySubmit.disabled = true;
-    citySubmit.textContent = 'Memuat...';
-    try {
-      const url = 'https://api.aladhan.com/v1/timingsByAddress?address=' + encodeURIComponent(city) + '&method=20';
-      const response = await fetch(url);
-      if (!response.ok) throw new Error('Lokasi tidak ditemukan');
-      const json = await response.json();
-      if (!json.data || !json.data.timings) throw new Error('Jadwal tidak tersedia');
-      activeCoordinates = null;
-      applyTimings(json.data.timings, city.trim());
-    } catch (_) {
-      prayerList.innerHTML = '<div class="q-prayer-loading">Lokasi tidak ditemukan. Coba tulis nama kota dan negara.</div>';
-      manualPanel.hidden = false;
-    } finally {
-      citySubmit.disabled = false;
-      citySubmit.textContent = 'Terapkan';
-    }
-  }
-
-  locationEdit.addEventListener('click', () => {
-    manualPanel.hidden ? showManual() : (manualPanel.hidden = true);
-  });
-  citySubmit.addEventListener('click', () => loadByCity(cityInput.value));
-  cityInput.addEventListener('keydown', event => {
-    if (event.key === 'Enter') loadByCity(cityInput.value);
-  });
 
   renderDailyReminder();
   setInterval(updateCountdown, 1000);
   prayerDate.textContent = formatDate(new Date());
 
-  if (navigator.geolocation) {
+  function requestLocation() {
+    if (!navigator.geolocation) {
+      locationLabel.textContent = 'Lokasi tidak didukung';
+      prayerList.innerHTML = '<div class="q-prayer-loading">Browser ini tidak mendukung akses lokasi.</div>';
+      return;
+    }
+    locationLabel.textContent = 'Meminta izin lokasi...';
+    prayerList.innerHTML = '<div class="q-prayer-loading">Menunggu izin lokasi untuk memuat jadwal salat...</div>';
     navigator.geolocation.getCurrentPosition(
-      position => loadByCoordinates({
-        latitude: position.coords.latitude,
-        longitude: position.coords.longitude
-      }),
-      () => {
-        locationLabel.textContent = 'Pilih lokasi';
-        prayerList.innerHTML = '<div class="q-prayer-loading">Izinkan lokasi atau atur kota secara manual.</div>';
-        showManual();
+      position => loadByCoordinates({ latitude: position.coords.latitude, longitude: position.coords.longitude }),
+      error => {
+        locationLabel.textContent = error.code === 1 ? 'Izin lokasi belum diberikan' : 'Lokasi tidak ditemukan';
+        prayerList.innerHTML = '<div class="q-prayer-loading">Aktifkan izin lokasi untuk QURANA agar jadwal salat muncul otomatis. Ketuk ikon lokasi untuk mencoba lagi.</div>';
       },
-      { enableHighAccuracy: true, timeout: 12000, maximumAge: 300000 }
+      { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }
     );
-  } else {
-    locationLabel.textContent = 'Pilih lokasi';
-    showManual();
   }
+  locationEdit.addEventListener('click', requestLocation);
+  requestLocation();
 
   const continueFeature = document.getElementById('q-continue-feature');
   try {
