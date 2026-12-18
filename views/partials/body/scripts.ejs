@@ -247,20 +247,22 @@
   setInterval(updateCountdown, 1000);
   prayerDate.textContent = formatDate(new Date());
 
+  function useJakartaFallback() {
+    // Default location when the visitor declines or the browser cannot provide GPS.
+    locationLabel.textContent = 'Jakarta';
+    loadByCoordinates({ latitude: -6.2088, longitude: 106.8456 });
+  }
+
   function requestLocation() {
     if (!navigator.geolocation) {
-      locationLabel.textContent = 'Lokasi tidak didukung';
-      prayerList.innerHTML = '<div class="q-prayer-loading">Browser ini tidak mendukung akses lokasi.</div>';
+      useJakartaFallback();
       return;
     }
     locationLabel.textContent = 'Meminta izin lokasi...';
     prayerList.innerHTML = '<div class="q-prayer-loading">Menunggu izin lokasi untuk memuat jadwal salat...</div>';
     navigator.geolocation.getCurrentPosition(
       position => loadByCoordinates({ latitude: position.coords.latitude, longitude: position.coords.longitude }),
-      error => {
-        locationLabel.textContent = error.code === 1 ? 'Izin lokasi belum diberikan' : 'Lokasi tidak ditemukan';
-        prayerList.innerHTML = '<div class="q-prayer-loading">Aktifkan izin lokasi untuk QURANA agar jadwal salat muncul otomatis. Ketuk ikon lokasi untuk mencoba lagi.</div>';
-      },
+      () => useJakartaFallback(),
       { enableHighAccuracy: true, timeout: 20000, maximumAge: 0 }
     );
   }
