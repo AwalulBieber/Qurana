@@ -72,7 +72,7 @@ app.get('/404', async (req, res) => {
 });
 
 
-app.get('/assets/js/faraid.js', (req, res) => {
+app.get('/assets/js/waris.umd.js', (req, res) => {\n  res.sendFile('node_modules/waris/dist/waris.umd.js', { root: __dirname });\n});\n\napp.get('/assets/js/faraid.js', (req, res) => {
   res.sendFile('lib/faraid.js', { root: __dirname });
 });
 
