@@ -707,3 +707,13 @@ body:has(.q-home-screen) *{font-family:-apple-system,BlinkMacSystemFont,"SF Pro 
 .q-feature-item:active .q-feature-icon{box-shadow:inset 2px 2px 5px #e8eee9,inset -2px -2px 5px #fff}
 @media(max-height:740px){.q-home-greeting{font-size:23px}.q-home-date{margin-top:3px}.q-feature-icon{width:39px;height:39px}}
 @media(max-width:380px){.q-feature-track{grid-auto-columns:calc((100% - 24px)/4);gap:8px}.q-feature-icon{width:40px;height:40px}}
+
+
+/* Native system text glyphs: no external icon font dependency */
+.q-glyph{display:inline-flex;align-items:center;justify-content:center;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-style:normal;font-weight:600;line-height:1;color:currentColor}
+.q-bottom-nav .q-nav-link .q-glyph{font-size:19px;min-height:20px}
+.q-home-location .q-location-glyph{font-size:15px;color:var(--green)}
+.q-home-location button .q-glyph{font-size:15px}
+.q-prayer-symbol{font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:14px;font-weight:600}
+.q-daily-icon .q-glyph{font-size:17px}
+.q-feature-icon .q-glyph{font-size:21px}
