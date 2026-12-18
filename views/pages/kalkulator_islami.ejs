@@ -7,43 +7,13 @@
     <header class="islamic-calc-heading">
       <span class="calc-eyebrow">FITUR QURANA</span>
       <h1>Kalkulator Islami</h1>
-      <p>Hitung zakat dan pelajari pembagian harta warisan berdasarkan Faraid.</p>
+      <p>Hitung pembagian harta peninggalan berdasarkan ilmu Faraidh Mazhab Syafi’i.</p>
     </header>
 
-    <div class="calc-tabs" role="tablist" aria-label="Jenis kalkulator">
-      <button class="calc-tab active" type="button" data-panel="zakat" role="tab" aria-selected="true">Kalkulator Zakat</button>
-      <button class="calc-tab" type="button" data-panel="waris" role="tab" aria-selected="false">Kalkulator Warisan</button>
-    </div>
-
-    <section class="calc-panel active" id="panel-zakat" role="tabpanel">
-      <div class="calc-intro-card">
-        <span class="calc-icon"><i class="fas fa-hand-holding-heart"></i></span>
-        <div><h2>Kalkulator Zakat</h2><p>Hitung simulasi zakat harta. Pastikan nisab dan haul sesuai jenis harta serta acuan lembaga zakat yang kamu gunakan.</p></div>
-      </div>
-      <form id="zakat-form" class="calc-form">
-        <label class="calc-field"><span>Jenis zakat</span>
-          <select id="zakat-type">
-            <option value="maal">Zakat maal / tabungan</option>
-            <option value="income">Zakat penghasilan (simulasi)</option>
-            <option value="gold">Zakat emas</option>
-            <option value="trade">Zakat perdagangan</option>
-          </select>
-        </label>
-        <div class="calc-field-grid">
-          <label class="calc-field"><span id="zakat-amount-label">Total harta (Rp)</span><input id="zakat-amount" type="number" min="0" step="1000" inputmode="numeric" placeholder="Contoh: 100000000" required></label>
-          <label class="calc-field"><span>Nisab dalam rupiah</span><input id="zakat-nisab" type="number" min="0" step="1000" inputmode="numeric" placeholder="Isi nilai nisab terbaru" required></label>
-        </div>
-        <label class="calc-check"><input id="zakat-haul" type="checkbox" checked><span>Harta telah mencapai haul (1 tahun hijriah), jika disyaratkan</span></label>
-        <p class="calc-hint">Kadar simulasi 2,5%. Untuk zakat penghasilan, pilih metode dan ketentuan nisab yang berlaku pada lembaga zakat rujukanmu.</p>
-        <button class="calc-primary" type="submit">Hitung Zakat</button>
-      </form>
-      <div class="calc-result" id="zakat-result" hidden aria-live="polite"></div>
-    </section>
-
-    <section class="calc-panel" id="panel-waris" role="tabpanel" hidden>
+    <section class="calc-panel active" id="panel-waris" role="tabpanel">
       <div class="calc-intro-card">
         <span class="calc-icon"><i class="fas fa-people-arrows"></i></span>
-        <div><h2>Kalkulator Harta Warisan</h2><p>Standar utama: Mazhab Syafi'i. Isi data pewaris dan ahli waris yang masih hidup saat pewaris meninggal.</p></div>
+        <div><h2>Kalkulator Faraidh</h2><p>Mesin perhitungan menggunakan pustaka Waris (herbras/waris), dengan pilihan Mazhab Syafi’i. Isi harta bersih dan ahli waris yang masih hidup saat pewaris meninggal.</p></div>
       </div>
       <form id="waris-form" class="calc-form">
         <h3 class="calc-section-title">01 · Harta peninggalan</h3>
@@ -90,14 +60,11 @@
         <div class="heir-group">
           <h4>Kerabat ashabah lainnya</h4>
           <div class="heir-row"><label for="heir-full-nephew">Keponakan laki-laki dari saudara kandung</label><input id="heir-full-nephew" class="heir-count" data-heir="fullNephew" type="number" min="0" step="1" value="0"></div>
-          <div class="heir-row"><label for="heir-paternal-nephew">Keponakan laki-laki dari saudara sebapak</label><input id="heir-paternal-nephew" class="heir-count" data-heir="paternalNephew" type="number" min="0" step="1" value="0"></div>
           <div class="heir-row"><label for="heir-full-uncle">Paman kandung dari ayah</label><input id="heir-full-uncle" class="heir-count" data-heir="fullUncle" type="number" min="0" step="1" value="0"></div>
           <div class="heir-row"><label for="heir-paternal-uncle">Paman sebapak dari ayah</label><input id="heir-paternal-uncle" class="heir-count" data-heir="paternalUncle" type="number" min="0" step="1" value="0"></div>
-          <div class="heir-row"><label for="heir-full-cousin">Sepupu laki-laki dari paman kandung</label><input id="heir-full-cousin" class="heir-count" data-heir="fullCousin" type="number" min="0" step="1" value="0"></div>
-          <div class="heir-row"><label for="heir-cousin">Sepupu laki-laki dari paman sebapak</label><input id="heir-cousin" class="heir-count" data-heir="paternalCousin" type="number" min="0" step="1" value="0"></div>
-          <p class="calc-hint">Kerabat ashabah lanjutan ditampilkan untuk pendataan, tetapi belum dihitung otomatis. Sistem akan meminta verifikasi ahli Faraid.</p>
+          <p class="calc-hint">Pustaka mendukung keponakan laki-laki dari saudara kandung serta paman kandung dan paman sebapak. Kerabat lain yang belum tersedia tidak ditampilkan agar tidak terlewat dari perhitungan.</p>
         </div>
-        <div class="calc-warning"><strong>Catatan cakupan:</strong> Mesin menghitung kombinasi inti yang sudah diuji, termasuk saudara perempuan kandung/sebapak bersama keturunan perempuan pada susunan tertentu. Bagian nenek dari ayah/ibu dihitung pada susunan yang didukung; kakek dari ayah, cucu, kerabat ashabah lanjutan, dan kombinasi khusus yang belum didukung akan ditahan untuk pemeriksaan ahli.</div>
+        <div class="calc-warning"><strong>Catatan:</strong> Pustaka pihak ketiga berstatus beta. Hasil adalah simulasi edukasi dan wajib ditinjau ahli Faraidh untuk kasus nyata. Sistem akan menampilkan hasil, bagian tetap, ashabah, ‘aul, radd, dan ahli waris yang terhalang sesuai data yang didukung pustaka.</div>
         <button class="calc-primary" type="submit">Hitung Pembagian Warisan</button>
       </form>
       <div class="calc-result" id="waris-result" hidden aria-live="polite"></div>
@@ -106,85 +73,117 @@
   </main>
   <%- include('../partials/body/footer'); %>
   <%- include('../partials/body/scripts'); %>
-  <script src="/assets/js/faraid.js"></script>
+  <script src="/assets/js/waris.umd.js"></script>
   <script>
   (function(){
-    const tabs=[...document.querySelectorAll('.calc-tab')];
-    tabs.forEach(tab=>tab.addEventListener('click',()=>{
-      tabs.forEach(t=>{const active=t===tab;t.classList.toggle('active',active);t.setAttribute('aria-selected',String(active));});
-      document.querySelectorAll('.calc-panel').forEach(p=>{const active=p.id==='panel-'+tab.dataset.panel;p.classList.toggle('active',active);p.hidden=!active;});
-    }));
-    const rupiah=n=>'Rp'+Math.round(n).toLocaleString('id-ID');
-    const zakatType=document.getElementById('zakat-type');
-    zakatType.addEventListener('change',()=>{
-      document.getElementById('zakat-amount-label').textContent=({maal:'Total harta (Rp)',income:'Penghasilan yang dihitung (Rp)',gold:'Nilai emas (Rp)',trade:'Nilai bersih aset perdagangan (Rp)'})[zakatType.value];
-      document.getElementById('zakat-haul').parentElement.hidden=zakatType.value==='income';
+    const form=document.getElementById('waris-form');
+    const result=document.getElementById('waris-result');
+    const rupiah=value=>{
+      const n=typeof value==='bigint'?value:BigInt(Math.trunc(Number(value)||0));
+      const negative=n<0n;
+      const digits=(negative?-n:n).toString().replace(/\\B(?=(\\d{3})+(?!\\d))/g,'.');
+      return (negative?'-':'')+'Rp '+digits;
+    };
+    const gcd=(a,b)=>{while(b){const t=a%b;a=b;b=t;}return a||1n;};
+    const labelMap={
+      suami:'Suami',istri:'Istri',ayah:'Ayah',ibu:'Ibu',
+      kakekAyah:'Kakek dari ayah',nenekAyah:'Nenek dari ayah',nenekIbu:'Nenek dari ibu',
+      anakLaki:'Anak laki-laki',anakPerempuan:'Anak perempuan',
+      cucuLakiDariAnakLaki:'Cucu laki-laki dari anak laki-laki',
+      cucuPerempuanDariAnakLaki:'Cucu perempuan dari anak laki-laki',
+      saudaraLakiKandung:'Saudara laki-laki kandung',saudaraPerempuanKandung:'Saudara perempuan kandung',
+      saudaraLakiSeayah:'Saudara laki-laki sebapak',saudaraPerempuanSeayah:'Saudara perempuan sebapak',
+      saudaraLakiSeibu:'Saudara laki-laki seibu',saudaraPerempuanSeibu:'Saudara perempuan seibu',
+      keponakanLakiDariSaudaraLakiKandung:'Keponakan laki-laki dari saudara kandung',
+      pamanKandung:'Paman kandung',pamanSeayah:'Paman sebapak'
+    };
+    const mappings={
+      husband:'suami',wife:'istri',father:'ayah',mother:'ibu',
+      paternalGrandfather:'kakekAyah',paternalGrandmother:'nenekAyah',maternalGrandmother:'nenekIbu',
+      son:'anakLaki',daughter:'anakPerempuan',grandson:'cucuLakiDariAnakLaki',granddaughter:'cucuPerempuanDariAnakLaki',
+      fullBrother:'saudaraLakiKandung',fullSister:'saudaraPerempuanKandung',
+      paternalBrother:'saudaraLakiSeayah',paternalSister:'saudaraPerempuanSeayah',
+      uterineBrother:'saudaraLakiSeibu',uterineSister:'saudaraPerempuanSeibu',
+      fullNephew:'keponakanLakiDariSaudaraLakiKandung',fullUncle:'pamanKandung',paternalUncle:'pamanSeayah'
+    };
+    const emptyHeirs=()=>({
+      suami:0,istri:0,ayah:0,ibu:0,kakekAyah:0,nenekAyah:0,nenekIbu:0,
+      anakLaki:0,anakPerempuan:0,cucuLakiDariAnakLaki:0,cucuPerempuanDariAnakLaki:0,
+      saudaraLakiKandung:0,saudaraPerempuanKandung:0,saudaraLakiSeayah:0,saudaraPerempuanSeayah:0,
+      saudaraLakiSeibu:0,saudaraPerempuanSeibu:0,keponakanLakiDariSaudaraLakiKandung:0,
+      pamanKandung:0,pamanSeayah:0
     });
-    document.getElementById('zakat-form').addEventListener('submit',e=>{
-      e.preventDefault();
-      const amount=Number(document.getElementById('zakat-amount').value);
-      const nisab=Number(document.getElementById('zakat-nisab').value);
-      const haul=document.getElementById('zakat-haul').checked;
-      const result=document.getElementById('zakat-result');
-      if(!Number.isFinite(amount)||amount<=0||!Number.isFinite(nisab)||nisab<=0){
+    const escapeHtml=value=>String(value).replace(/[&<>"']/g,ch=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[ch]));
+    form.addEventListener('submit',event=>{
+      event.preventDefault();
+      const readMoney=id=>{
+        const raw=document.getElementById(id).value.trim();
+        if(!/^\\d+$/.test(raw)) throw new Error('Nominal harta wajib diisi dengan bilangan bulat rupiah.');
+        return BigInt(raw);
+      };
+      try{
+        const gross=readMoney('estate-total');
+        const owned=readMoney('estate-owned');
+        const burial=readMoney('estate-burial');
+        const debt=readMoney('estate-debt');
+        const will=readMoney('estate-will');
+        if(gross<=0n||owned<=0n||owned>gross) throw new Error('Bagian milik pewaris harus lebih dari nol dan tidak boleh melebihi total harta.');
+        if(burial>owned||debt>owned-burial) throw new Error('Biaya jenazah dan utang tidak boleh melebihi bagian harta milik pewaris.');
+        const afterDebt=owned-burial-debt;
+        if(afterDebt<=0n) throw new Error('Tidak ada harta bersih yang dapat dibagikan setelah biaya jenazah dan utang.');
+        if(will*3n>afterDebt) throw new Error('Wasiat melebihi batas maksimal sepertiga harta setelah biaya jenazah dan utang.');
+        const heirs=emptyHeirs();
+        document.querySelectorAll('.heir-count').forEach(input=>{
+          const raw=input.value.trim();
+          const count=raw===''?0:Number(raw);
+          const max=input.max?Number(input.max):Number.MAX_SAFE_INTEGER;
+          if(!Number.isSafeInteger(count)||count<0||count>max) throw new Error('Jumlah ahli waris tidak valid: '+input.previousElementSibling.textContent+'.');
+          const key=mappings[input.dataset.heir];
+          if(key) heirs[key]=count;
+        });
+        if(heirs.suami&&heirs.istri) throw new Error('Pewaris tidak dapat meninggalkan suami dan istri sekaligus.');
+        if(!Object.values(heirs).some(Boolean)) throw new Error('Masukkan minimal satu ahli waris.');
+        const num=will,den=afterDebt,divisor=gcd(num,den);
+        const api=window.Waris?.Waris?.calculateFaraidh||window.Waris?.calculateFaraidh;
+        if(typeof api!=='function') throw new Error('Mesin Faraidh belum berhasil dimuat. Muat ulang halaman beberapa saat lagi.');
+        const calculation=api({
+          totalAssets:owned-burial,
+          utang:debt,
+          wasiatFraction:{num:num/divisor,den:den/divisor},
+          heirs,
+          madzhab:'syafii'
+        });
+        const allResults=[...(calculation.fardResults||[]),...(calculation.asabahResults||[]),...(calculation.dhuwuResults||[])];
+        const rows=allResults.map(item=>{
+          const per=item.individualShare??(item.count>0?item.totalShare/BigInt(item.count):item.totalShare);
+          const category={fard:'Ashabul Furudh',asabah:'Ashabah',radd:'Radd',dhuwu:'Dhawu al-Arham'}[item.category]||item.category;
+          return '<div class="result-line"><div><strong>'+escapeHtml(labelMap[item.type]||item.type)+'</strong><small>'+escapeHtml(category)+' · '+item.portion.num+'/'+item.portion.den+' · '+item.count+' orang · per orang '+rupiah(per)+'</small></div><b>'+rupiah(item.totalShare)+'</b></div>';
+        }).join('');
+        const blocked=(calculation.ibtalApplied||[]).length
+          ?'<div class="calc-hint"><strong>Ahli waris yang terhalang (hajb):</strong><ul>'+calculation.ibtalApplied.map(key=>'<li>'+escapeHtml(labelMap[key]||key)+'</li>').join('')+'</ul></div>':'';
+        const flags=[
+          calculation.awlApplied?'Terjadi ‘aul: bagian fard disesuaikan secara proporsional.':'',
+          calculation.raddApplied?'Terjadi radd: sisa dikembalikan kepada ahli waris yang memenuhi ketentuan.':'',
+          calculation.isGharrawain?'Kasus gharrawain/umariyatain diterapkan.':''
+        ].filter(Boolean);
+        const flagHtml=flags.length?'<div class="calc-hint"><strong>Catatan perhitungan</strong><ul>'+flags.map(x=>'<li>'+escapeHtml(x)+'</li>').join('')+'</ul></div>':'';
+        const totalDistributed=calculation.totalDistributed;
+        const expected=owned-burial;
+        const distributionCheck=totalDistributed===expected?'Sesuai dengan harta setelah biaya jenazah.':'Periksa kembali pembulatan atau rincian distribusi dengan ahli Faraidh.';
         result.hidden=false;
-        result.innerHTML='<span class="result-kicker">DATA BELUM VALID</span><h3>Periksa nominal</h3><p>Masukkan nilai harta dan nisab yang lebih besar dari nol.</p>';
-        return;
-      }
-      const eligible=amount>=nisab&&(zakatType.value==='income'||haul);
-      const due=eligible?amount*.025:0;
-      result.hidden=false;
-      result.innerHTML='<span class="result-kicker">HASIL SIMULASI ZAKAT</span><h3>'+rupiah(due)+'</h3><p>'+(eligible?'Harta memenuhi nilai nisab'+(zakatType.value==='income'?' untuk simulasi penghasilan.': ' dan ketentuan haul yang dipilih.'):'Belum memenuhi nisab atau ketentuan haul yang dipilih.')+'</p><small>Simulasi kadar 2,5%. Pastikan jenis harta, metode penghitungan, nisab, dan haul sesuai pedoman zakat yang diikuti.</small>';
-    });
-    document.getElementById('waris-form').addEventListener('submit',e=>{
-      e.preventDefault();
-      const result=document.getElementById('waris-result');
-      const moneyIds=['estate-total','estate-owned','estate-burial','estate-debt','estate-will'];
-      const moneyErrors=[];
-      const money={};
-      moneyIds.forEach(id=>{
-        const el=document.getElementById(id), raw=el.value.trim(), value=Number(raw);
-        if(raw===''||!Number.isFinite(value)||value<0) moneyErrors.push(el.previousElementSibling.textContent);
-        money[id]=Number.isFinite(value)?value:0;
-      });
-      const gross=money['estate-total'], owned=money['estate-owned'], burial=money['estate-burial'], debt=money['estate-debt'], will=money['estate-will'];
-      const heirs={};
-      const invalidCounts=[];
-      document.querySelectorAll('.heir-count').forEach(el=>{
-        const raw=el.value.trim(), value=Number(raw);
-        if(raw!==''&&(!Number.isFinite(value)||!Number.isInteger(value)||value<0||value>Number(el.max||1000))) invalidCounts.push(el.previousElementSibling.textContent);
-        heirs[el.dataset.heir]=raw===''?0:(Number.isFinite(value)?value:0);
-      });
-      const problems=[];
-      if(moneyErrors.length) problems.push('Isi semua nominal harta dengan angka nol atau lebih: '+moneyErrors.join(', ')+'.');
-      if(invalidCounts.length) problems.push('Jumlah ahli waris harus berupa bilangan bulat non-negatif yang valid: '+invalidCounts.join(', ')+'.');
-      if(heirs.husband&&heirs.wife) problems.push('Pewaris tidak dapat meninggalkan suami dan istri sekaligus.');
-      if(heirs.mother>1||heirs.father>1||heirs.husband>1||heirs.wife>4) problems.push('Jumlah ahli waris tidak valid.');
-      if(gross<=0||owned<=0||owned>gross) problems.push('Nilai harta atau bagian milik pewaris tidak valid.');
-      const estate=owned-burial-debt;
-      if(burial>owned||debt>owned-burial) problems.push('Biaya pengurusan jenazah dan utang tidak boleh melebihi bagian harta milik pewaris.');
-      if(estate<0) problems.push('Biaya dan utang melebihi harta milik pewaris.');
-      const willCap=Math.max(0,estate/3);
-      if(will>willCap) problems.push('Wasiat melebihi batas sepertiga harta bersih setelah biaya jenazah dan utang. Perlu persetujuan ahli waris atau pemeriksaan khusus.');
-      if(will>0) problems.push('Untuk menjaga ketepatan, simulasi wasiat belum dihitung otomatis. Verifikasi keabsahan, penerima, dan persetujuan ahli waris kepada ahli Faraid.');
-      if(problems.length){
-        result.hidden=false;result.innerHTML='<span class="result-kicker">PERLU PERBAIKAN DATA</span><h3>Periksa kembali input</h3><ul>'+problems.map(x=>'<li>'+x+'</li>').join('')+'</ul>';return;
-      }
-      const distributable=estate-will;
-      const calculation=window.QuranaFaraid.calculate(heirs,distributable);
-      if(!calculation.ok){
-        const titles={ADVANCED_HEIRS:'Kasus Faraid lanjutan terdeteksi',AWL:'Kasus ‘aul memerlukan verifikasi',MUSYTARAKAH:'Kasus musytarakah memerlukan verifikasi',RESIDUE:'Sisa harta memerlukan analisis',NO_HEIRS:'Ahli waris belum diisi'};
-        const detail=calculation.heirs?'<ul>'+calculation.heirs.map(x=>'<li>'+x+'</li>').join('')+'</ul>':'';
+        result.innerHTML='<span class="result-kicker">HASIL SIMULASI FARAIDH · MAZHAB SYAFI’I</span><h3>'+rupiah(calculation.netEstate)+'</h3><p>Harta bersih yang menjadi dasar pembagian warisan.</p><div class="result-table">'+
+          '<div class="result-line"><div><strong>Bagian harta pewaris</strong></div><b>'+rupiah(owned)+'</b></div>'+
+          '<div class="result-line"><div><strong>Biaya pengurusan jenazah</strong></div><b>− '+rupiah(burial)+'</b></div>'+
+          '<div class="result-line"><div><strong>Utang</strong></div><b>− '+rupiah(debt)+'</b></div>'+
+          '<div class="result-line"><div><strong>Wasiat</strong></div><b>− '+rupiah(calculation.wasiat)+'</b></div>'+
+          rows+'</div>'+flagHtml+blocked+
+          '<p class="calc-hint"><strong>Validasi total:</strong> '+escapeHtml(distributionCheck)+'<br>Asal masalah: '+calculation.calculationSummary.aslMasalah.toString()+' · Total saham: '+calculation.calculationSummary.totalSiham.toString()+'.</p>';
+      }catch(error){
         result.hidden=false;
-        result.innerHTML='<span class="result-kicker">PERLU VERIFIKASI AHLI</span><h3>'+(titles[calculation.code]||'Perhitungan belum dapat diterbitkan')+'</h3><p>'+calculation.message+'</p>'+detail+'<p>Harta bersih sebelum pembagian: <strong>'+rupiah(estate)+'</strong>. Sistem tidak menerbitkan hasil yang belum didukung aturan teruji.</p>';
-        return;
+        result.innerHTML='<span class="result-kicker">PERHITUNGAN BELUM DAPAT DITERBITKAN</span><h3>Periksa data</h3><p>'+escapeHtml(error.message||'Terjadi kesalahan saat menghitung.')+'</p>';
       }
-      const heirLabels={husband:'Suami',wife:'Istri',father:'Ayah',mother:'Ibu',paternalGrandmother:'Nenek dari ayah',maternalGrandmother:'Nenek dari ibu',son:'Anak laki-laki',daughter:'Anak perempuan',fullBrother:'Saudara laki-laki kandung',fullSister:'Saudara perempuan kandung',paternalBrother:'Saudara laki-laki sebapak',paternalSister:'Saudara perempuan sebapak',uterineBrother:'Saudara laki-laki seibu',uterineSister:'Saudara perempuan seibu'};
-      const blockedHtml=calculation.blocked&&calculation.blocked.length?'<div class="calc-hint"><strong>Ahli waris yang terhalang:</strong><ul>'+calculation.blocked.map(x=>'<li>'+heirLabels[x.key]+' ('+x.count+'): '+x.reason+'</li>').join('')+'</ul></div>':'';
-      result.hidden=false;
-      result.innerHTML='<span class="result-kicker">HASIL SIMULASI FARAID · MAZHAB SYAFI’I</span>'+(calculation.method==='awl'?'<p class="calc-hint"><strong>Kasus ‘aul:</strong> bagian tetap disesuaikan secara proporsional agar total tepat sama dengan harta yang dibagikan.</p>':'')+'<h3>'+rupiah(distributable)+'</h3><p>Harta bersih yang dibagikan setelah biaya jenazah dan utang.</p><div class="result-table">'+calculation.shares.map(s=>'<div class="result-line"><div><strong>'+s.name+'</strong><small>'+s.fraction+(s.count>1?' · '+s.count+' orang':'')+' · per orang '+rupiah(s.amount/s.count)+'</small></div><b>'+rupiah(s.amount)+'</b></div>').join('')+'</div>'+blockedHtml+'<p class="calc-hint">Mesin saat ini mendukung pasangan, orang tua, nenek dari ayah/ibu pada susunan terbatas, anak, ayah sebagai ashabah, saudara kandung pada susunan terbatas, saudara sebapak pada susunan terbatas, serta saudara seibu pada susunan yang teruji. Bagian ibu dapat turun menjadi 1/6 jika ada keturunan atau dua saudara/lebih. Kasus lanjutan, radd, dan wasiat belum dihitung otomatis. Kasus ‘aul yang terdeteksi dihitung dengan penyesuaian proporsional.</p>';
     });
   })();
-  </script>
+  </script>t>
 </body>
 </html>
